@@ -1,4 +1,4 @@
-import { QueryClient } from '@tanstack/react-query';
+import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query';
 import {
   createRootRouteWithContext,
   createRoute,
@@ -27,6 +27,7 @@ import {
   requireOnboarded,
 } from '@/features/onboarding/model/guards';
 import { validateOnboardingSearch } from '@/features/onboarding/model/search';
+import { captureError } from '@/shared/lib/capture-error';
 
 export interface RouterContext {
   queryClient: QueryClient;
@@ -356,7 +357,10 @@ export function createAppRouter(
   });
 }
 
-export const queryClient = new QueryClient();
+export const queryClient = new QueryClient({
+  queryCache: new QueryCache({ onError: captureError }),
+  mutationCache: new MutationCache({ onError: captureError }),
+});
 export const router = createAppRouter(undefined, queryClient);
 
 export type AppRouter = ReturnType<typeof createAppRouter>;

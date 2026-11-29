@@ -1,3 +1,4 @@
+import { sentryVitePlugin } from '@sentry/vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
@@ -51,6 +52,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
+          sourcemap: false,
           cleanupOutdatedCaches: true,
           globIgnores: ['**/heic-to-*.js'],
           navigateFallback: '/index.html',
@@ -93,7 +95,17 @@ export default defineConfig(({ mode }) => {
         },
         devOptions: { enabled: false },
       }),
+      sentryVitePlugin({
+        disable: process.env.SENTRY_AUTH_TOKEN === undefined,
+        telemetry: false,
+        release: { inject: 'html' },
+      }),
     ],
+    define: {
+      'import.meta.env.VITE_SENTRY_ENVIRONMENT': JSON.stringify(
+        process.env.VERCEL_ENV ?? mode,
+      ),
+    },
     resolve: {
       alias: {
         '@': fileURLToPath(new URL('./src', import.meta.url)),

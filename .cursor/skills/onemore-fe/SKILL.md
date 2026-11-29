@@ -34,7 +34,7 @@ Chat language: Russian. Code, comments, identifiers, commit messages, docs, i18n
 | HTTP | axios, only inside `src/shared/api` |
 | Tests | Vitest + jsdom + Testing Library (unit), Playwright (e2e "record a workout" in a mobile viewport) |
 | Lint | ESLint flat config + type-aware typescript-eslint (`no-floating-promises` on), Prettier |
-| Errors | Sentry (EU region), from phase 8 |
+| Errors | Sentry (EU region): `@sentry/react` + `@sentry/vite-plugin` |
 | Hosting | Vercel Hobby: preview per PR, prod from `main`; `vercel.json` rewrites `/api/*` to Cloud Run |
 
 Do NOT add a dependency that is not in this table or the plan. If one seems necessary, stop and ask. Undecided items (analytics, router style, UUIDv7 lib, API mocking) are listed in [reference/scope-and-status.md](reference/scope-and-status.md).
@@ -55,8 +55,8 @@ Feature-level detail, roadmap, phases, open questions: [reference/scope-and-stat
 
 **Auth / security / privacy**
 4. Tokens come only from the Neon Auth SDK, which refreshes them. Never store a JWT yourself (no `localStorage`, no Zustand), never put it in a URL, never log it.
-5. Env is one Zod schema in `src/shared/lib/env.ts`: every variable required, no `.default()`, keys match the committed `.env.example`. `PORT` is the Vite dev and preview port only (not `VITE_`, never imported by app code). Public client values are `VITE_*`, read only inside this module from `import.meta.env`. No secrets, API keys with write access, or connection strings in the web repo or Vercel env.
-6. Never send tokens, passwords, emails, or diary/food/body contents to logs, Sentry, or analytics. Sentry session replays mask all inputs and text.
+5. Env is one Zod schema in `src/shared/lib/env.ts`: every variable required, no `.default()`, keys match the committed `.env.example`. `PORT` is the Vite dev and preview port only (not `VITE_`, never imported by app code). Public client values are `VITE_*`, read only inside `src/shared/lib/client-env.ts` from `import.meta.env`. No secrets, API keys with write access, or connection strings in the web repo or Vercel env. The only exception is `SENTRY_AUTH_TOKEN` (source map upload, build time only): a Sensitive Vercel variable for Production, never `VITE_*`.
+6. Never send tokens, passwords, emails, or diary/food/body contents to logs, Sentry, or analytics. Sentry gets only the user id; URLs lose their query, UI breadcrumbs lose attribute values, session replays mask all text, inputs and media. Sentry is set up only in `src/app/monitoring`; elsewhere a swallowed error goes to `captureError` from `src/shared/lib/capture-error`.
 
 **Data correctness**
 7. The API speaks metric only: weight kg (up to 3 decimals), length cm, time seconds, distance meters. Convert kg<->lb only at display/input, only via `src/entities/training/model/format`. Never store converted values.

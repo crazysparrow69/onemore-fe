@@ -30,7 +30,7 @@ v0.1 MVP -> v0.2 charts (est. 1RM, records, sets/muscle/week, weight trend) + we
 5 Workouts: record from scratch, local draft, single POST on finish, e2e "record a workout", last-time hints + rest timer, templates, workout from template.
 6 Nutrition: body, goal, weight log; daily target; diary + remaining; autosuggest; full onboarding (profile + body + goal). Done in web: body, goal, weight log and the daily target (`features/body`, `entities/body`, `entities/nutrition`; routes `/body`, `/body/setup`, `/body/edit`, `/body/goal`, `/weight`); food diary with remaining for the day, autosuggest with one-tap add and undo (`features/nutrition`; 4th tab `/nutrition`, `/nutrition/add`, `/nutrition/edit`, card on Home); onboarding (`features/onboarding`, `/onboarding?step=profile|nutrition|done`: profile and settings, then `NutritionSetup` from `/body/setup`, skippable; gate in `authed.beforeLoad` on `users.onboardedAt`, set last via `POST /api/me/onboarding`). Training profile (experience, equipment, limitations) moved to v0.2.
 7 Schedule + month calendar (plan, fact, calories; works without nutrition).
-8 Launch prep: Sentry in web, warm-up `/health` calls on app open, runbook for Vercel rollback.
+8 Launch prep: Sentry in web (done: `src/app/monitoring`, see delivery.md), warm-up `/health` calls on app open, runbook for Vercel rollback.
 9 Real-life MVP check. 10 v0.2+.
 
 ## Decided

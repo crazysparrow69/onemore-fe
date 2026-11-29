@@ -7,7 +7,10 @@ const valid = {
   NUTRITION_API_URL: 'http://localhost:5003',
   VITE_NEON_AUTH_URL: 'https://auth.example.test/neondb/auth',
   VITE_CLOUDINARY_CLOUD_NAME: 'demo',
+  VITE_SENTRY_DSN: '',
 };
+
+const dsn = 'https://public@o1.ingest.de.sentry.io/42';
 
 describe('validateEnv', () => {
   it('accepts a valid PORT and converts it to a number', () => {
@@ -17,6 +20,7 @@ describe('validateEnv', () => {
       NUTRITION_API_URL: 'http://localhost:5003',
       VITE_NEON_AUTH_URL: 'https://auth.example.test/neondb/auth',
       VITE_CLOUDINARY_CLOUD_NAME: 'demo',
+      VITE_SENTRY_DSN: '',
     });
   });
 
@@ -70,6 +74,23 @@ describe('validateEnv', () => {
       ).toThrow(/VITE_NEON_AUTH_URL:/);
     },
   );
+
+  it('accepts a Sentry DSN', () => {
+    expect(
+      validateEnv({ ...valid, VITE_SENTRY_DSN: dsn }).VITE_SENTRY_DSN,
+    ).toBe(dsn);
+  });
+
+  it.each([
+    'not a url',
+    'http://public@o1.ingest.de.sentry.io/42',
+    'https://o1.ingest.de.sentry.io/42',
+    'https://public@o1.ingest.de.sentry.io/',
+  ])('throws on an invalid VITE_SENTRY_DSN (%j)', (value) => {
+    expect(() => validateEnv({ ...valid, VITE_SENTRY_DSN: value })).toThrow(
+      /VITE_SENTRY_DSN: must be empty or a Sentry DSN/,
+    );
+  });
 
   it('treats an undefined value as missing', () => {
     expect(() => loadValidatedEnv({ PORT: undefined })).toThrow(

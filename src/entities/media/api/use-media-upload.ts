@@ -14,6 +14,7 @@ import {
   COMPRESSION,
   type MediaPurpose,
 } from '@/entities/media/model/media-purpose';
+import { captureError } from '@/shared/lib/capture-error';
 
 export interface UploadedMedia {
   id: string;
@@ -73,6 +74,9 @@ export function useMediaUpload(purpose: MediaPurpose): MediaUploader {
         const previewUrl = URL.createObjectURL(compressed);
         previews.current.push(previewUrl);
         return { id: asset.id, key: asset.key, previewUrl };
+      } catch (error) {
+        captureError(error);
+        throw error;
       } finally {
         if (controller.current === own) {
           controller.current = null;

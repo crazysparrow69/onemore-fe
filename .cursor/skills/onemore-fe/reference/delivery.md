@@ -27,13 +27,19 @@ Jobs: `lint` (ESLint + Prettier `--check`) · `typecheck` · `test` (Vitest) · 
 ## Env
 - One Zod schema in `src/shared/lib/env.ts`. Every variable is required: no `.default()`. A missing or invalid value throws `Invalid environment: ...` and Vite does not start. A test checks that `.env.example` keys equal the schema keys.
 - `PORT` (currently `5002`) is the dev server and `vite preview` port. It is not a `VITE_` variable and is not in the client bundle. `vite.config.ts` loads `.env*` via `loadEnv` and lets the real environment win.
-- Public client values, when they appear (Neon Auth URL, Sentry DSN, app version), are `VITE_*` in the same schema. App code reads them only through this module (`import.meta.env`), never directly.
-- Local: copy `.env.example` to `.env` (git-ignored; `.env.local` overrides it). CI sets `PORT` in the workflow. Vercel project env: public `VITE_*` only.
+- Public client values (Neon Auth URL, Cloudinary cloud name, Sentry DSN) are `VITE_*` in the same schema. App code reads them only through `src/shared/lib/client-env.ts` (`import.meta.env`), never directly. `VITE_SENTRY_DSN` is required but may be empty, which turns Sentry off.
+- Local: copy `.env.example` to `.env` (git-ignored; `.env.local` overrides it). CI sets the variables in the workflow. Vercel project env: public `VITE_*`, plus the build-only Sentry upload variables (see Monitoring).
 
-## Monitoring (phase 8)
+## Monitoring (Sentry)
 - Sentry Developer plan, organization created in the EU region (cannot be changed later). Frontend only.
-- `release` = git SHA; session replay masks all inputs and text; no diary/body/food content or tokens in breadcrumbs or extra data.
-- Free tier: 5 000 errors, 50 replays / month; over the limit events are dropped, no bill.
+- `src/app/monitoring/monitoring.ts` initializes the SDK before the first render, only when `VITE_SENTRY_DSN` is not empty (local, tests and CI keep it empty). It adds TanStack Router tracing, React root error handlers (`onCaughtError` covers the route `errorComponent`), user id from the `currentUser` query cache, and lazy-loads session replay (on error only).
+- What reaches Sentry is decided once in `beforeSend` by `isReportable`: bugs of the app, `INVALID_RESPONSE` (contract drift) and failed uploads. Expected API errors, network errors, 5xx (Cloud Run has its own Error Reporting) and auth failures are dropped.
+- Query and mutation errors go through `QueryCache`/`MutationCache` `onError`; errors caught outside them call `captureError`.
+- Privacy: `dataCollection` turns off user info, cookies, headers, bodies and URL query params; `tracePropagationTargets: []` keeps Sentry headers off API calls.
+- `environment` is `VERCEL_ENV` (production / preview), else the Vite mode. `release` = git SHA, injected into `index.html` by `@sentry/vite-plugin` so chunk hashes stay stable.
+- Source maps: the Vite plugin runs only when `SENTRY_AUTH_TOKEN` is set (Vercel Production). It builds hidden source maps, uploads them with the release (plus commits when the Sentry GitHub integration is installed), marks the deploy and removes the maps from `dist`. A failed upload does not fail the build.
+- Vercel env: `VITE_SENTRY_DSN` (Production and Preview), `SENTRY_AUTH_TOKEN` (Sensitive), `SENTRY_ORG`, `SENTRY_PROJECT` (Production only).
+- Free tier: 5 000 errors, 50 replays, 5M spans / month; over the limit events are dropped, no bill.
 
 ## Performance budget
 - Cold backend + Neon wake can make the first request 2-4 s: skeletons and loading states, never blank screens.

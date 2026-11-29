@@ -40,6 +40,25 @@ const httpsUrl = z.string(required).refine(
   { message: 'must be an https URL' },
 );
 
+const sentryDsn = z.string(required).refine(
+  (value) => {
+    if (value === '') {
+      return true;
+    }
+    try {
+      const url = new URL(value);
+      return (
+        url.protocol === 'https:' &&
+        url.username.length > 0 &&
+        /^\/\d+$/.test(url.pathname)
+      );
+    } catch {
+      return false;
+    }
+  },
+  { message: 'must be empty or a Sentry DSN' },
+);
+
 const cloudName = z.string(required).regex(/^[a-z0-9_-]+$/i, {
   message: 'must contain only letters, digits, _ and -',
 });
@@ -50,6 +69,7 @@ export const envSchema = z.object({
   NUTRITION_API_URL: httpUrl,
   VITE_NEON_AUTH_URL: httpsUrl,
   VITE_CLOUDINARY_CLOUD_NAME: cloudName,
+  VITE_SENTRY_DSN: sentryDsn,
 });
 
 export const ENV_KEYS = Object.keys(envSchema.shape);

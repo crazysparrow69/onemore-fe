@@ -34,7 +34,24 @@ Every variable in `.env.example` is required and has no default. `vite.config.ts
 cp .env.example .env
 ```
 
-`API_URL` is the dev proxy target of core-service (`5001`), `NUTRITION_API_URL` the one of nutrition-service (`5003`); it serves `/api/body`, `/api/goals`, `/api/weight` and `/api/nutrition`. `PORT` is the Vite dev and preview port (`5002`). On macOS, port 5000 is often taken by AirPlay Receiver. It is not sent to the browser. A shell variable with the same name overrides `.env`. CI sets `PORT` in the workflow.
+`API_URL` is the dev proxy target of core-service (`5001`), `NUTRITION_API_URL` the one of nutrition-service (`5003`); it serves `/api/body`, `/api/goals`, `/api/weight` and `/api/nutrition`. `PORT` is the Vite dev and preview port (`5002`). On macOS, port 5000 is often taken by AirPlay Receiver. It is not sent to the browser. A shell variable with the same name overrides `.env`. CI sets the variables in the workflow.
+
+`VITE_SENTRY_DSN` may be empty: Sentry then stays off, which is the default for local runs, tests and CI.
+
+## Sentry
+
+Errors, route tracing and session replays (on error only, everything masked) go to Sentry from `src/app/monitoring`. Production source maps are uploaded during the Vercel build by `@sentry/vite-plugin`, which runs only when `SENTRY_AUTH_TOKEN` is set, and removed from the output afterwards.
+
+Vercel project variables:
+
+| Variable            | Environments        | Notes                                      |
+| ------------------- | ------------------- | ------------------------------------------ |
+| `VITE_SENTRY_DSN`   | Production, Preview | Project Settings -> Client Keys (DSN)      |
+| `SENTRY_AUTH_TOKEN` | Production          | Organization auth token, mark as Sensitive |
+| `SENTRY_ORG`        | Production          | Organization slug                          |
+| `SENTRY_PROJECT`    | Production          | Project slug                               |
+
+The release is the git commit SHA; the environment is `VERCEL_ENV` (`production` or `preview`).
 
 ## Git hooks
 
