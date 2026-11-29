@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ApiClient } from '@/shared/api/client';
 import { ApiError } from '@/shared/api/error';
 import {
+  completeOnboarding,
   defaultAccountProfile,
   fetchCurrentUser,
   patchCurrentUser,
@@ -17,6 +18,7 @@ const user = {
   units: 'kg',
   timeZone: 'Europe/Kyiv',
   avatar: null,
+  onboardedAt: '2026-11-01T10:00:00.000Z',
   createdAt: '2026-01-01T00:00:00.000Z',
 };
 
@@ -95,6 +97,17 @@ describe('patchCurrentUser', () => {
     await expect(patchCurrentUser({ nickname: 'ada' }, client)).rejects.toBe(
       taken,
     );
+  });
+});
+
+describe('completeOnboarding', () => {
+  it('posts the onboarding mark and returns the saved user', async () => {
+    const post = vi.fn(() => Promise.resolve(user));
+
+    await expect(completeOnboarding(clientWith({ post }))).resolves.toEqual(
+      user,
+    );
+    expect(post).toHaveBeenCalledWith('/me/onboarding', {});
   });
 });
 

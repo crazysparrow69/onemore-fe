@@ -17,6 +17,10 @@ const VALIDATION_KEYS = [
   'validation.calories',
   'validation.protein',
   'validation.fatShare',
+  'validation.foodName',
+  'validation.foodCalories',
+  'validation.foodMacro',
+  'validation.foodAmount',
 ] as const;
 
 type ValidationKey = (typeof VALIDATION_KEYS)[number];

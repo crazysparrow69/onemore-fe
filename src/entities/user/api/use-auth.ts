@@ -15,7 +15,7 @@ import {
   signOut,
   signUpWithEmail,
 } from '@/entities/user/api/auth.service';
-import { fetchCurrentUser } from '@/entities/user/api/current-user.service';
+import { currentUserQuery } from '@/entities/user/api/current-user.query';
 
 type AuthMessageKey =
   | 'auth.errors.invalidCredentials'
@@ -42,10 +42,7 @@ function messageKey(error: unknown): AuthMessageKey {
 }
 
 export function useCurrentUser() {
-  const query = useQuery({
-    queryKey: authKeys.currentUser(),
-    queryFn: () => fetchCurrentUser(),
-  });
+  const query = useQuery(currentUserQuery);
   const language = query.data?.language;
 
   useEffect(() => {

@@ -14,7 +14,8 @@
     "label": "Main menu",
     "home": "Home",
     "training": "Training",
-    "profile": "Profile"
+    "profile": "Profile",
+    "nutrition": "Nutrition"
   },
   "training": {
     "title": "Training",
@@ -137,7 +138,11 @@
     "noteMax": "The note can be at most 200 characters",
     "calories": "Enter calories between 1000 and 6000",
     "protein": "Enter protein between 0.8 and 3 g per kg",
-    "fatShare": "Enter a whole number between 15 and 45"
+    "fatShare": "Enter a whole number between 15 and 45",
+    "foodName": "Name must be 1 to 200 characters",
+    "foodCalories": "Enter a whole number from 0 to 10,000",
+    "foodMacro": "Enter a number from 0 to 1000",
+    "foodAmount": "Enter an amount above 0"
   },
   "common": {
     "loading": "Loading",
@@ -516,5 +521,103 @@
     "macroRules": "Fat takes its share of calories, protein is set per kilogram of weight, carbs get the rest.",
     "manualExplain": "The calories are yours. Protein, fat and carbs are calculated from them with the same rules, using your weight, goal and own numbers.",
     "disclaimer": "This is a general estimate for healthy adults, not medical advice. Watch your weight trend and adjust."
+  },
+  "nutrition": {
+    "title": "Nutrition",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "toToday": "Today",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "history": {
+      "title": "Daily history",
+      "empty": "No entries yet",
+      "of": "of {{target}}"
+    },
+    "meals": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snack"
+    },
+    "left": "Left",
+    "over": "Over",
+    "eaten": "Eaten",
+    "eatenOf": "{{eaten}} of {{target}} kcal",
+    "caloriesProgress": "Calories eaten",
+    "noTarget": "Set up your daily target to see what is left.",
+    "setupTarget": "Set up my target",
+    "mealEmpty": "Nothing logged",
+    "addTo": "Add to {{meal}}",
+    "macros": "P {{protein}} · F {{fat}} · C {{carbs}}",
+    "notSet": "—",
+    "units": {
+      "g": "g",
+      "oz": "oz",
+      "ml": "ml",
+      "fl_oz": "fl oz",
+      "pcs": "pcs",
+      "serving": "serving"
+    },
+    "add": {
+      "title": "Add to {{meal}}",
+      "search": "Food name",
+      "clear": "Clear",
+      "recent": "Recent",
+      "create": "Create “{{name}}”",
+      "newFood": "New food",
+      "emptyHistory": "Your foods will show up here. Log a food once and next time it is found by its first letters.",
+      "noMatches": "Nothing found",
+      "quickAdd": "Add {{name}} now",
+      "added": "{{name}} added",
+      "undo": "Undo"
+    },
+    "form": {
+      "name": "Name",
+      "meal": "Meal",
+      "amount": "Amount",
+      "unit": "Unit",
+      "calories": "Calories, kcal",
+      "protein": "Protein, g",
+      "fat": "Fat, g",
+      "carbs": "Carbs, g",
+      "fillCalories": "Use ≈ {{value}} kcal",
+      "add": "Add",
+      "save": "Save",
+      "delete": "Delete entry",
+      "deleteTitle": "Delete this entry?",
+      "deleteConfirm": "Delete",
+      "forget": "Remove from suggestions",
+      "forgetTitle": "Remove “{{name}}” from suggestions? Diary entries stay.",
+      "forgetConfirm": "Remove",
+      "limitReached": "At most 100 entries per day"
+    },
+    "edit": {
+      "title": "Entry",
+      "notFound": "Entry not found",
+      "toDiary": "Back to diary"
+    },
+    "home": {
+      "title": "Nutrition today"
+    }
+  },
+  "onboarding": {
+    "step": "Step {{current}} of {{total}}",
+    "next": "Next",
+    "later": "Later",
+    "signOut": "Sign out",
+    "profile": {
+      "title": "About you",
+      "hint": "You can change this later in settings."
+    },
+    "nutrition": {
+      "hint": "Needed to calculate your daily calories and macros."
+    },
+    "done": {
+      "title": "All set",
+      "target": "Your daily target",
+      "noTarget": "You can set up your target later: Profile → Body, goal and weight.",
+      "start": "Get started"
+    }
   }
 }

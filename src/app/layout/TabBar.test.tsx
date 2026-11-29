@@ -51,6 +51,7 @@ const user: CurrentUser = {
   units: 'kg',
   timeZone: 'Europe/Kyiv',
   avatar: null,
+  onboardedAt: '2026-11-01T10:00:00.000Z',
   createdAt: '2026-01-01T00:00:00.000Z',
 };
 
@@ -90,8 +91,9 @@ describe('tab bar', () => {
     await waitFor(() => {
       expect(tab('Home').getAttribute('aria-current')).toBe('page');
     });
-    expect(nav.querySelectorAll('a')).toHaveLength(3);
+    expect(nav.querySelectorAll('a')).toHaveLength(4);
     expect(tab('Training').getAttribute('aria-current')).toBeNull();
+    expect(tab('Nutrition').getAttribute('aria-current')).toBeNull();
   });
 
   it('switches to another tab', async () => {

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { invalidateTargets } from '@/entities/nutrition/api/invalidate';
 import { nutritionKeys } from '@/entities/nutrition/api/nutrition.keys';
 import {
   fetchTarget,
@@ -21,8 +22,7 @@ export function useSetManualTarget() {
   return useMutation({
     mutationFn: (caloriesKcal: number) =>
       setManualTarget(caloriesKcal, today()),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: nutritionKeys.targets() }),
+    onSuccess: () => invalidateTargets(queryClient),
   });
 }
 
@@ -32,7 +32,6 @@ export function useUseAutoTarget() {
 
   return useMutation({
     mutationFn: () => requestAutoTarget(today()),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: nutritionKeys.targets() }),
+    onSuccess: () => invalidateTargets(queryClient),
   });
 }

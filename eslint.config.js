@@ -7,7 +7,8 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const LAYER_RULES = `Dependencies point down only: app, features, entities, shared.
-Entities: user, media, exercise, training, nutrition, body. Features: auth, account, exercises, templates, workouts, body.`;
+Entities: user, media, exercise, training, nutrition, body. Features: auth, account, exercises, templates, workouts, body, nutrition, onboarding.
+Features do not import each other, except workouts (exercises, templates), templates (exercises) and onboarding (account, body).`;
 
 const RAW_ELEMENTS = {
   button:
@@ -43,6 +44,8 @@ const FEATURE_FORBIDS = {
     'features/templates',
     'features/workouts',
     'features/body',
+    'features/nutrition',
+    'features/onboarding',
     'app',
   ],
   account: [
@@ -51,6 +54,8 @@ const FEATURE_FORBIDS = {
     'features/templates',
     'features/workouts',
     'features/body',
+    'features/nutrition',
+    'features/onboarding',
     'app',
   ],
   exercises: [
@@ -59,6 +64,8 @@ const FEATURE_FORBIDS = {
     'features/templates',
     'features/workouts',
     'features/body',
+    'features/nutrition',
+    'features/onboarding',
     'app',
   ],
   templates: [
@@ -66,15 +73,44 @@ const FEATURE_FORBIDS = {
     'features/account',
     'features/workouts',
     'features/body',
+    'features/nutrition',
+    'features/onboarding',
     'app',
   ],
-  workouts: ['features/auth', 'features/account', 'features/body', 'app'],
+  workouts: [
+    'features/auth',
+    'features/account',
+    'features/body',
+    'features/nutrition',
+    'features/onboarding',
+    'app',
+  ],
   body: [
     'features/auth',
     'features/account',
     'features/exercises',
     'features/templates',
     'features/workouts',
+    'features/nutrition',
+    'features/onboarding',
+    'app',
+  ],
+  nutrition: [
+    'features/auth',
+    'features/account',
+    'features/exercises',
+    'features/templates',
+    'features/workouts',
+    'features/body',
+    'features/onboarding',
+    'app',
+  ],
+  onboarding: [
+    'features/auth',
+    'features/exercises',
+    'features/templates',
+    'features/workouts',
+    'features/nutrition',
     'app',
   ],
 };

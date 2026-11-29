@@ -21,7 +21,7 @@ import type {
   GoalInput,
   WeightInput,
 } from '@/entities/body/model/schemas';
-import { nutritionKeys } from '@/entities/nutrition/api/nutrition.keys';
+import { invalidateTargets } from '@/entities/nutrition/api/invalidate';
 import { useToday } from '@/entities/user/api/use-today';
 import { shiftLocalDate } from '@/shared/lib/local-date';
 
@@ -69,9 +69,7 @@ export function useSaveBody() {
     mutationFn: (input: BodyInput) => saveBody(input, today()),
     onSuccess: async (saved) => {
       queryClient.setQueryData(bodyKeys.profile(), saved);
-      await queryClient.invalidateQueries({
-        queryKey: nutritionKeys.targets(),
-      });
+      await invalidateTargets(queryClient);
     },
   });
 }
@@ -84,9 +82,7 @@ export function useSaveGoal() {
     mutationFn: (input: GoalInput) => saveGoal(input, today()),
     onSuccess: async (saved) => {
       queryClient.setQueryData(bodyKeys.goal(), saved);
-      await queryClient.invalidateQueries({
-        queryKey: nutritionKeys.targets(),
-      });
+      await invalidateTargets(queryClient);
     },
   });
 }
@@ -101,7 +97,7 @@ export function useSaveWeight() {
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: bodyKeys.weight() }),
-        queryClient.invalidateQueries({ queryKey: nutritionKeys.targets() }),
+        invalidateTargets(queryClient),
       ]);
     },
   });
@@ -116,7 +112,7 @@ export function useDeleteWeight() {
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: bodyKeys.weight() }),
-        queryClient.invalidateQueries({ queryKey: nutritionKeys.targets() }),
+        invalidateTargets(queryClient),
       ]);
     },
   });

@@ -7,7 +7,8 @@ import {
   type BodyInput,
   type Sex,
 } from '@/entities/body/model/schemas';
-import { ageOn, isCalendarDate } from '@/features/body/model/dates';
+import { ageOn } from '@/features/body/model/dates';
+import { isCalendarDate } from '@/shared/lib/local-date';
 import {
   MAX_AGE,
   MAX_FAT_SHARE_PERCENT,

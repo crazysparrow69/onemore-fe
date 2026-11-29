@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '@/entities/user/api/use-auth';
 import { useWorkoutList } from '@/entities/training/api/use-workouts';
 import { WorkoutCard } from '@/entities/training/components/WorkoutCard';
+import { TodayNutritionCard } from '@/features/nutrition/components/TodayNutritionCard';
 import { Button } from '@/shared/ui/button';
 import { Card } from '@/shared/ui/card';
 import { ErrorState } from '@/shared/ui/error-state';
@@ -22,6 +23,8 @@ export function HomePage() {
           ? t('home.greeting', { name: user.data.name })
           : t('home.title')}
       </Text>
+
+      <TodayNutritionCard />
 
       <section className="flex flex-col gap-3">
         <Text as="h2" size="lg" weight="semibold">

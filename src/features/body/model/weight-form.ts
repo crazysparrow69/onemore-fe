@@ -6,7 +6,7 @@ import {
   parseDecimal,
   unitsToKg,
 } from '@/entities/training/model/format';
-import { isCalendarDate } from '@/features/body/model/dates';
+import { isCalendarDate } from '@/shared/lib/local-date';
 import {
   MAX_WEIGHT_KG,
   MIN_WEIGHT_DATE,

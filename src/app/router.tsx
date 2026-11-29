@@ -17,6 +17,16 @@ import {
 } from '@/entities/exercise/model/catalog-search';
 import { completeSocialSignIn } from '@/features/auth/model/callback';
 import { requireGuest, requireUser } from '@/features/auth/model/guards';
+import {
+  validateAddFoodSearch,
+  validateDiarySearch,
+  validateEditFoodSearch,
+} from '@/features/nutrition/model/search';
+import {
+  requireNotOnboarded,
+  requireOnboarded,
+} from '@/features/onboarding/model/guards';
+import { validateOnboardingSearch } from '@/features/onboarding/model/search';
 
 export interface RouterContext {
   queryClient: QueryClient;
@@ -30,7 +40,10 @@ const rootRoute = createRootRouteWithContext<RouterContext>()({
 
 const authed = {
   getParentRoute: () => rootRoute,
-  beforeLoad: () => requireUser(),
+  beforeLoad: async ({ context }: { context: RouterContext }) => {
+    await requireUser();
+    await requireOnboarded(context.queryClient);
+  },
 };
 
 const guest = {
@@ -110,6 +123,50 @@ const weightRoute = createRoute({
   component: lazyRouteComponent(
     () => import('@/features/body'),
     'WeightLogPage',
+  ),
+});
+
+const nutritionRoute = createRoute({
+  ...authed,
+  path: '/nutrition',
+  validateSearch: validateDiarySearch,
+  component: lazyRouteComponent(
+    () => import('@/features/nutrition'),
+    'DiaryPage',
+  ),
+});
+
+const nutritionAddRoute = createRoute({
+  ...authed,
+  path: '/nutrition/add',
+  validateSearch: validateAddFoodSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/nutrition'),
+    'AddFoodPage',
+  ),
+});
+
+const nutritionEditRoute = createRoute({
+  ...authed,
+  path: '/nutrition/edit',
+  validateSearch: validateEditFoodSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/nutrition'),
+    'EditFoodPage',
+  ),
+});
+
+const onboardingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/onboarding',
+  beforeLoad: async ({ context }) => {
+    await requireUser();
+    await requireNotOnboarded(context.queryClient);
+  },
+  validateSearch: validateOnboardingSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/onboarding'),
+    'OnboardingPage',
   ),
 });
 
@@ -264,6 +321,10 @@ const routeTree = rootRoute.addChildren([
   bodyEditRoute,
   goalEditRoute,
   weightRoute,
+  nutritionRoute,
+  nutritionAddRoute,
+  nutritionEditRoute,
+  onboardingRoute,
   exercisesRoute,
   exerciseNewRoute,
   exerciseEditRoute,

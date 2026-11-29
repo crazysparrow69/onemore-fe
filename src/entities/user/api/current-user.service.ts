@@ -22,6 +22,7 @@ export const currentUserSchema = z.object({
   units: z.enum(UNITS),
   timeZone: z.string(),
   avatar: z.string().nullable(),
+  onboardedAt: z.string().nullable(),
   createdAt: z.string(),
 });
 
@@ -74,4 +75,13 @@ export async function patchCurrentUser(
   client: ApiClient = api,
 ): Promise<CurrentUser> {
   return parseResponse(currentUserSchema, await client.patch('/me', patch));
+}
+
+export async function completeOnboarding(
+  client: ApiClient = api,
+): Promise<CurrentUser> {
+  return parseResponse(
+    currentUserSchema,
+    await client.post('/me/onboarding', {}),
+  );
 }

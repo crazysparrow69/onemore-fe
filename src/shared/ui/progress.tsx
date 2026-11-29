@@ -1,0 +1,44 @@
+import { Progress as ProgressPrimitive } from 'radix-ui';
+import { cn } from '@/shared/lib/utils';
+
+function Progress({
+  value,
+  max,
+  over = false,
+  size = 'md',
+  className,
+  'aria-label': label,
+}: {
+  value: number;
+  max: number;
+  over?: boolean;
+  size?: 'sm' | 'md';
+  className?: string;
+  'aria-label': string;
+}) {
+  const total = Math.max(max, 1);
+  const filled = Math.min(Math.max(value, 0), total);
+
+  return (
+    <ProgressPrimitive.Root
+      value={filled}
+      max={total}
+      aria-label={label}
+      className={cn(
+        'relative w-full overflow-hidden rounded-full bg-secondary',
+        size === 'sm' ? 'h-1.5' : 'h-2.5',
+        className,
+      )}
+    >
+      <ProgressPrimitive.Indicator
+        className={cn(
+          'h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none',
+          over ? 'bg-destructive' : 'bg-primary',
+        )}
+        style={{ width: `${String((filled / total) * 100)}%` }}
+      />
+    </ProgressPrimitive.Root>
+  );
+}
+
+export { Progress };

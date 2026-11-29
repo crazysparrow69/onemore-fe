@@ -10,4 +10,7 @@ export const toast = {
   info(message: string) {
     sonner.info(message);
   },
+  undo(message: string, action: { label: string; onClick: () => void }) {
+    sonner.success(message, { action });
+  },
 };
