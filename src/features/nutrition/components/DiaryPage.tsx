@@ -8,6 +8,7 @@ import { DayNav } from '@/features/nutrition/components/DayNav';
 import { DaySummaryCard } from '@/features/nutrition/components/DaySummaryCard';
 import { MealSection } from '@/features/nutrition/components/MealSection';
 import { useDayDate } from '@/features/nutrition/model/use-day-date';
+import { useDaySwipe } from '@/features/nutrition/model/use-day-swipe';
 import { ErrorState } from '@/shared/ui/error-state';
 import { Skeleton } from '@/shared/ui/skeleton';
 
@@ -48,9 +49,10 @@ function DiaryPage() {
   const user = useCurrentUser();
   const day = useDay(date);
   const units = user.data?.units ?? 'kg';
+  const swipe = useDaySwipe(date, today);
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-4 pt-4 pb-8">
+    <main className="flex flex-1 flex-col gap-4 px-4 pt-4 pb-8" {...swipe}>
       <DayNav date={date} today={today} />
       {day.isPending ? <DiarySkeleton /> : null}
       {day.isError ? (

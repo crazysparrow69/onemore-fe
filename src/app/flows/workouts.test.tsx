@@ -390,6 +390,66 @@ describe('workouts', () => {
     });
   });
 
+  it('edits a saved workout and saves it under the same id', async () => {
+    const history = await renderAt(`/workouts/${saved.id}`);
+    expect(await screen.findByText('Evening workout')).toBeTruthy();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+    await waitFor(() => {
+      expect(history.location.pathname).toBe('/workout');
+    });
+    expect(await screen.findByText('Editing')).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'KG' })).toHaveProperty(
+      'value',
+      '60',
+    );
+
+    fireEvent.change(screen.getByRole('textbox', { name: 'REPS' }), {
+      target: { value: '10' },
+    });
+    fireEvent.click(screen.getByRole('link', { name: 'Finish' }));
+    await waitFor(() => {
+      expect(history.location.pathname).toBe('/workout/finish');
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(saveWorkout).toHaveBeenCalledTimes(1);
+    });
+    const [id, payload] = vi.mocked(saveWorkout).mock.calls[0] ?? [];
+    expect(id).toBe(saved.id);
+    expect(payload).toMatchObject({
+      name: 'Evening workout',
+      startedAt: saved.startedAt,
+      endedAt: saved.endedAt,
+      timeZone: 'Europe/Kyiv',
+      exercises: [
+        {
+          exerciseId: bench.id,
+          sets: [{ kind: 'working', weightKg: 60, reps: 10 }],
+        },
+      ],
+    });
+    await waitFor(() => {
+      expect(history.location.pathname).toBe(`/workouts/${saved.id}`);
+    });
+    expect(useDraftStore.getState().draft).toBeNull();
+  });
+
+  it('does not replace a running workout with an edit', async () => {
+    useDraftStore.getState().start(user.id);
+    const history = await renderAt(`/workouts/${saved.id}`);
+    expect(await screen.findByText('Evening workout')).toBeTruthy();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit' }));
+
+    expect(
+      await screen.findByText('Finish or cancel your current workout first'),
+    ).toBeTruthy();
+    expect(history.location.pathname).toBe(`/workouts/${saved.id}`);
+    expect(useDraftStore.getState().draft?.saved ?? null).toBeNull();
+  });
+
   it('shows the active workout bar outside the workout screens', async () => {
     useDraftStore.getState().start(user.id);
     await renderAt('/exercises');

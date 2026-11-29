@@ -20,7 +20,8 @@
   "training": {
     "title": "Training",
     "start": "Start empty workout",
-    "continue": "Continue workout"
+    "continue": "Continue workout",
+    "continueEdit": "Continue editing"
   },
   "templates": {
     "title": "Programs",
@@ -190,7 +191,9 @@
     "loading": "Loading",
     "retry": "Retry",
     "back": "Back",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "errors": {
     "generic": {
@@ -297,7 +300,10 @@
     "delete": "Delete",
     "deleteTitle": "Delete exercise?",
     "deleteHint": "The exercise disappears from the catalog. Logged workouts are not changed.",
-    "deleted": "Exercise deleted"
+    "deleted": "Exercise deleted",
+    "showPreview": "Show exercise details",
+    "hidePreview": "Hide exercise details",
+    "openExercise": "Open exercise"
   },
   "exerciseForm": {
     "titleNew": "New exercise",
@@ -433,7 +439,15 @@
       "finished": "Rest is over",
       "finishedAgo": "Rest ended {{time}} ago",
       "exerciseTitle": "Rest: {{name}}"
-    }
+    },
+    "edit": "Edit",
+    "editBusy": "Finish or cancel your current workout first",
+    "editTitle": "Editing",
+    "editBar": "Editing workout",
+    "editCancel": "Cancel editing",
+    "editCancelTitle": "Cancel editing?",
+    "editCancelHint": "The workout stays as it was saved.",
+    "editCancelConfirm": "Cancel editing"
   },
   "media": {
     "avatar": {

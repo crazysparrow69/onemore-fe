@@ -7,7 +7,10 @@ import {
   applyPreviousToSet,
   completedSetCount,
   createDraft,
+  draftFromWorkout,
   draftSchema,
+  elapsedSeconds,
+  isEditing,
   isFilled,
   MAX_EXERCISES,
   MAX_SETS,
@@ -23,6 +26,7 @@ import {
   type Draft,
   type FieldRule,
   type PickedExercise,
+  type WorkoutSource,
 } from '@/entities/training/model/draft';
 
 const weightReps: FieldRule[] = [
@@ -515,5 +519,89 @@ describe('last time hint', () => {
     draft = toggleSet(draft, exercise?.id ?? '', setId, now).draft;
     const result = applyPreviousToSet(draft, exercise?.id ?? '', setId, 'kg');
     expect(result.exercises[0]?.sets[1]?.weight).toBe('90');
+  });
+});
+
+describe('editing a saved workout', () => {
+  const source: WorkoutSource = {
+    id: 'w-saved',
+    templateId: 'tpl-1',
+    name: 'Push',
+    notes: null,
+    startedAt: '2026-11-25T10:00:00.000Z',
+    endedAt: '2026-11-25T11:00:00.000Z',
+    timeZone: 'Europe/Kyiv',
+    exercises: [
+      {
+        exerciseId: 'ex-A',
+        name: 'A',
+        image: null,
+        type: 'weight_reps',
+        custom: false,
+        notes: 'slow',
+        restSeconds: 90,
+        sets: [
+          {
+            kind: 'working',
+            weightKg: 100,
+            reps: 5,
+            durationS: null,
+            distanceM: null,
+            completedAt: '2026-11-25T10:20:00.000Z',
+          },
+        ],
+      },
+    ],
+  };
+
+  function edited(units: 'kg' | 'lb' = 'kg'): Draft {
+    return draftFromWorkout(source, units, () => weightReps, counter());
+  }
+
+  it('turns the saved workout into a draft with the same id and values', () => {
+    const draft = edited('lb');
+    expect(draft.id).toBe('w-saved');
+    expect(isEditing(draft)).toBe(true);
+    expect(draft.name).toBe('Push');
+    expect(draft.exercises[0]).toMatchObject({
+      exerciseId: 'ex-A',
+      notes: 'slow',
+      restSeconds: 90,
+      previous: null,
+    });
+    expect(draft.exercises[0]?.sets[0]).toMatchObject({
+      weight: '220.46',
+      reps: '5',
+      completedAt: '2026-11-25T10:20:00.000Z',
+    });
+    expect(draftSchema.safeParse(draft).success).toBe(true);
+  });
+
+  it('measures the saved duration instead of the running time', () => {
+    expect(elapsedSeconds(edited(), Date.now())).toBe(3600);
+    expect(isEditing(draftWith('A'))).toBe(false);
+  });
+
+  it('keeps the original end, time zone and program in the payload', () => {
+    const payload = toWorkoutPayload(edited(), {
+      units: 'kg',
+      timeZone: 'UTC',
+      endedAt: new Date('2026-11-25T11:00:00.000Z'),
+    });
+    expect(payload).toMatchObject({
+      templateId: 'tpl-1',
+      timeZone: 'Europe/Kyiv',
+      exercises: [{ sets: [{ weightKg: 100, reps: 5 }] }],
+    });
+  });
+
+  it('does not start the rest timer when a set is ticked', () => {
+    const draft = edited();
+    const exercise = draft.exercises[0];
+    const setId = exercise?.sets[0]?.id ?? '';
+    const reopened = toggleSet(draft, exercise?.id ?? '', setId, now).draft;
+    const again = toggleSet(reopened, exercise?.id ?? '', setId, now).draft;
+    expect(again.rest ?? null).toBeNull();
+    expect(again.exercises[0]?.sets[0]?.completedAt).not.toBeNull();
   });
 });

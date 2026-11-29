@@ -199,6 +199,9 @@ function EditorForm({ editor }: { editor: Editor }) {
               onChangeSet={(setId, key, value) => {
                 store.changeSet(exercise.id, setId, { [key]: value });
               }}
+              onRemoveSet={(setId) => {
+                store.removeSet(exercise.id, setId);
+              }}
             />
           ))}
         </div>

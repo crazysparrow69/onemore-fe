@@ -8,6 +8,7 @@ import {
   applyPreviousToSet,
   createDraft,
   draftFromTemplate,
+  draftFromWorkout,
   draftSchema,
   type FieldRule,
   moveExercise,
@@ -19,6 +20,7 @@ import {
   updateSet,
   type Draft,
   type PickedExercise,
+  type WorkoutSource,
   type SetKind,
   type SetValueKey,
 } from '@/entities/training/model/draft';
@@ -48,6 +50,12 @@ export interface DraftState {
   startFromTemplate: (
     ownerId: string,
     template: TemplateSource,
+    fieldsOf: (type: string) => FieldRule[],
+  ) => void;
+  startEdit: (
+    ownerId: string,
+    workout: WorkoutSource,
+    units: Units,
     fieldsOf: (type: string) => FieldRule[],
   ) => void;
   discard: () => void;
@@ -101,6 +109,12 @@ export const useDraftStore = create<DraftState>()(
               fieldsOf,
               newId,
             ),
+          });
+        },
+        startEdit: (ownerId, workout, units, fieldsOf) => {
+          set({
+            ownerId,
+            draft: draftFromWorkout(workout, units, fieldsOf, newId),
           });
         },
         discard: () => {

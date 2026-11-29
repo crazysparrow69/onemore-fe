@@ -1,12 +1,16 @@
 import { Link } from '@tanstack/react-router';
-import { Check } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ExerciseListItem } from '@/entities/exercise/api/exercises.service';
 import { ExercisePlaceholder } from '@/entities/exercise/components/ExercisePlaceholder';
+import { ExercisePreview } from '@/entities/exercise/components/ExercisePreview';
 import { mediaUrl } from '@/entities/media/model/media-url';
 import type { ExerciseLabels } from '@/entities/exercise/model/labels';
 import { cn } from '@/shared/lib/utils';
 import { Button } from '@/shared/ui/button';
+import { Collapsible } from '@/shared/ui/collapsible';
+import { IconButton } from '@/shared/ui/icon-button';
 import { Text } from '@/shared/ui/text';
 
 function ExerciseThumb({
@@ -52,6 +56,9 @@ function ExerciseRow({
   pick?: { selected: boolean; onToggle: () => void };
 }) {
   const { t } = useTranslation();
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewLoaded, setPreviewLoaded] = useState(false);
+  const previewId = `preview-${exercise.id}`;
   const muscles = exercise.primaryMuscles
     .map((id) => labels.muscle(id))
     .join(', ');
@@ -73,14 +80,14 @@ function ExerciseRow({
   );
 
   return (
-    <li className="border-b border-border last:border-b-0">
+    <li className="relative border-b border-border last:border-b-0">
       {pick ? (
         <Button
           type="button"
           variant="row"
           size="row"
           aria-pressed={pick.selected}
-          className="gap-3"
+          className="gap-3 pr-12"
           onClick={pick.onToggle}
         >
           {content}
@@ -97,7 +104,7 @@ function ExerciseRow({
           </span>
         </Button>
       ) : (
-        <Button asChild variant="row" size="row" className="gap-3">
+        <Button asChild variant="row" size="row" className="gap-3 pr-12">
           <Link
             to="/exercises/$exerciseId"
             params={{ exerciseId: exercise.id }}
@@ -106,6 +113,31 @@ function ExerciseRow({
           </Link>
         </Button>
       )}
+      <IconButton
+        aria-label={t(
+          previewOpen ? 'catalog.hidePreview' : 'catalog.showPreview',
+        )}
+        aria-expanded={previewOpen}
+        aria-controls={previewId}
+        className={cn(
+          'absolute top-4.5 -right-2.5 bg-transparent text-muted-foreground',
+        )}
+        onClick={() => {
+          setPreviewLoaded(true);
+          setPreviewOpen((open) => !open);
+        }}
+      >
+        <ChevronDown
+          aria-hidden
+          className={cn(
+            'transition-transform duration-300 motion-reduce:transition-none',
+            previewOpen ? 'rotate-180' : '',
+          )}
+        />
+      </IconButton>
+      <Collapsible id={previewId} open={previewOpen}>
+        {previewLoaded ? <ExercisePreview exerciseId={exercise.id} /> : null}
+      </Collapsible>
     </li>
   );
 }

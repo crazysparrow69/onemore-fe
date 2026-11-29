@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '@/entities/user/api/use-auth';
 import { ProgramsSection } from '@/features/templates/components/ProgramsSection';
+import { isEditing } from '@/entities/training/model/draft';
 import {
   useDraftStore,
   useWorkoutDraft,
@@ -43,7 +44,11 @@ function TrainingPage() {
           }
         }}
       >
-        {draft ? t('training.continue') : t('training.start')}
+        {draft
+          ? isEditing(draft)
+            ? t('training.continueEdit')
+            : t('training.continue')
+          : t('training.start')}
       </Button>
 
       <ProgramsSection />

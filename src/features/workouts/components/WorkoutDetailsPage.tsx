@@ -1,9 +1,10 @@
 import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
-import { ArrowLeft, Ellipsis, FilePlus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Ellipsis, FilePlus, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCurrentUser } from '@/entities/user/api/use-auth';
 import { ExerciseThumb } from '@/entities/exercise/components/ExerciseRow';
 import { useEditorLaunch } from '@/features/templates/model/use-launch';
+import { useEditWorkout } from '@/features/workouts/model/use-edit-workout';
 import {
   useDeleteWorkout,
   useWorkout,
@@ -41,6 +42,7 @@ function WorkoutDetailsPage() {
   const menu = useSheet<'actions' | 'delete'>();
   const remove = useDeleteWorkout(workoutId);
   const launch = useEditorLaunch();
+  const editing = useEditWorkout();
   const units = user.data?.units ?? 'kg';
   const data = workout.data;
   const notFound = hasErrorCode(workout.error, 'WORKOUT_NOT_FOUND');
@@ -73,14 +75,29 @@ function WorkoutDetailsPage() {
           <ArrowLeft aria-hidden />
         </IconButton>
         {data ? (
-          <IconButton
-            aria-label={t('workout.detailsMenu')}
-            onClick={() => {
-              menu.show('actions');
-            }}
-          >
-            <Ellipsis aria-hidden />
-          </IconButton>
+          <div className="flex items-center gap-2">
+            <IconButton
+              aria-label={t('workout.edit')}
+              disabled={!editing.ready}
+              onClick={() => {
+                if (editing.busy) {
+                  toast.error(t('workout.editBusy'));
+                } else {
+                  editing.edit(data);
+                }
+              }}
+            >
+              <Pencil aria-hidden />
+            </IconButton>
+            <IconButton
+              aria-label={t('workout.detailsMenu')}
+              onClick={() => {
+                menu.show('actions');
+              }}
+            >
+              <Ellipsis aria-hidden />
+            </IconButton>
+          </div>
         ) : null}
       </header>
 

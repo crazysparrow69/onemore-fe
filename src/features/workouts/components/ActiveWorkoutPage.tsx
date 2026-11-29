@@ -9,7 +9,11 @@ import { RestTimerPanel } from '@/features/workouts/components/RestTimerPanel';
 import { ExerciseCard } from '@/features/workouts/components/ExerciseCard';
 import { ExerciseMenuSheet } from '@/entities/training/components/ExerciseMenuSheet';
 import { SetKindSheet } from '@/entities/training/components/SetKindSheet';
-import { completedSetCount } from '@/entities/training/model/draft';
+import {
+  completedSetCount,
+  elapsedSeconds,
+  isEditing,
+} from '@/entities/training/model/draft';
 import {
   useDraftStore,
   useWorkoutDraft,
@@ -73,7 +77,8 @@ function ActiveWorkoutPage() {
   }
 
   const units = user.data.units;
-  const elapsed = (now - new Date(draft.startedAt).getTime()) / 1000;
+  const editing = isEditing(draft);
+  const elapsed = elapsedSeconds(draft, now);
   const menuTarget = draft.exercises.find((item) => item.id === menuExercise);
   const restTarget = draft.exercises.find((item) => item.id === restExercise);
   const rest = draft.rest ?? null;
@@ -98,22 +103,24 @@ function ActiveWorkoutPage() {
             weight="semibold"
             className="min-w-0 flex-1 truncate"
           >
-            {t('workout.title')}
+            {editing ? t('workout.editTitle') : t('workout.title')}
           </Text>
-          <IconButton
-            aria-label={t('workout.rest.timer')}
-            className={rest ? 'w-auto gap-1.5 px-3 text-primary' : ''}
-            onClick={() => {
-              setManualRestOpen(true);
-            }}
-          >
-            <Timer aria-hidden />
-            {rest ? (
-              <Text as="span" size="sm" weight="medium" numeric>
-                {formatClock(restLeftSeconds(rest, now))}
-              </Text>
-            ) : null}
-          </IconButton>
+          {editing ? null : (
+            <IconButton
+              aria-label={t('workout.rest.timer')}
+              className={rest ? 'w-auto gap-1.5 px-3 text-primary' : ''}
+              onClick={() => {
+                setManualRestOpen(true);
+              }}
+            >
+              <Timer aria-hidden />
+              {rest ? (
+                <Text as="span" size="sm" weight="medium" numeric>
+                  {formatClock(restLeftSeconds(rest, now))}
+                </Text>
+              ) : null}
+            </IconButton>
+          )}
           <Button asChild size="sm" className="rounded-full px-4">
             <Link to="/workout/finish">{t('workout.finish')}</Link>
           </Button>
@@ -179,6 +186,9 @@ function ActiveWorkoutPage() {
               onUsePrevious={(setId) => {
                 store.copyPreviousToSet(exercise.id, setId, units);
               }}
+              onRemoveSet={(setId) => {
+                store.removeSet(exercise.id, setId);
+              }}
             />
           ))}
         </div>
@@ -196,7 +206,7 @@ function ActiveWorkoutPage() {
             setConfirmingCancel(true);
           }}
         >
-          {t('workout.cancel')}
+          {editing ? t('workout.editCancel') : t('workout.cancel')}
         </Button>
       </div>
 
@@ -299,16 +309,22 @@ function ActiveWorkoutPage() {
       <ConfirmSheet
         open={confirmingCancel}
         onOpenChange={setConfirmingCancel}
-        title={t('workout.cancelTitle')}
+        title={
+          editing ? t('workout.editCancelTitle') : t('workout.cancelTitle')
+        }
         cancelLabel={t('workout.keepGoing')}
-        confirmLabel={t('workout.cancelConfirm')}
+        confirmLabel={
+          editing ? t('workout.editCancelConfirm') : t('workout.cancelConfirm')
+        }
         onConfirm={() => {
           setConfirmingCancel(false);
           collapse();
           store.discard();
         }}
       >
-        <Text tone="muted">{t('workout.cancelHint')}</Text>
+        <Text tone="muted">
+          {editing ? t('workout.editCancelHint') : t('workout.cancelHint')}
+        </Text>
       </ConfirmSheet>
     </main>
   );

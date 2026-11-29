@@ -7,6 +7,7 @@ import {
   previousValues,
   matchPrevious,
   type PreviousExercise,
+  type PreviousSet,
 } from '@/entities/training/model/previous';
 import {
   templateLinkSchema,
@@ -67,6 +68,13 @@ export const draftExerciseSchema = z.object({
 });
 export type DraftExercise = z.infer<typeof draftExerciseSchema>;
 
+export const savedWorkoutSchema = z.object({
+  endedAt: z.string(),
+  templateId: z.string().nullable(),
+  timeZone: z.string(),
+});
+export type SavedWorkout = z.infer<typeof savedWorkoutSchema>;
+
 export const draftSchema = z.object({
   id: z.string(),
   startedAt: z.string(),
@@ -74,6 +82,7 @@ export const draftSchema = z.object({
   notes: z.string(),
   rest: restSchema.nullable().optional(),
   template: templateLinkSchema.nullable().optional(),
+  saved: savedWorkoutSchema.nullable().optional(),
   exercises: z.array(draftExerciseSchema),
 });
 export type Draft = z.infer<typeof draftSchema>;
@@ -178,6 +187,73 @@ export function draftFromTemplate(
         })),
       })),
   };
+}
+
+export interface WorkoutSource {
+  id: string;
+  templateId: string | null;
+  name: string;
+  notes: string | null;
+  startedAt: string;
+  endedAt: string;
+  timeZone: string;
+  exercises: {
+    exerciseId: string;
+    name: string;
+    image: string | null;
+    type: string;
+    custom: boolean;
+    notes: string | null;
+    restSeconds: number | null;
+    sets: (PreviousSet & { completedAt: string | null })[];
+  }[];
+}
+
+export function draftFromWorkout(
+  workout: WorkoutSource,
+  units: Units,
+  fieldsOf: (type: string) => FieldRule[],
+  newId: IdFactory,
+): Draft {
+  return {
+    id: workout.id,
+    startedAt: workout.startedAt,
+    name: workout.name,
+    notes: workout.notes ?? '',
+    saved: {
+      endedAt: workout.endedAt,
+      templateId: workout.templateId,
+      timeZone: workout.timeZone,
+    },
+    exercises: workout.exercises
+      .slice(0, MAX_EXERCISES)
+      .map((exercise): DraftExercise => ({
+        id: newId(),
+        exerciseId: exercise.exerciseId,
+        name: exercise.name,
+        image: exercise.image,
+        type: exercise.type,
+        custom: exercise.custom,
+        fields: fieldsOf(exercise.type),
+        notes: exercise.notes ?? '',
+        restSeconds: exercise.restSeconds,
+        previous: null,
+        sets: exercise.sets.slice(0, MAX_SETS).map((set) => ({
+          ...emptySet(newId(), set.kind),
+          ...previousValues(set, units),
+          completedAt: set.completedAt,
+        })),
+      })),
+  };
+}
+
+export function isEditing(draft: Draft): boolean {
+  return draft.saved != null;
+}
+
+export function elapsedSeconds(draft: Draft, now: number): number {
+  const end = draft.saved ? new Date(draft.saved.endedAt).getTime() : now;
+  return (end - new Date(draft.startedAt).getTime()) / 1000;
 }
 
 export function exerciseFromPicked(item: PickedExercise, newId: IdFactory) {
@@ -465,7 +541,7 @@ export function toggleSet(
     ...filled,
     completedAt: now.toISOString(),
   }));
-  const rest = exercise.restSeconds ?? 0;
+  const rest = isEditing(draft) ? 0 : (exercise.restSeconds ?? 0);
   return {
     draft:
       rest > 0
@@ -549,11 +625,11 @@ export function toWorkoutPayload(
 ): WorkoutPayload {
   return {
     name: draft.name.trim(),
-    templateId: draft.template?.id ?? null,
+    templateId: draft.template?.id ?? draft.saved?.templateId ?? null,
     notes: blankToNull(draft.notes),
     startedAt: draft.startedAt,
     endedAt: options.endedAt.toISOString(),
-    timeZone: options.timeZone,
+    timeZone: draft.saved?.timeZone ?? options.timeZone,
     exercises: draft.exercises.map((exercise) => ({
       exerciseId: exercise.exerciseId,
       notes: blankToNull(exercise.notes),

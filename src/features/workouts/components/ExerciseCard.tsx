@@ -32,6 +32,7 @@ function ExerciseCard({
   onChangeSet,
   onToggleSet,
   onUsePrevious,
+  onRemoveSet,
 }: {
   exercise: DraftExercise;
   units: Units;
@@ -43,6 +44,7 @@ function ExerciseCard({
   onChangeSet: (setId: string, key: SetValueKey, value: string) => void;
   onToggleSet: (setId: string) => boolean;
   onUsePrevious: (setId: string) => void;
+  onRemoveSet: (setId: string) => void;
 }) {
   const { t } = useTranslation();
   const [notesOpen, setNotesOpen] = useState(exercise.notes.length > 0);
@@ -147,6 +149,9 @@ function ExerciseCard({
             }}
             onUsePrevious={() => {
               onUsePrevious(set.id);
+            }}
+            onRemove={() => {
+              onRemoveSet(set.id);
             }}
             onToggle={() => {
               if (!onToggleSet(set.id)) {

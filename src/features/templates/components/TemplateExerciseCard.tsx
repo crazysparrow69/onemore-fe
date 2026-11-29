@@ -25,6 +25,7 @@ function TemplateExerciseCard({
   onAddSet,
   onSetKind,
   onChangeSet,
+  onRemoveSet,
 }: {
   exercise: EditorExercise;
   units: Units;
@@ -34,6 +35,7 @@ function TemplateExerciseCard({
   onAddSet: () => void;
   onSetKind: (setId: string, current: SetKind) => void;
   onChangeSet: (setId: string, key: SetValueKey, value: string) => void;
+  onRemoveSet: (setId: string) => void;
 }) {
   const { t } = useTranslation();
   const [notesOpen, setNotesOpen] = useState(exercise.notes.length > 0);
@@ -140,6 +142,9 @@ function TemplateExerciseCard({
             }}
             onChange={(key, value) => {
               onChangeSet(set.id, key, value);
+            }}
+            onRemove={() => {
+              onRemoveSet(set.id);
             }}
           />
         ))}

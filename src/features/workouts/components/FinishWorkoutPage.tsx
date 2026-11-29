@@ -12,6 +12,7 @@ import { computeTemplateUpdate } from '@/features/templates/model/update-from-wo
 import { useSaveWorkout } from '@/entities/training/api/use-workouts';
 import {
   completedSetCount,
+  elapsedSeconds,
   toWorkoutPayload,
   unfinishedSetCount,
   type Draft,
@@ -60,12 +61,7 @@ function FinishForm({ draft, user }: { draft: Draft; user: CurrentUser }) {
   );
   const [minutes, setMinutes] = useState(() =>
     String(
-      Math.max(
-        1,
-        Math.round(
-          (openedAt.getTime() - new Date(draft.startedAt).getTime()) / 60_000,
-        ),
-      ),
+      Math.max(1, Math.round(elapsedSeconds(draft, openedAt.getTime()) / 60)),
     ),
   );
 
