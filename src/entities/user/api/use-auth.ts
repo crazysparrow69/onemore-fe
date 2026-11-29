@@ -138,7 +138,7 @@ export function useSignOut() {
   return useMutation({
     mutationFn: signOut,
     onSuccess: async () => {
-      queryClient.removeQueries({ queryKey: authKeys.all });
+      queryClient.clear();
       toast.success(t('auth.toast.signedOut'));
       await navigate({ to: '/sign-in' });
     },

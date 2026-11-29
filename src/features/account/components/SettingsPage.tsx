@@ -1,3 +1,4 @@
+import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { AccountScreen } from '@/features/account/components/AccountScreen';
 import { SettingsForm } from '@/features/account/components/SettingsForm';
@@ -9,6 +10,7 @@ import { Button } from '@/shared/ui/button';
 
 function SettingsPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const signOut = useSignOut();
   const requestReset = useRequestPasswordReset();
 
@@ -38,6 +40,16 @@ function SettingsPage() {
             }}
           >
             {t('settings.signOut')}
+          </Button>
+          <Button
+            type="button"
+            variant="danger"
+            fullWidth
+            onClick={() => {
+              void navigate({ to: '/settings/delete-account' });
+            }}
+          >
+            {t('settings.deleteAccount')}
           </Button>
         </>
       )}

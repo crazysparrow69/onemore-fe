@@ -10,7 +10,9 @@ export const buttonVariants = cva(
         secondary:
           'bg-secondary text-secondary-foreground hover:bg-secondary/80 active:bg-secondary/70 disabled:bg-muted disabled:text-muted-foreground',
         destructive:
-          'bg-secondary text-destructive hover:bg-secondary/80 active:bg-secondary/70 disabled:bg-muted disabled:text-muted-foreground',
+          'bg-destructive/15 text-destructive hover:bg-destructive/25 active:bg-destructive/30 disabled:bg-muted disabled:text-muted-foreground',
+        danger:
+          'bg-red-600 text-white hover:bg-red-600/90 active:bg-red-600/80 disabled:bg-muted disabled:text-muted-foreground',
         ghost:
           'hover:bg-accent hover:text-accent-foreground disabled:text-muted-foreground',
         link: 'text-primary underline-offset-4 hover:underline disabled:text-muted-foreground',

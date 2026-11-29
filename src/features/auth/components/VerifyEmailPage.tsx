@@ -6,7 +6,7 @@ import {
   useVerifyEmail,
 } from '@/entities/user/api/use-auth';
 import { AuthScreen } from '@/features/auth/components/AuthScreen';
-import { CodeForm } from '@/features/auth/components/CodeForm';
+import { CodeForm } from '@/shared/ui/code-form';
 
 function VerifyEmailPage() {
   const { email } = useSearch({ from: '/verify-email' });
@@ -34,7 +34,12 @@ function VerifyEmailForm({ email }: { email: string }) {
         submitLabel={t('auth.verify.submit')}
         resendLabel={t('auth.verify.resend')}
         resendInLabel={(seconds) => t('auth.verify.resendIn', { seconds })}
-        changeEmailLabel={t('auth.verify.changeEmail')}
+        secondaryAction={{
+          label: t('auth.verify.changeEmail'),
+          onClick: () => {
+            void navigate({ to: '/sign-up' });
+          },
+        }}
         pending={verify.isPending}
         resendPending={resend.isPending}
         onSubmit={(code) => {
@@ -42,9 +47,6 @@ function VerifyEmailForm({ email }: { email: string }) {
         }}
         onResend={() => {
           resend.mutate(email);
-        }}
-        onChangeEmail={() => {
-          void navigate({ to: '/sign-up' });
         }}
       />
     </AuthScreen>

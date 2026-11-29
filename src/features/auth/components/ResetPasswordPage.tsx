@@ -12,7 +12,7 @@ import {
   useResetPassword,
 } from '@/entities/user/api/use-auth';
 import { AuthScreen } from '@/features/auth/components/AuthScreen';
-import { CodeForm } from '@/features/auth/components/CodeForm';
+import { CodeForm } from '@/shared/ui/code-form';
 import { fieldError } from '@/shared/lib/field-error';
 import {
   newPasswordSchema,
@@ -57,7 +57,12 @@ function ResetPasswordFlow({ email }: { email: string }) {
         submitLabel={t('auth.reset.codeSubmit')}
         resendLabel={t('auth.reset.resend')}
         resendInLabel={(seconds) => t('auth.reset.resendIn', { seconds })}
-        changeEmailLabel={t('auth.reset.changeEmail')}
+        secondaryAction={{
+          label: t('auth.reset.changeEmail'),
+          onClick: () => {
+            void navigate({ to: '/forgot-password' });
+          },
+        }}
         pending={check.isPending}
         resendPending={resend.isPending}
         onSubmit={(value) => {
@@ -72,9 +77,6 @@ function ResetPasswordFlow({ email }: { email: string }) {
         }}
         onResend={() => {
           resend.mutate(email);
-        }}
-        onChangeEmail={() => {
-          void navigate({ to: '/forgot-password' });
         }}
       />
     </AuthScreen>

@@ -236,7 +236,32 @@
     "save": "Save",
     "saved": "Settings saved",
     "changePassword": "Change password",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "deleteAccount": "Delete account",
+    "delete": {
+      "title": "Delete account",
+      "description": "Your account and everything in it will be erased: workouts, programs, your own exercises and photos, food diary, weight history, goals and settings.",
+      "warning": "This cannot be undone.",
+      "send": "Send a code to {{email}}",
+      "codeSent": "We sent a code to your email",
+      "codeDescription": "Enter the 6-digit code we sent to {{email}} to confirm deletion.",
+      "code": "Confirmation code",
+      "codePlaceholder": "000000",
+      "confirm": "Delete forever",
+      "resend": "Send the code again",
+      "resendIn": "Send again in {{seconds}} s",
+      "deleted": "Your account has been deleted",
+      "errors": {
+        "invalidCode": "The code is wrong. Please check it and try again.",
+        "codeExpired": "The code has expired. Request a new one.",
+        "tooManyAttempts": "Too many wrong attempts. Request a new code.",
+        "tooSoon": "A code was sent a moment ago. Wait a minute before requesting another.",
+        "mailFailed": "We could not send the email. Please try again.",
+        "failed": "We could not delete everything. Please try again with the same code.",
+        "network": "Can't reach the server. Check your connection and try again.",
+        "generic": "Something went wrong. Please try again."
+      }
+    }
   },
   "catalog": {
     "title": "Exercises",

@@ -1,13 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { z } from 'zod';
 import { Button } from '@/shared/ui/button';
+import { type ButtonVariantProps } from '@/shared/ui/button-variants';
 import { OTP_LENGTH, OtpField } from '@/shared/ui/otp-field';
 import { fieldError } from '@/shared/lib/field-error';
-import { codeSchema, type CodeValues } from '@/features/auth/model/schema';
-import { useCountdown } from '@/features/auth/model/use-countdown';
+import { useCountdown } from '@/shared/lib/use-countdown';
 
 const RESEND_DELAY_SECONDS = 60;
+
+const codeSchema = z.object({
+  code: z.string().regex(/^\d{6}$/, { error: 'validation.code' }),
+});
+
+type CodeValues = z.infer<typeof codeSchema>;
 
 interface CodeFormProps {
   label: string;
@@ -15,12 +22,13 @@ interface CodeFormProps {
   submitLabel: string;
   resendLabel: string;
   resendInLabel: (seconds: number) => string;
-  changeEmailLabel: string;
+  secondaryAction: { label: string; onClick: () => void };
+  submitVariant?: ButtonVariantProps['variant'];
+  autoSubmit?: boolean;
   pending: boolean;
   resendPending: boolean;
   onSubmit: (code: string) => void;
   onResend: () => void;
-  onChangeEmail: () => void;
 }
 
 function CodeForm({
@@ -29,12 +37,13 @@ function CodeForm({
   submitLabel,
   resendLabel,
   resendInLabel,
-  changeEmailLabel,
+  secondaryAction,
+  submitVariant,
+  autoSubmit = true,
   pending,
   resendPending,
   onSubmit,
   onResend,
-  onChangeEmail,
 }: CodeFormProps) {
   const { t } = useTranslation();
   const countdown = useCountdown(RESEND_DELAY_SECONDS);
@@ -68,12 +77,17 @@ function CodeForm({
             const digits = event.target.value.replace(/\D/g, '');
             event.target.value = digits;
             void field.onChange(event);
-            if (digits.length === OTP_LENGTH && !pending) {
+            if (autoSubmit && digits.length === OTP_LENGTH && !pending) {
               void submit();
             }
           }}
         />
-        <Button type="submit" fullWidth loading={pending}>
+        <Button
+          type="submit"
+          variant={submitVariant}
+          fullWidth
+          loading={pending}
+        >
           {submitLabel}
         </Button>
       </form>
@@ -92,8 +106,8 @@ function CodeForm({
             ? resendInLabel(countdown.remaining)
             : resendLabel}
         </Button>
-        <Button type="button" variant="ghost" onClick={onChangeEmail}>
-          {changeEmailLabel}
+        <Button type="button" variant="ghost" onClick={secondaryAction.onClick}>
+          {secondaryAction.label}
         </Button>
       </div>
     </>

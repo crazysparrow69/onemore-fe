@@ -85,6 +85,26 @@ describe('createApiClient', () => {
     expect(authorization(callAt(calls, 0))).toBe('Bearer token-1');
   });
 
+  it('applies a per-request timeout only when asked to', async () => {
+    const calls: InternalAxiosRequestConfig[] = [];
+    const adapter: AxiosAdapter = (config) => {
+      calls.push(config);
+      return Promise.resolve(response(config, 204, ''));
+    };
+    const client = createApiClient({
+      adapter,
+      getAccessToken: () => Promise.resolve(null),
+      refreshAccessToken: () => Promise.resolve(null),
+      onUnauthorized: vi.fn(),
+    });
+
+    await client.post('/slow', {}, { timeoutMs: 60_000 });
+    await client.post('/fast', {});
+
+    expect(callAt(calls, 0).timeout).toBe(60_000);
+    expect(callAt(calls, 1).timeout).toBe(10_000);
+  });
+
   it('sends query params and skips undefined ones', async () => {
     const calls: InternalAxiosRequestConfig[] = [];
     const adapter: AxiosAdapter = (config) => {

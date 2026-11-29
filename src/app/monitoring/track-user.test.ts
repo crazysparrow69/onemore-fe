@@ -2,7 +2,6 @@ import { setUser } from '@sentry/react';
 import { QueryClient } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 import { trackUser } from '@/app/monitoring/track-user';
-import { authKeys } from '@/entities/user/api/auth.keys';
 import { currentUserQuery } from '@/entities/user/api/current-user.query';
 import type { CurrentUser } from '@/entities/user/api/current-user.service';
 
@@ -30,7 +29,7 @@ describe('trackUser', () => {
     queryClient.setQueryData(currentUserQuery.queryKey, user);
     expect(setUser).toHaveBeenLastCalledWith({ id: 'user-1' });
 
-    queryClient.removeQueries({ queryKey: authKeys.all });
+    queryClient.clear();
     expect(setUser).toHaveBeenLastCalledWith(null);
 
     stop();

@@ -17,9 +17,13 @@ declare module 'axios' {
 
 export type ApiParams = Record<string, string | number | undefined>;
 
+export interface RequestOptions {
+  timeoutMs?: number;
+}
+
 export interface ApiClient {
   get(path: string, params?: ApiParams): Promise<unknown>;
-  post(path: string, body: unknown): Promise<unknown>;
+  post(path: string, body: unknown, options?: RequestOptions): Promise<unknown>;
   put(path: string, body: unknown): Promise<unknown>;
   patch(path: string, body: unknown): Promise<unknown>;
   delete(path: string): Promise<void>;
@@ -86,8 +90,12 @@ export function createApiClient(deps: ApiClientDeps): ApiClient {
       const response = await instance.get<unknown>(path, { params });
       return response.data;
     },
-    async post(path, body) {
-      const response = await instance.post<unknown>(path, body);
+    async post(path, body, options) {
+      const response = await instance.post<unknown>(path, body, {
+        ...(options?.timeoutMs === undefined
+          ? {}
+          : { timeout: options.timeoutMs }),
+      });
       return response.data;
     },
     async put(path, body) {

@@ -86,6 +86,15 @@ const settingsRoute = createRoute({
   ),
 });
 
+const deleteAccountRoute = createRoute({
+  ...authed,
+  path: '/settings/delete-account',
+  component: lazyRouteComponent(
+    () => import('@/features/account'),
+    'DeleteAccountPage',
+  ),
+});
+
 const bodyRoute = createRoute({
   ...authed,
   path: '/body',
@@ -347,6 +356,7 @@ const routeTree = rootRoute.addChildren([
   profileRoute,
   profileEditRoute,
   settingsRoute,
+  deleteAccountRoute,
   bodyRoute,
   bodySetupRoute,
   bodyEditRoute,
