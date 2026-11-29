@@ -95,7 +95,8 @@
       "password": "Password",
       "passwordPlaceholder": "At least 8 characters",
       "submit": "Sign in",
-      "switch": "Don't have an account? Sign up"
+      "switch": "Don't have an account? Sign up",
+      "forgot": "Forgot password?"
     },
     "signUp": {
       "title": "Sign up",
@@ -111,7 +112,10 @@
     "toast": {
       "signedUp": "Account created",
       "signedIn": "Signed in",
-      "signedOut": "Signed out"
+      "signedOut": "Signed out",
+      "emailVerified": "Email confirmed",
+      "codeSent": "We sent a new code",
+      "passwordChanged": "Password changed"
     },
     "errors": {
       "invalidCredentials": "The email or password you entered is incorrect. Please double-check and try again.",
@@ -119,7 +123,44 @@
       "passwordTooShort": "Password must be 8-128 characters.",
       "network": "Can't reach the server. Check your connection and try again.",
       "googleFailed": "Couldn't sign in with Google. Please try again.",
-      "generic": "Something went wrong on our side. Please try again."
+      "generic": "Something went wrong on our side. Please try again.",
+      "emailNotVerified": "Confirm your email first. We sent you a code.",
+      "invalidCode": "The code is wrong. Check it and try again.",
+      "codeExpired": "The code has expired. Request a new one.",
+      "tooManyAttempts": "Too many wrong attempts. Request a new code."
+    },
+    "verify": {
+      "title": "Confirm your email",
+      "description": "We sent a 6-digit code to {{email}}. Enter it to finish signing up.",
+      "code": "Code",
+      "codePlaceholder": "123456",
+      "submit": "Confirm",
+      "resend": "Send the code again",
+      "resendIn": "Send again in {{seconds}} s",
+      "changeEmail": "Use another email"
+    },
+    "forgot": {
+      "title": "Reset password",
+      "description": "Enter your email and we will send you a 6-digit code.",
+      "email": "Email",
+      "emailPlaceholder": "example@gmail.com",
+      "submit": "Send code",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "codeTitle": "Enter the code",
+      "codeDescription": "We sent a 6-digit code to {{email}}.",
+      "code": "Code",
+      "codePlaceholder": "123456",
+      "codeSubmit": "Continue",
+      "resend": "Send the code again",
+      "resendIn": "Send again in {{seconds}} s",
+      "changeEmail": "Use another email",
+      "passwordTitle": "New password",
+      "passwordDescription": "Choose a new password for {{email}}.",
+      "password": "New password",
+      "passwordPlaceholder": "At least 8 characters",
+      "passwordSubmit": "Save password"
     }
   },
   "validation": {
@@ -142,7 +183,8 @@
     "foodName": "Name must be 1 to 200 characters",
     "foodCalories": "Enter a whole number from 0 to 10,000",
     "foodMacro": "Enter a number from 0 to 1000",
-    "foodAmount": "Enter an amount above 0"
+    "foodAmount": "Enter an amount above 0",
+    "code": "Enter the 6-digit code"
   },
   "common": {
     "loading": "Loading",
@@ -193,6 +235,7 @@
     "timeZone": "Time zone",
     "save": "Save",
     "saved": "Settings saved",
+    "changePassword": "Change password",
     "signOut": "Sign out"
   },
   "catalog": {

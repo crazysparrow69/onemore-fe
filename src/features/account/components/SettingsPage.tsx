@@ -1,12 +1,16 @@
 import { useTranslation } from 'react-i18next';
 import { AccountScreen } from '@/features/account/components/AccountScreen';
 import { SettingsForm } from '@/features/account/components/SettingsForm';
-import { useSignOut } from '@/entities/user/api/use-auth';
+import {
+  useRequestPasswordReset,
+  useSignOut,
+} from '@/entities/user/api/use-auth';
 import { Button } from '@/shared/ui/button';
 
 function SettingsPage() {
   const { t } = useTranslation();
   const signOut = useSignOut();
+  const requestReset = useRequestPasswordReset();
 
   return (
     <AccountScreen title={t('settings.title')}>
@@ -16,6 +20,17 @@ function SettingsPage() {
           <Button
             type="button"
             variant="secondary"
+            fullWidth
+            loading={requestReset.isPending}
+            onClick={() => {
+              requestReset.mutate(user.email);
+            }}
+          >
+            {t('settings.changePassword')}
+          </Button>
+          <Button
+            type="button"
+            variant="destructive"
             fullWidth
             loading={signOut.isPending}
             onClick={() => {

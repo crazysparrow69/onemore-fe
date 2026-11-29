@@ -25,6 +25,7 @@ vi.mock('@/entities/user/api/auth.service', () => ({
   signInWithGoogle: vi.fn(() => Promise.resolve()),
   getAccessToken: vi.fn(() => Promise.resolve(null)),
   refreshAccessToken: vi.fn(() => Promise.resolve(null)),
+  requestPasswordReset: vi.fn(() => Promise.resolve()),
 }));
 
 vi.mock('@/entities/user/api/current-user.service', async (importOriginal) => ({

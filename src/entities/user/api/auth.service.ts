@@ -4,6 +4,7 @@ import {
   type BetterAuthVanillaAdapterInstance,
 } from '@neon/neon-js/auth/vanilla/adapters';
 import { neonAuthUrl } from '@/shared/lib/client-env';
+import { rememberMailLanguage } from '@/entities/user/api/mail-language.service';
 import {
   AuthError,
   toAuthError,
@@ -77,12 +78,86 @@ async function call<T>(
   }
 }
 
+interface OtpOutcome {
+  error?: unknown;
+}
+
+function assertOk(result: OtpOutcome, fallback: AuthErrorCode): void {
+  if (result.error) {
+    throw toAuthError(result.error, fallback);
+  }
+}
+
+interface EmailOtpApi {
+  verifyEmail(input: { email: string; otp: string }): Promise<OtpOutcome>;
+  sendVerificationOtp(input: {
+    email: string;
+    type: 'email-verification';
+  }): Promise<OtpOutcome>;
+  checkVerificationOtp(input: {
+    email: string;
+    otp: string;
+    type: 'forget-password';
+  }): Promise<OtpOutcome>;
+  resetPassword(input: {
+    email: string;
+    otp: string;
+    password: string;
+  }): Promise<OtpOutcome>;
+}
+
+interface ForgetPasswordApi {
+  emailOtp(input: { email: string }): Promise<OtpOutcome>;
+}
+
+function hasMethods(value: unknown, names: readonly string[]): boolean {
+  const objectLike =
+    typeof value === 'function' ||
+    (typeof value === 'object' && value !== null);
+  return (
+    objectLike &&
+    names.every((name) => typeof Reflect.get(value, name) === 'function')
+  );
+}
+
+function isEmailOtpApi(value: unknown): value is EmailOtpApi {
+  return hasMethods(value, [
+    'verifyEmail',
+    'sendVerificationOtp',
+    'checkVerificationOtp',
+    'resetPassword',
+  ]);
+}
+
+function isForgetPasswordApi(value: unknown): value is ForgetPasswordApi {
+  return hasMethods(value, ['emailOtp']);
+}
+
+function emailOtpApi(): EmailOtpApi {
+  const api: unknown = Reflect.get(getClient(), 'emailOtp');
+  if (!isEmailOtpApi(api)) {
+    throw new AuthError('generic');
+  }
+  return api;
+}
+
+function forgetPasswordApi(): ForgetPasswordApi {
+  const api: unknown = Reflect.get(getClient(), 'forgetPassword');
+  if (!isForgetPasswordApi(api)) {
+    throw new AuthError('generic');
+  }
+  return api;
+}
+
+export type SignUpOutcome = 'signedIn' | 'verifyEmail';
+
 export async function signUpWithEmail(input: {
   email: string;
   password: string;
   username: string;
-}): Promise<void> {
-  await call(async () => {
+}): Promise<SignUpOutcome> {
+  return call(async () => {
+    await rememberMailLanguage(input.email);
     const result = await getClient().signUp.email({
       email: input.email,
       password: input.password,
@@ -91,6 +166,7 @@ export async function signUpWithEmail(input: {
     if (result.error) {
       throw toAuthError(result.error, 'generic');
     }
+    return result.data.token ? 'signedIn' : 'verifyEmail';
   }, 'generic');
 }
 
@@ -107,6 +183,74 @@ export async function signInWithEmail(input: {
       throw toAuthError(result.error, 'invalidCredentials');
     }
   }, signInFallback);
+}
+
+export async function verifyEmailCode(input: {
+  email: string;
+  code: string;
+}): Promise<void> {
+  await call(async () => {
+    assertOk(
+      await emailOtpApi().verifyEmail({
+        email: input.email,
+        otp: input.code,
+      }),
+      'invalidCode',
+    );
+  }, 'generic');
+}
+
+export async function resendVerificationCode(email: string): Promise<void> {
+  await call(async () => {
+    await rememberMailLanguage(email);
+    assertOk(
+      await emailOtpApi().sendVerificationOtp({
+        email,
+        type: 'email-verification',
+      }),
+      'generic',
+    );
+  }, 'generic');
+}
+
+export async function requestPasswordReset(email: string): Promise<void> {
+  await call(async () => {
+    await rememberMailLanguage(email);
+    assertOk(await forgetPasswordApi().emailOtp({ email }), 'generic');
+  }, 'generic');
+}
+
+export async function checkPasswordResetCode(input: {
+  email: string;
+  code: string;
+}): Promise<void> {
+  await call(async () => {
+    assertOk(
+      await emailOtpApi().checkVerificationOtp({
+        email: input.email,
+        otp: input.code,
+        type: 'forget-password',
+      }),
+      'invalidCode',
+    );
+  }, 'generic');
+}
+
+export async function resetPassword(input: {
+  email: string;
+  code: string;
+  password: string;
+}): Promise<void> {
+  await call(async () => {
+    assertOk(
+      await emailOtpApi().resetPassword({
+        email: input.email,
+        otp: input.code,
+        password: input.password,
+      }),
+      'invalidCode',
+    );
+  }, 'generic');
 }
 
 export async function signInWithGoogle(): Promise<void> {

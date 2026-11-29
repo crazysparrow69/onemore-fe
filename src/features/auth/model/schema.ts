@@ -28,3 +28,15 @@ export const signUpSchema = z.object({
 
 export type SignInValues = z.infer<typeof signInSchema>;
 export type SignUpValues = z.infer<typeof signUpSchema>;
+
+export const codeSchema = z.object({
+  code: z.string().regex(/^\d{6}$/, { error: 'validation.code' }),
+});
+
+export const forgotPasswordSchema = z.object({ email });
+
+export const newPasswordSchema = z.object({ password });
+
+export type CodeValues = z.infer<typeof codeSchema>;
+export type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
+export type NewPasswordValues = z.infer<typeof newPasswordSchema>;

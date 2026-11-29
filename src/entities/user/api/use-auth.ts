@@ -10,10 +10,16 @@ import {
 } from '@/entities/user/api/auth-error';
 import { authKeys } from '@/entities/user/api/auth.keys';
 import {
+  checkPasswordResetCode,
+  getSession,
+  requestPasswordReset,
+  resendVerificationCode,
+  resetPassword,
   signInWithEmail,
   signInWithGoogle,
   signOut,
   signUpWithEmail,
+  verifyEmailCode,
 } from '@/entities/user/api/auth.service';
 import { currentUserQuery } from '@/entities/user/api/current-user.query';
 
@@ -23,6 +29,10 @@ type AuthMessageKey =
   | 'auth.errors.passwordTooShort'
   | 'auth.errors.network'
   | 'auth.errors.googleFailed'
+  | 'auth.errors.emailNotVerified'
+  | 'auth.errors.invalidCode'
+  | 'auth.errors.codeExpired'
+  | 'auth.errors.tooManyAttempts'
   | 'auth.errors.generic';
 
 const MESSAGE_KEYS: Record<AuthErrorCode, AuthMessageKey> = {
@@ -31,6 +41,10 @@ const MESSAGE_KEYS: Record<AuthErrorCode, AuthMessageKey> = {
   passwordTooShort: 'auth.errors.passwordTooShort',
   network: 'auth.errors.network',
   googleFailed: 'auth.errors.googleFailed',
+  emailNotVerified: 'auth.errors.emailNotVerified',
+  invalidCode: 'auth.errors.invalidCode',
+  codeExpired: 'auth.errors.codeExpired',
+  tooManyAttempts: 'auth.errors.tooManyAttempts',
   generic: 'auth.errors.generic',
 };
 
@@ -61,7 +75,14 @@ export function useSignUp() {
 
   return useMutation({
     mutationFn: signUpWithEmail,
-    onSuccess: async () => {
+    onSuccess: async (outcome, variables) => {
+      if (outcome === 'verifyEmail') {
+        await navigate({
+          to: '/verify-email',
+          search: { email: variables.email },
+        });
+        return;
+      }
       await queryClient.invalidateQueries({ queryKey: authKeys.currentUser() });
       toast.success(t('auth.toast.signedUp'));
       await navigate({ to: '/' });
@@ -84,7 +105,15 @@ export function useSignIn() {
       toast.success(t('auth.toast.signedIn'));
       await navigate({ to: '/' });
     },
-    onError: (error) => {
+    onError: async (error, variables) => {
+      if (isAuthFailure(error) && error.code === 'emailNotVerified') {
+        toast.info(t(messageKey(error)));
+        await navigate({
+          to: '/verify-email',
+          search: { email: variables.email },
+        });
+        return;
+      }
       toast.error(t(messageKey(error)));
     },
   });
@@ -115,6 +144,117 @@ export function useSignOut() {
     },
     onError: (error) => {
       toast.error(t(messageKey(error)));
+    },
+  });
+}
+
+export function useVerifyEmail() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: verifyEmailCode,
+    onSuccess: async () => {
+      toast.success(t('auth.toast.emailVerified'));
+      if (await getSession()) {
+        await queryClient.invalidateQueries({
+          queryKey: authKeys.currentUser(),
+        });
+        await navigate({ to: '/' });
+        return;
+      }
+      await navigate({ to: '/sign-in' });
+    },
+    onError: (error) => {
+      toast.error(t(messageKey(error)));
+    },
+  });
+}
+
+export function useResendVerification() {
+  const { t } = useTranslation();
+
+  return useMutation({
+    mutationFn: resendVerificationCode,
+    onSuccess: () => {
+      toast.success(t('auth.toast.codeSent'));
+    },
+    onError: (error) => {
+      toast.error(t(messageKey(error)));
+    },
+  });
+}
+
+export function useRequestPasswordReset(
+  options: { navigateAfter?: boolean } = {},
+) {
+  const { navigateAfter = true } = options;
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+
+  return useMutation({
+    mutationFn: requestPasswordReset,
+    onSuccess: async (_data, email) => {
+      if (navigateAfter) {
+        await navigate({ to: '/reset-password', search: { email } });
+        return;
+      }
+      toast.success(t('auth.toast.codeSent'));
+    },
+    onError: (error) => {
+      toast.error(t(messageKey(error)));
+    },
+  });
+}
+
+export function useCheckResetCode() {
+  const { t } = useTranslation();
+
+  return useMutation({
+    mutationFn: checkPasswordResetCode,
+    onError: (error) => {
+      toast.error(t(messageKey(error)));
+    },
+  });
+}
+
+export function useResetPassword(options: { onCodeRejected: () => void }) {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (input: {
+      email: string;
+      code: string;
+      password: string;
+    }) => {
+      await resetPassword(input);
+      await signInWithEmail({ email: input.email, password: input.password });
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: authKeys.currentUser() });
+      toast.success(t('auth.toast.passwordChanged'));
+      await navigate({ to: '/' });
+    },
+    onError: async (error, variables) => {
+      if (isAuthFailure(error) && error.code === 'emailNotVerified') {
+        await navigate({
+          to: '/verify-email',
+          search: { email: variables.email },
+        });
+        return;
+      }
+      toast.error(t(messageKey(error)));
+      if (
+        isAuthFailure(error) &&
+        (error.code === 'invalidCode' ||
+          error.code === 'codeExpired' ||
+          error.code === 'tooManyAttempts')
+      ) {
+        options.onCodeRejected();
+      }
     },
   });
 }

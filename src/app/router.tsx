@@ -17,6 +17,7 @@ import {
 } from '@/entities/exercise/model/catalog-search';
 import { completeSocialSignIn } from '@/features/auth/model/callback';
 import { requireGuest, requireUser } from '@/features/auth/model/guards';
+import { validateEmailSearch } from '@/features/auth/model/search';
 import {
   validateAddFoodSearch,
   validateDiarySearch,
@@ -304,6 +305,35 @@ const signUpRoute = createRoute({
   component: lazyRouteComponent(() => import('@/features/auth'), 'SignUpPage'),
 });
 
+const verifyEmailRoute = createRoute({
+  ...guest,
+  path: '/verify-email',
+  validateSearch: validateEmailSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/auth'),
+    'VerifyEmailPage',
+  ),
+});
+
+const forgotPasswordRoute = createRoute({
+  ...guest,
+  path: '/forgot-password',
+  component: lazyRouteComponent(
+    () => import('@/features/auth'),
+    'ForgotPasswordPage',
+  ),
+});
+
+const resetPasswordRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/reset-password',
+  validateSearch: validateEmailSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/auth'),
+    'ResetPasswordPage',
+  ),
+});
+
 const callbackRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/auth/callback',
@@ -340,6 +370,9 @@ const routeTree = rootRoute.addChildren([
   programRoute,
   signInRoute,
   signUpRoute,
+  verifyEmailRoute,
+  forgotPasswordRoute,
+  resetPasswordRoute,
   callbackRoute,
 ]);
 

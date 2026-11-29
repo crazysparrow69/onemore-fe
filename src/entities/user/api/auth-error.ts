@@ -4,6 +4,10 @@ export const AUTH_ERROR_CODES = [
   'passwordTooShort',
   'network',
   'googleFailed',
+  'emailNotVerified',
+  'invalidCode',
+  'codeExpired',
+  'tooManyAttempts',
   'generic',
 ] as const;
 
@@ -130,6 +134,18 @@ function fromCode(code: string): AuthError | undefined {
     code === 'weak_password'
   ) {
     return new AuthError('passwordTooShort');
+  }
+  if (code === 'EMAIL_NOT_VERIFIED') {
+    return new AuthError('emailNotVerified');
+  }
+  if (code === 'INVALID_OTP') {
+    return new AuthError('invalidCode');
+  }
+  if (code === 'OTP_EXPIRED') {
+    return new AuthError('codeExpired');
+  }
+  if (code === 'TOO_MANY_ATTEMPTS') {
+    return new AuthError('tooManyAttempts');
   }
   const known = knownCode(code);
   if (!known) {

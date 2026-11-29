@@ -21,6 +21,7 @@ const VALIDATION_KEYS = [
   'validation.foodCalories',
   'validation.foodMacro',
   'validation.foodAmount',
+  'validation.code',
 ] as const;
 
 type ValidationKey = (typeof VALIDATION_KEYS)[number];

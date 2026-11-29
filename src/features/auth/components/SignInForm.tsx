@@ -67,6 +67,11 @@ function SignInForm() {
           error={fieldError(t, form.formState.errors.password?.message)}
           {...form.register('password')}
         />
+        <Text size="sm" tone="muted" className="text-right">
+          <Link to="/forgot-password" className="text-primary">
+            {t('auth.signIn.forgot')}
+          </Link>
+        </Text>
         <Button type="submit" fullWidth loading={signIn.isPending}>
           {t('auth.signIn.submit')}
         </Button>
