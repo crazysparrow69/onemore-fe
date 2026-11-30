@@ -1,9 +1,8 @@
-import { skipToken, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { authKeys } from '@/entities/user/api/auth.keys';
-import type { CurrentUser } from '@/entities/user/api/current-user.service';
+import { currentUserQuery } from '@/entities/user/api/current-user.query';
 import { isEditing } from '@/entities/training/model/draft';
 import { useWorkoutDraft } from '@/entities/training/model/draft-store';
 import { formatClock } from '@/entities/training/model/format';
@@ -23,10 +22,7 @@ function ActiveWorkoutBar() {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
-  const user = useQuery<CurrentUser>({
-    queryKey: authKeys.currentUser(),
-    queryFn: skipToken,
-  });
+  const user = useQuery({ ...currentUserQuery, enabled: false });
   const draft = useWorkoutDraft(user.data?.id);
   const now = useNow();
 

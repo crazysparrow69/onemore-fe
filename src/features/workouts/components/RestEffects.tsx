@@ -1,8 +1,7 @@
-import { skipToken, useQuery } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { authKeys } from '@/entities/user/api/auth.keys';
-import type { CurrentUser } from '@/entities/user/api/current-user.service';
+import { currentUserQuery } from '@/entities/user/api/current-user.query';
 import { useDraftStore } from '@/entities/training/model/draft-store';
 import { formatClock } from '@/entities/training/model/format';
 import { playRestSignal } from '@/shared/lib/rest-signal';
@@ -13,10 +12,7 @@ const CHECK_MS = 250;
 
 function RestEffects() {
   const { t } = useTranslation();
-  const user = useQuery<CurrentUser>({
-    queryKey: authKeys.currentUser(),
-    queryFn: skipToken,
-  });
+  const user = useQuery({ ...currentUserQuery, enabled: false });
   const userId = user.data?.id;
   const endsAt = useDraftStore((state) =>
     userId !== undefined && state.ownerId === userId

@@ -46,7 +46,11 @@ function Button({
           ) : (
             leftIcon
           )}
-          {children}
+          {typeof children === 'string' || typeof children === 'number' ? (
+            <span>{children}</span>
+          ) : (
+            children
+          )}
         </>
       )}
     </Comp>
