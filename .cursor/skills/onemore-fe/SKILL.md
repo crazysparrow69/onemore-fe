@@ -87,6 +87,7 @@ Rule details and rationale: [reference/api-and-auth.md](reference/api-and-auth.m
 - Tests assert behavior, not user-visible copy. Do not assert translated strings, labels, or toast text. See the Tests section in [reference/frontend-patterns.md](reference/frontend-patterns.md).
 - TypeScript: no `any`, no non-null `!` and no `as` casts on API data; narrow with types or Zod. Do not disable lint rules inline to make code pass.
 - Components: function components, named exports, one component per file, small and focused. shadcn primitives live in `src/shared/ui` and are composed, not forked per feature.
+- JSX stays declarative: function bodies and complex logic are declared in the component body, and the returned JSX only calls or uses them. Move out: handlers and callbacks with a real body (more than one statement, a condition, a loop, a nested callback), nested ternaries, multi-condition ternaries, and conditional objects that contain functions. Keep inline: one-line anonymous calls (`onClick={() => onRemove(set.id)}`, `() => { void query.refetch(); }`), simple `cond ? a : b` and `cond && <X />`, and short `map`s. A `map` with a block body or large markup becomes a component in its own file, or, if short, a `const` in the component body. Helpers that use no props, state, or hooks live outside the component.
 - Match the style of neighbouring code. No unrelated refactors, no drive-by renames.
 
 Patterns with examples: [reference/frontend-patterns.md](reference/frontend-patterns.md).

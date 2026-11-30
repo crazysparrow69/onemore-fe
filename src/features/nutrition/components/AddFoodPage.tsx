@@ -106,16 +106,18 @@ function AddFoodPage() {
     });
   }
 
+  const handleBack = () => {
+    if (picked) {
+      setPicked(null);
+    } else {
+      backToDiary();
+    }
+  };
+
   return (
     <NutritionScreen
       title={t('nutrition.add.title', { meal: mealLabel(t, meal) })}
-      onBack={() => {
-        if (picked) {
-          setPicked(null);
-        } else {
-          backToDiary();
-        }
-      }}
+      onBack={handleBack}
     >
       {picked === null ? (
         <FoodSearch

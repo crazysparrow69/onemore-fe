@@ -71,6 +71,24 @@ function ExercisePage() {
       ].filter((chip): chip is string => chip !== null)
     : [];
 
+  function renderError() {
+    if (notFound) {
+      return (
+        <NotFoundState className="px-4 py-4" message={t('catalog.notFound')}>
+          <Link to="/exercises">{t('catalog.toList')}</Link>
+        </NotFoundState>
+      );
+    }
+    return (
+      <ErrorState
+        className="px-4 py-4"
+        onRetry={() => {
+          void exercise.refetch();
+        }}
+      />
+    );
+  }
+
   return (
     <main className="flex flex-1 flex-col pb-8">
       <header className="flex items-center justify-between px-4 pt-4 pb-3">
@@ -97,20 +115,7 @@ function ExercisePage() {
         </div>
       ) : null}
 
-      {exercise.isError && !data ? (
-        notFound ? (
-          <NotFoundState className="px-4 py-4" message={t('catalog.notFound')}>
-            <Link to="/exercises">{t('catalog.toList')}</Link>
-          </NotFoundState>
-        ) : (
-          <ErrorState
-            className="px-4 py-4"
-            onRetry={() => {
-              void exercise.refetch();
-            }}
-          />
-        )
-      ) : null}
+      {exercise.isError && !data ? renderError() : null}
 
       {data ? (
         <>

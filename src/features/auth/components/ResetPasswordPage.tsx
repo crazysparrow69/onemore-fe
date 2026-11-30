@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Navigate, useNavigate, useSearch } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/shared/ui/button';
@@ -46,6 +46,17 @@ function ResetPasswordFlow({ email }: { email: string }) {
       />
     );
   }
+
+  const checkCode = (value: string) => {
+    check.mutate(
+      { email, code: value },
+      {
+        onSuccess: () => {
+          setCode(value);
+        },
+      },
+    );
+  };
   return (
     <AuthScreen title={t('auth.reset.codeTitle')}>
       <Text tone="muted" className="mb-6 text-center">
@@ -65,16 +76,7 @@ function ResetPasswordFlow({ email }: { email: string }) {
         }}
         pending={check.isPending}
         resendPending={resend.isPending}
-        onSubmit={(value) => {
-          check.mutate(
-            { email, code: value },
-            {
-              onSuccess: () => {
-                setCode(value);
-              },
-            },
-          );
-        }}
+        onSubmit={checkCode}
         onResend={() => {
           resend.mutate(email);
         }}
@@ -101,6 +103,12 @@ function NewPasswordForm({
     defaultValues: { password: '' },
   });
 
+  const handlePasswordSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    void form.handleSubmit((values) => {
+      reset.mutate({ email, code, password: values.password });
+    })(event);
+  };
+
   return (
     <AuthScreen title={t('auth.reset.passwordTitle')}>
       <Text tone="muted" className="mb-6 text-center">
@@ -109,11 +117,7 @@ function NewPasswordForm({
       <form
         className="flex flex-col gap-5"
         noValidate
-        onSubmit={(event) => {
-          void form.handleSubmit((values) => {
-            reset.mutate({ email, code, password: values.password });
-          })(event);
-        }}
+        onSubmit={handlePasswordSubmit}
       >
         <TextField
           label={t('auth.reset.password')}

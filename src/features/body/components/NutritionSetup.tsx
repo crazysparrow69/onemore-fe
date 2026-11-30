@@ -30,17 +30,16 @@ function NutritionSetup({
   const weight = useLatestWeight();
   const queries = [body, goal, weight];
 
+  const refetchAll = () => {
+    for (const query of queries) {
+      void query.refetch();
+    }
+  };
+
   if (queries.some((query) => query.isError)) {
     return (
       <div className="flex flex-col gap-5">
-        <ErrorState
-          message={t('body.loadError')}
-          onRetry={() => {
-            for (const query of queries) {
-              void query.refetch();
-            }
-          }}
-        />
+        <ErrorState message={t('body.loadError')} onRetry={refetchAll} />
         {footer}
       </div>
     );

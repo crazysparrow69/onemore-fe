@@ -40,6 +40,11 @@ function ExercisePhotos({
     return null;
   }
 
+  const showPhoto = (position: number) => {
+    setPaused(true);
+    setIndex(position);
+  };
+
   return (
     <div className="flex flex-col items-center gap-2 bg-white pb-3 text-black">
       <Button
@@ -75,8 +80,7 @@ function ExercisePhotos({
                 position === index % count ? 'bg-black' : 'bg-black/25',
               )}
               onClick={() => {
-                setPaused(true);
-                setIndex(position);
+                showPhoto(position);
               }}
             />
           ))}

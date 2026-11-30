@@ -31,6 +31,25 @@ function TargetDetails({
   const ownProtein = body?.proteinGPerKg ?? null;
   const ownFat = body?.fatSharePercent ?? null;
 
+  const proteinLabel =
+    ownProtein === null
+      ? t('body.automatic')
+      : `${formatNumber(ownProtein, language)} ${perKg}`;
+  const fatLabel =
+    ownFat === null
+      ? t('body.automatic')
+      : `${formatNumber(ownFat, language)}%`;
+
+  function rateSuffix(rateKgPerWeek: number | null) {
+    if (rateKgPerWeek === null) {
+      return '';
+    }
+    return `, ${t('goal.perWeek', {
+      value: formatWeight(rateKgPerWeek, units, language),
+      unit: unitLabel(t, units),
+    })}`;
+  }
+
   return (
     <div className="flex flex-col gap-4">
       {inputs ? (
@@ -52,12 +71,7 @@ function TargetDetails({
             </Stat>
             <Stat label={t('goal.title')}>
               {t(`goal.types.${inputs.goalType}`)}
-              {inputs.rateKgPerWeek !== null
-                ? `, ${t('goal.perWeek', {
-                    value: formatWeight(inputs.rateKgPerWeek, units, language),
-                    unit: unitLabel(t, units),
-                  })}`
-                : ''}
+              {rateSuffix(inputs.rateKgPerWeek)}
             </Stat>
           </dl>
         </section>
@@ -122,14 +136,8 @@ function TargetDetails({
         {ownProtein !== null || ownFat !== null ? (
           <Text size="sm" tone="muted">
             {t('target.ownMacros', {
-              protein:
-                ownProtein === null
-                  ? t('body.automatic')
-                  : `${formatNumber(ownProtein, language)} ${perKg}`,
-              fat:
-                ownFat === null
-                  ? t('body.automatic')
-                  : `${formatNumber(ownFat, language)}%`,
+              protein: proteinLabel,
+              fat: fatLabel,
             })}
           </Text>
         ) : null}

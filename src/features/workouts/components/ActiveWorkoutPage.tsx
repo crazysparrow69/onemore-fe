@@ -13,6 +13,7 @@ import {
   completedSetCount,
   elapsedSeconds,
   isEditing,
+  type DraftExercise,
 } from '@/entities/training/model/draft';
 import {
   useDraftStore,
@@ -89,6 +90,94 @@ function ActiveWorkoutPage() {
   function collapse() {
     void router.navigate({ to: '/' });
   }
+
+  const toggleSet = (exerciseId: string, setId: string) => {
+    unlockRestAudio();
+    return store.toggleSet(exerciseId, setId, units);
+  };
+
+  const openKindSheet = (
+    exercise: DraftExercise,
+    setId: string,
+    kind: string,
+  ) => {
+    const index = exercise.sets.findIndex((s) => s.id === setId);
+    setKindSheet({ exerciseId: exercise.id, setId, number: index + 1, kind });
+  };
+
+  const currentKind =
+    kindSheet?.kind === 'warmup' ||
+    kindSheet?.kind === 'drop' ||
+    kindSheet?.kind === 'failure'
+      ? kindSheet.kind
+      : 'working';
+
+  const handleRestOpenChange = (open: boolean) => {
+    if (!open) {
+      setRestExercise(null);
+    }
+  };
+
+  const pickRest = (seconds: number | null) => {
+    if (restExercise) {
+      store.setRestSeconds(restExercise, seconds);
+    }
+    setRestExercise(null);
+  };
+
+  const startManualRest = (seconds: number | null) => {
+    if (seconds !== null) {
+      unlockRestAudio();
+      store.startRest(seconds);
+    }
+    setManualRestOpen(false);
+  };
+
+  const handleKindSheetOpenChange = (open: boolean) => {
+    if (!open) {
+      setKindSheet(null);
+    }
+  };
+
+  const changeKind = (kind: 'warmup' | 'working' | 'drop' | 'failure') => {
+    if (kindSheet) {
+      store.changeSet(kindSheet.exerciseId, kindSheet.setId, { kind });
+    }
+    setKindSheet(null);
+  };
+
+  const removeKindSet = () => {
+    if (kindSheet) {
+      store.removeSet(kindSheet.exerciseId, kindSheet.setId);
+    }
+    setKindSheet(null);
+  };
+
+  const handleMenuOpenChange = (open: boolean) => {
+    if (!open) {
+      setMenuExercise(null);
+    }
+  };
+
+  const moveMenuExercise = (direction: 1 | -1) => {
+    if (menuExercise) {
+      store.moveExercise(menuExercise, direction);
+    }
+    setMenuExercise(null);
+  };
+
+  const removeMenuExercise = () => {
+    if (menuExercise) {
+      store.removeExercise(menuExercise);
+    }
+    setMenuExercise(null);
+  };
+
+  const confirmCancel = () => {
+    setConfirmingCancel(false);
+    collapse();
+    store.discard();
+  };
 
   return (
     <main className="flex flex-1 flex-col pb-10">
@@ -168,21 +257,12 @@ function ActiveWorkoutPage() {
                 store.addSet(exercise.id);
               }}
               onSetKind={(setId, kind) => {
-                const index = exercise.sets.findIndex((s) => s.id === setId);
-                setKindSheet({
-                  exerciseId: exercise.id,
-                  setId,
-                  number: index + 1,
-                  kind,
-                });
+                openKindSheet(exercise, setId, kind);
               }}
               onChangeSet={(setId, key, value) => {
                 store.changeSet(exercise.id, setId, { [key]: value });
               }}
-              onToggleSet={(setId) => {
-                unlockRestAudio();
-                return store.toggleSet(exercise.id, setId, units);
-              }}
+              onToggleSet={(setId) => toggleSet(exercise.id, setId)}
               onUsePrevious={(setId) => {
                 store.copyPreviousToSet(exercise.id, setId, units);
               }}
@@ -220,22 +300,13 @@ function ActiveWorkoutPage() {
 
       <RestPickerSheet
         open={restTarget !== undefined}
-        onOpenChange={(open) => {
-          if (!open) {
-            setRestExercise(null);
-          }
-        }}
+        onOpenChange={handleRestOpenChange}
         title={t('workout.rest.exerciseTitle', {
           name: restTarget?.name ?? '',
         })}
         current={restTarget?.restSeconds ?? null}
         allowOff
-        onPick={(seconds) => {
-          if (restExercise) {
-            store.setRestSeconds(restExercise, seconds);
-          }
-          setRestExercise(null);
-        }}
+        onPick={pickRest}
       />
 
       <RestPickerSheet
@@ -244,66 +315,26 @@ function ActiveWorkoutPage() {
         title={t('workout.rest.timer')}
         current={null}
         allowOff={false}
-        onPick={(seconds) => {
-          if (seconds !== null) {
-            unlockRestAudio();
-            store.startRest(seconds);
-          }
-          setManualRestOpen(false);
-        }}
+        onPick={startManualRest}
       />
 
       <SetKindSheet
         open={kindSheet !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setKindSheet(null);
-          }
-        }}
+        onOpenChange={handleKindSheetOpenChange}
         number={kindSheet?.number ?? 1}
-        current={
-          kindSheet?.kind === 'warmup' ||
-          kindSheet?.kind === 'drop' ||
-          kindSheet?.kind === 'failure'
-            ? kindSheet.kind
-            : 'working'
-        }
-        onKind={(kind) => {
-          if (kindSheet) {
-            store.changeSet(kindSheet.exerciseId, kindSheet.setId, { kind });
-          }
-          setKindSheet(null);
-        }}
-        onRemove={() => {
-          if (kindSheet) {
-            store.removeSet(kindSheet.exerciseId, kindSheet.setId);
-          }
-          setKindSheet(null);
-        }}
+        current={currentKind}
+        onKind={changeKind}
+        onRemove={removeKindSet}
       />
 
       <ExerciseMenuSheet
         open={menuTarget !== undefined}
-        onOpenChange={(open) => {
-          if (!open) {
-            setMenuExercise(null);
-          }
-        }}
+        onOpenChange={handleMenuOpenChange}
         title={menuTarget?.name ?? ''}
         canMoveUp={menuIndex > 0}
         canMoveDown={menuIndex >= 0 && menuIndex < draft.exercises.length - 1}
-        onMove={(direction) => {
-          if (menuExercise) {
-            store.moveExercise(menuExercise, direction);
-          }
-          setMenuExercise(null);
-        }}
-        onRemove={() => {
-          if (menuExercise) {
-            store.removeExercise(menuExercise);
-          }
-          setMenuExercise(null);
-        }}
+        onMove={moveMenuExercise}
+        onRemove={removeMenuExercise}
       />
 
       <ConfirmSheet
@@ -316,11 +347,7 @@ function ActiveWorkoutPage() {
         confirmLabel={
           editing ? t('workout.editCancelConfirm') : t('workout.cancelConfirm')
         }
-        onConfirm={() => {
-          setConfirmingCancel(false);
-          collapse();
-          store.discard();
-        }}
+        onConfirm={confirmCancel}
       >
         <Text tone="muted">
           {editing ? t('workout.editCancelHint') : t('workout.cancelHint')}

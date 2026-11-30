@@ -25,6 +25,21 @@ function TrainingPage() {
     void router.navigate({ to: '/workout' });
   }
 
+  function startLabel() {
+    if (!draft) {
+      return t('training.start');
+    }
+    return isEditing(draft)
+      ? t('training.continueEdit')
+      : t('training.continue');
+  }
+
+  const startWorkout = () => {
+    if (user.data) {
+      start(user.data.id);
+    }
+  };
+
   return (
     <main className="flex flex-1 flex-col gap-6 px-4 pt-4 pb-8">
       <Text as="h1" size="2xl" weight="semibold">
@@ -38,17 +53,9 @@ function TrainingPage() {
         disabled={!user.data}
         leftIcon={<Plus className="size-6" aria-hidden />}
         className="gap-3 py-4"
-        onClick={() => {
-          if (user.data) {
-            start(user.data.id);
-          }
-        }}
+        onClick={startWorkout}
       >
-        {draft
-          ? isEditing(draft)
-            ? t('training.continueEdit')
-            : t('training.continue')
-          : t('training.start')}
+        {startLabel()}
       </Button>
 
       <ProgramsSection />

@@ -33,6 +33,14 @@ function DeleteAccountFlow({ email }: { email: string }) {
     void navigate({ to: '/settings' });
   };
 
+  const requestDeletionCode = () => {
+    requestCode.mutate(undefined, {
+      onSuccess: () => {
+        setStep('code');
+      },
+    });
+  };
+
   if (step === 'confirm') {
     return (
       <>
@@ -45,13 +53,7 @@ function DeleteAccountFlow({ email }: { email: string }) {
           variant="danger"
           fullWidth
           loading={requestCode.isPending}
-          onClick={() => {
-            requestCode.mutate(undefined, {
-              onSuccess: () => {
-                setStep('code');
-              },
-            });
-          }}
+          onClick={requestDeletionCode}
         >
           {t('settings.delete.send', { email })}
         </Button>

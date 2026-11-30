@@ -138,6 +138,30 @@ function ExerciseCatalog({
     );
   }
 
+  const handleSearchChange = (value: string) => {
+    setText(value);
+    applyQuery.run(value);
+  };
+
+  const toggleMine = () => {
+    onSearchChange((previous) => ({
+      ...previous,
+      mine: filters.mine ? undefined : true,
+    }));
+  };
+
+  function rowPick(exercise: (typeof items)[number]) {
+    if (!pick) {
+      return undefined;
+    }
+    return {
+      selected: pick.selected.has(exercise.id),
+      onToggle: () => {
+        pick.onToggle(exercise);
+      },
+    };
+  }
+
   return (
     <main className="flex flex-1 flex-col">
       <header className="sticky top-0 z-10 flex flex-col gap-3 bg-background px-4 pt-4 pb-3">
@@ -171,10 +195,7 @@ function ExerciseCatalog({
         </div>
         <SearchField
           value={text}
-          onValueChange={(value) => {
-            setText(value);
-            applyQuery.run(value);
-          }}
+          onValueChange={handleSearchChange}
           placeholder={t('catalog.searchPlaceholder')}
           aria-label={t('catalog.searchPlaceholder')}
           clearLabel={t('catalog.clearSearch')}
@@ -204,12 +225,7 @@ function ExerciseCatalog({
           size="chip"
           aria-pressed={filters.mine}
           className="self-start aria-pressed:text-primary aria-pressed:ring-2 aria-pressed:ring-primary"
-          onClick={() => {
-            onSearchChange((previous) => ({
-              ...previous,
-              mine: filters.mine ? undefined : true,
-            }));
-          }}
+          onClick={toggleMine}
         >
           {t('catalog.mine')}
         </Button>
@@ -272,16 +288,7 @@ function ExerciseCatalog({
                 key={exercise.id}
                 exercise={exercise}
                 labels={labels}
-                pick={
-                  pick
-                    ? {
-                        selected: pick.selected.has(exercise.id),
-                        onToggle: () => {
-                          pick.onToggle(exercise);
-                        },
-                      }
-                    : undefined
-                }
+                pick={rowPick(exercise)}
               />
             ))}
           </ul>
@@ -341,17 +348,14 @@ function ExerciseListPage() {
   const search = listRoute.useSearch();
   const navigate = listRoute.useNavigate();
 
-  return (
-    <ExerciseCatalog
-      search={search}
-      onSearchChange={(update) => {
-        void navigate({
-          search: (previous) => update(previous),
-          replace: true,
-        });
-      }}
-    />
-  );
+  const updateSearch = (update: (previous: CatalogSearch) => CatalogSearch) => {
+    void navigate({
+      search: (previous) => update(previous),
+      replace: true,
+    });
+  };
+
+  return <ExerciseCatalog search={search} onSearchChange={updateSearch} />;
 }
 
 export { ExerciseCatalog, ExerciseListPage };

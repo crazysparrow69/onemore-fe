@@ -74,15 +74,21 @@ function TemplateExercisePickerPage() {
     back();
   }
 
+  const updateSearch = (
+    update: (
+      previous: import('../../../entities/exercise/model/catalog-search').CatalogSearch,
+    ) => import('../../../entities/exercise/model/catalog-search').CatalogSearch,
+  ) => {
+    void navigate({
+      search: (previous) => update(previous),
+      replace: true,
+    });
+  };
+
   return (
     <ExerciseCatalog
       search={search}
-      onSearchChange={(update) => {
-        void navigate({
-          search: (previous) => update(previous),
-          replace: true,
-        });
-      }}
+      onSearchChange={updateSearch}
       pick={{
         title: t('templates.pickerTitle'),
         onBack: back,

@@ -1,4 +1,10 @@
-import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import {
+  type ComponentProps,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from 'react';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/shared/lib/utils';
 import {
@@ -28,6 +34,22 @@ function Select({
     }
   }, [label, props.value, props.children]);
 
+  const setRefs = (node: HTMLSelectElement | null) => {
+    element.current = node;
+    if (typeof ref === 'function') {
+      ref(node);
+    } else if (ref) {
+      ref.current = node;
+    }
+  };
+
+  const handleChange = (
+    event: ChangeEvent<HTMLSelectElement, HTMLSelectElement>,
+  ) => {
+    setLabel(selectedLabel(event.currentTarget));
+    onChange?.(event);
+  };
+
   return (
     <div
       className={cn(
@@ -47,19 +69,9 @@ function Select({
       />
       <select
         data-slot="select"
-        ref={(node) => {
-          element.current = node;
-          if (typeof ref === 'function') {
-            ref(node);
-          } else if (ref) {
-            ref.current = node;
-          }
-        }}
+        ref={setRefs}
         disabled={disabled}
-        onChange={(event) => {
-          setLabel(selectedLabel(event.currentTarget));
-          onChange?.(event);
-        }}
+        onChange={handleChange}
         className="absolute inset-0 size-full cursor-pointer opacity-0"
         {...props}
       />

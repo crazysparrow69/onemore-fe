@@ -1,5 +1,5 @@
 import { Navigate, useRouter } from '@tanstack/react-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CurrentUser } from '@/entities/user/api/current-user.service';
 import { useCurrentUser } from '@/entities/user/api/use-auth';
@@ -140,6 +140,21 @@ function FinishForm({ draft, user }: { draft: Draft; user: CurrentUser }) {
     );
   }
 
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (completed > 0 && valid) {
+      submit();
+    }
+  };
+
+  const changeMinutes = (
+    event: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+  ) => {
+    if (/^\d{0,4}$/.test(event.target.value)) {
+      setMinutes(event.target.value);
+    }
+  };
+
   return (
     <main className="flex flex-1 flex-col">
       <header className="sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center bg-background px-4 pt-4 pb-3">
@@ -172,12 +187,7 @@ function FinishForm({ draft, user }: { draft: Draft; user: CurrentUser }) {
 
       <form
         className="flex flex-1 flex-col gap-4 px-4 pb-10"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (completed > 0 && valid) {
-            submit();
-          }
-        }}
+        onSubmit={handleSubmit}
       >
         <TextField
           label={t('workout.name')}
@@ -230,11 +240,7 @@ function FinishForm({ draft, user }: { draft: Draft; user: CurrentUser }) {
               variant="outline"
               value={minutes}
               aria-invalid={length === null || length === 0 ? true : undefined}
-              onChange={(event) => {
-                if (/^\d{0,4}$/.test(event.target.value)) {
-                  setMinutes(event.target.value);
-                }
-              }}
+              onChange={changeMinutes}
             />
           </div>
         </div>

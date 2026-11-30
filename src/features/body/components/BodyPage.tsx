@@ -29,17 +29,14 @@ function BodyOverview({ units }: { units: Units }) {
 
   const queries = [body, goal, weight, target];
 
+  const refetchAll = () => {
+    for (const query of queries) {
+      void query.refetch();
+    }
+  };
+
   if (queries.some((query) => query.isError)) {
-    return (
-      <ErrorState
-        message={t('body.loadError')}
-        onRetry={() => {
-          for (const query of queries) {
-            void query.refetch();
-          }
-        }}
-      />
-    );
+    return <ErrorState message={t('body.loadError')} onRetry={refetchAll} />;
   }
 
   if (queries.some((query) => query.isPending)) {

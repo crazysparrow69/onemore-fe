@@ -19,6 +19,16 @@ function WeightEntrySheet({
 }) {
   const { t } = useTranslation();
 
+  const deleteAction =
+    entry && onDelete
+      ? {
+          label: t('weight.delete'),
+          onClick: () => {
+            onDelete(entry);
+          },
+        }
+      : undefined;
+
   return (
     <BottomSheet
       compact
@@ -32,16 +42,7 @@ function WeightEntrySheet({
         onSaved={() => {
           onOpenChange(false);
         }}
-        secondary={
-          entry && onDelete
-            ? {
-                label: t('weight.delete'),
-                onClick: () => {
-                  onDelete(entry);
-                },
-              }
-            : undefined
-        }
+        secondary={deleteAction}
       />
     </BottomSheet>
   );

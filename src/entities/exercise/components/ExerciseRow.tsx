@@ -79,6 +79,11 @@ function ExerciseRow({
     </>
   );
 
+  const togglePreview = () => {
+    setPreviewLoaded(true);
+    setPreviewOpen((open) => !open);
+  };
+
   return (
     <li className="relative border-b border-border last:border-b-0">
       {pick ? (
@@ -122,10 +127,7 @@ function ExerciseRow({
         className={cn(
           'absolute top-4.5 -right-2.5 bg-transparent text-muted-foreground',
         )}
-        onClick={() => {
-          setPreviewLoaded(true);
-          setPreviewOpen((open) => !open);
-        }}
+        onClick={togglePreview}
       >
         <ChevronDown
           aria-hidden

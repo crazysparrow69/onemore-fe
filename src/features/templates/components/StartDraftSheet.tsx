@@ -16,20 +16,24 @@ function StartDraftSheet({
   const { t } = useTranslation();
   const router = useRouter();
 
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      onClose();
+    }
+  };
+
+  const goToActiveWorkout = () => {
+    onClose();
+    void router.navigate({ to: '/workout' });
+  };
+
   return (
     <ConfirmSheet
       open={pending !== null}
-      onOpenChange={(open) => {
-        if (!open) {
-          onClose();
-        }
-      }}
+      onOpenChange={handleOpenChange}
       title={t('templates.draftTitle')}
       cancelLabel={t('templates.draftContinue')}
-      onCancel={() => {
-        onClose();
-        void router.navigate({ to: '/workout' });
-      }}
+      onCancel={goToActiveWorkout}
       confirmLabel={t('templates.draftReplace')}
       onConfirm={onReplace}
     >

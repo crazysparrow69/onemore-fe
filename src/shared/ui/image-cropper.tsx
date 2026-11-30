@@ -27,14 +27,22 @@ function ImageCropper({
   const [zoom, setZoom] = useState(MIN_ZOOM);
   const [area, setArea] = useState<Area | null>(null);
 
+  const handleOpenChange = (open: boolean) => {
+    if (!open) {
+      onCancel();
+    }
+  };
+
+  const confirmCrop = () => {
+    if (area) {
+      onConfirm(area);
+    }
+  };
+
   return (
     <BottomSheet
       open={image !== null}
-      onOpenChange={(open) => {
-        if (!open) {
-          onCancel();
-        }
-      }}
+      onOpenChange={handleOpenChange}
       title={title}
       footer={
         <SheetActions
@@ -42,11 +50,7 @@ function ImageCropper({
           primary={{
             label: confirmLabel,
             disabled: area === null,
-            onClick: () => {
-              if (area) {
-                onConfirm(area);
-              }
-            },
+            onClick: confirmCrop,
           }}
         />
       }

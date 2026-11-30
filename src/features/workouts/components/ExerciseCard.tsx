@@ -50,6 +50,12 @@ function ExerciseCard({
   const [notesOpen, setNotesOpen] = useState(exercise.notes.length > 0);
   const numbers = workingNumbers(exercise.sets);
 
+  const toggleSet = (setId: string) => {
+    if (!onToggleSet(setId)) {
+      toast.info(t('workout.fillSet'));
+    }
+  };
+
   return (
     <section className="flex flex-col gap-3 px-4 py-4">
       <header className="flex items-center gap-3">
@@ -154,9 +160,7 @@ function ExerciseCard({
               onRemoveSet(set.id);
             }}
             onToggle={() => {
-              if (!onToggleSet(set.id)) {
-                toast.info(t('workout.fillSet'));
-              }
+              toggleSet(set.id);
             }}
           />
         ))}

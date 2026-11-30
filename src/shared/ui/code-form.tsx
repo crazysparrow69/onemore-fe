@@ -1,3 +1,4 @@
+import { type ChangeEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
@@ -58,6 +59,22 @@ function CodeForm({
     onSubmit(values.code);
   });
 
+  const handleCodeChange = (
+    event: ChangeEvent<HTMLInputElement, HTMLInputElement>,
+  ) => {
+    const digits = event.target.value.replace(/\D/g, '');
+    event.target.value = digits;
+    void field.onChange(event);
+    if (autoSubmit && digits.length === OTP_LENGTH && !pending) {
+      void submit();
+    }
+  };
+
+  const handleResend = () => {
+    onResend();
+    countdown.restart();
+  };
+
   return (
     <>
       <form
@@ -73,14 +90,7 @@ function CodeForm({
           autoFocus
           error={fieldError(t, form.formState.errors.code?.message)}
           {...field}
-          onChange={(event) => {
-            const digits = event.target.value.replace(/\D/g, '');
-            event.target.value = digits;
-            void field.onChange(event);
-            if (autoSubmit && digits.length === OTP_LENGTH && !pending) {
-              void submit();
-            }
-          }}
+          onChange={handleCodeChange}
         />
         <Button
           type="submit"
@@ -97,10 +107,7 @@ function CodeForm({
           variant="ghost"
           disabled={countdown.remaining > 0}
           loading={resendPending}
-          onClick={() => {
-            onResend();
-            countdown.restart();
-          }}
+          onClick={handleResend}
         >
           {countdown.remaining > 0
             ? resendInLabel(countdown.remaining)

@@ -1,3 +1,4 @@
+import { type SubmitEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
@@ -23,6 +24,12 @@ function ForgotPasswordPage() {
     defaultValues: { email: '' },
   });
 
+  const handleEmailSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    void form.handleSubmit((values) => {
+      request.mutate(values.email);
+    })(event);
+  };
+
   return (
     <AuthScreen title={t('auth.forgot.title')}>
       <Text tone="muted" className="mb-6 text-center">
@@ -31,11 +38,7 @@ function ForgotPasswordPage() {
       <form
         className="flex flex-col gap-5"
         noValidate
-        onSubmit={(event) => {
-          void form.handleSubmit((values) => {
-            request.mutate(values.email);
-          })(event);
-        }}
+        onSubmit={handleEmailSubmit}
       >
         <TextField
           label={t('auth.forgot.email')}

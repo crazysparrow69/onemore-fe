@@ -33,6 +33,11 @@ function RestPickerSheet({
     ...REST_PRESETS_SECONDS,
   ];
 
+  const toggleSound = () => {
+    setRestSoundEnabled(!sound);
+    setSound(!sound);
+  };
+
   return (
     <BottomSheet compact open={open} onOpenChange={onOpenChange} title={title}>
       <ActionList>
@@ -68,10 +73,7 @@ function RestPickerSheet({
               <VolumeX className="size-5 text-muted-foreground" aria-hidden />
             )
           }
-          onClick={() => {
-            setRestSoundEnabled(!sound);
-            setSound(!sound);
-          }}
+          onClick={toggleSound}
         >
           <span>{t('workout.rest.sound')}</span>
         </ActionItem>

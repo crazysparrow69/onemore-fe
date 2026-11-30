@@ -45,14 +45,16 @@ function FoodSearch({
   const canCreate =
     name === '' || !items.some((item) => sameName(item.name, name));
 
+  const handleSearchChange = (value: string) => {
+    onTextChange(value);
+    applyQuery.run(value);
+  };
+
   return (
     <div className="flex flex-col gap-3">
       <SearchField
         value={text}
-        onValueChange={(value) => {
-          onTextChange(value);
-          applyQuery.run(value);
-        }}
+        onValueChange={handleSearchChange}
         autoFocus
         enterKeyHint="done"
         placeholder={t('nutrition.add.search')}

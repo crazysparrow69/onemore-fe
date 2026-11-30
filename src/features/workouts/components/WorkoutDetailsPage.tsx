@@ -1,8 +1,8 @@
 import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeft, Ellipsis, FilePlus, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { WorkoutExerciseSection } from '@/features/workouts/components/WorkoutExerciseSection';
 import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { ExerciseThumb } from '@/entities/exercise/components/ExerciseRow';
 import { useEditorLaunch } from '@/features/templates/model/use-launch';
 import { useEditWorkout } from '@/features/workouts/model/use-edit-workout';
 import {
@@ -12,16 +12,12 @@ import {
 import {
   dateLabel,
   durationLabel,
-  setLabel,
-  setMark,
   timeLabel,
   volumeLabel,
-  workingNumbers,
 } from '@/entities/training/model/display';
 import { hasErrorCode } from '@/shared/api/error';
 import { toast } from '@/shared/lib/toast';
 import { ActionItem, ActionList } from '@/shared/ui/action-list';
-import { Badge } from '@/shared/ui/badge';
 import { BottomSheet } from '@/shared/ui/bottom-sheet';
 import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
 import { ErrorState, NotFoundState } from '@/shared/ui/error-state';
@@ -68,6 +64,39 @@ function WorkoutDetailsPage() {
     }
   }
 
+  const editWorkout = () => {
+    if (editing.busy) {
+      toast.error(t('workout.editBusy'));
+    } else if (data) {
+      editing.edit(data);
+    }
+  };
+
+  const createProgram = () => {
+    if (data) {
+      menu.close();
+      launch.programFromWorkout(data);
+    }
+  };
+
+  function renderError() {
+    if (notFound) {
+      return (
+        <NotFoundState className="px-4 py-4" message={t('workout.notFound')}>
+          <Link to="/profile">{t('workout.toHistory')}</Link>
+        </NotFoundState>
+      );
+    }
+    return (
+      <ErrorState
+        className="px-4 py-4"
+        onRetry={() => {
+          void workout.refetch();
+        }}
+      />
+    );
+  }
+
   return (
     <main className="flex flex-1 flex-col pb-8">
       <header className="flex items-center justify-between px-4 pt-4 pb-3">
@@ -79,13 +108,7 @@ function WorkoutDetailsPage() {
             <IconButton
               aria-label={t('workout.edit')}
               disabled={!editing.ready}
-              onClick={() => {
-                if (editing.busy) {
-                  toast.error(t('workout.editBusy'));
-                } else {
-                  editing.edit(data);
-                }
-              }}
+              onClick={editWorkout}
             >
               <Pencil aria-hidden />
             </IconButton>
@@ -109,20 +132,7 @@ function WorkoutDetailsPage() {
         </div>
       ) : null}
 
-      {workout.isError ? (
-        notFound ? (
-          <NotFoundState className="px-4 py-4" message={t('workout.notFound')}>
-            <Link to="/profile">{t('workout.toHistory')}</Link>
-          </NotFoundState>
-        ) : (
-          <ErrorState
-            className="px-4 py-4"
-            onRetry={() => {
-              void workout.refetch();
-            }}
-          />
-        )
-      ) : null}
+      {workout.isError ? renderError() : null}
 
       {data ? (
         <>
@@ -152,51 +162,13 @@ function WorkoutDetailsPage() {
           </dl>
 
           <div className="flex flex-col divide-y divide-border">
-            {data.exercises.map((exercise) => {
-              const numbers = workingNumbers(exercise.sets);
-              return (
-                <section key={exercise.id} className="flex flex-col gap-3 p-4">
-                  <header className="flex items-center gap-3">
-                    <ExerciseThumb
-                      image={exercise.image}
-                      seed={exercise.exerciseId}
-                      size="sm"
-                    />
-                    <Link
-                      to="/exercises/$exerciseId"
-                      params={{ exerciseId: exercise.exerciseId }}
-                      className="min-w-0 flex-1 truncate text-lg font-semibold text-primary outline-none focus-visible:underline"
-                    >
-                      {exercise.name}
-                    </Link>
-                  </header>
-                  {exercise.notes ? (
-                    <Text
-                      size="sm"
-                      tone="muted"
-                      className="whitespace-pre-wrap"
-                    >
-                      {exercise.notes}
-                    </Text>
-                  ) : null}
-                  <ol className="flex flex-col gap-1.5">
-                    {exercise.sets.map((set, index) => (
-                      <li
-                        key={index}
-                        className="flex items-center gap-3 text-base"
-                      >
-                        <Badge shape="square">
-                          {setMark(set.kind, numbers[index] ?? 0, t)}
-                        </Badge>
-                        <Text as="span" numeric>
-                          {setLabel(set, { units, language: i18n.language, t })}
-                        </Text>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              );
-            })}
+            {data.exercises.map((exercise) => (
+              <WorkoutExerciseSection
+                key={exercise.id}
+                exercise={exercise}
+                units={units}
+              />
+            ))}
           </div>
         </>
       ) : null}
@@ -210,12 +182,7 @@ function WorkoutDetailsPage() {
           <ActionItem
             icon={FilePlus}
             disabled={!launch.ready || !data}
-            onClick={() => {
-              if (data) {
-                menu.close();
-                launch.programFromWorkout(data);
-              }
-            }}
+            onClick={createProgram}
           >
             {t('templates.saveFromWorkout')}
           </ActionItem>

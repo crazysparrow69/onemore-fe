@@ -57,18 +57,22 @@ function OnboardingDoneStep() {
     });
   }
 
+  function renderTarget() {
+    if (target.isPending) {
+      return <Skeleton className="h-36 w-full rounded-xl" aria-hidden />;
+    }
+    if (target.data) {
+      return <TargetSummary target={target.data} />;
+    }
+    return <Text tone="muted">{t('onboarding.done.noTarget')}</Text>;
+  }
+
   return (
     <>
       <Text as="h1" size="xl" weight="semibold">
         {t('onboarding.done.title')}
       </Text>
-      {target.isPending ? (
-        <Skeleton className="h-36 w-full rounded-xl" aria-hidden />
-      ) : target.data ? (
-        <TargetSummary target={target.data} />
-      ) : (
-        <Text tone="muted">{t('onboarding.done.noTarget')}</Text>
-      )}
+      {renderTarget()}
       <Button
         type="button"
         fullWidth

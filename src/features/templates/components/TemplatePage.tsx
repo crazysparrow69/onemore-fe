@@ -2,21 +2,14 @@ import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeft, Ellipsis } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { TemplateExerciseSection } from '@/features/templates/components/TemplateExerciseSection';
 import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { ExerciseThumb } from '@/entities/exercise/components/ExerciseRow';
 import { useTemplate } from '@/features/templates/api/use-templates';
 import { StartDraftSheet } from '@/features/templates/components/StartDraftSheet';
 import { useStartProgram } from '@/features/templates/model/use-start-program';
 import { TemplateMenu } from '@/features/templates/components/TemplateMenu';
 import { lastPerformedLabel } from '@/features/templates/model/summary';
-import {
-  setLabel,
-  setMark,
-  workingNumbers,
-} from '@/entities/training/model/display';
-import { formatClock } from '@/entities/training/model/format';
 import { hasErrorCode } from '@/shared/api/error';
-import { Badge } from '@/shared/ui/badge';
 import { Button } from '@/shared/ui/button';
 import { ErrorState, NotFoundState } from '@/shared/ui/error-state';
 import { IconButton } from '@/shared/ui/icon-button';
@@ -45,6 +38,24 @@ function TemplatePage() {
     ? lastPerformedLabel(data, new Date(), i18n.language, t)
     : null;
 
+  function renderError() {
+    if (notFound) {
+      return (
+        <NotFoundState className="px-4 py-4" message={t('templates.notFound')}>
+          <Link to="/training">{t('templates.toTraining')}</Link>
+        </NotFoundState>
+      );
+    }
+    return (
+      <ErrorState
+        className="px-4 py-4"
+        onRetry={() => {
+          void template.refetch();
+        }}
+      />
+    );
+  }
+
   return (
     <main className="flex flex-1 flex-col pb-8">
       <header className="flex items-center justify-between px-4 pt-4 pb-3">
@@ -71,23 +82,7 @@ function TemplatePage() {
         </div>
       ) : null}
 
-      {template.isError ? (
-        notFound ? (
-          <NotFoundState
-            className="px-4 py-4"
-            message={t('templates.notFound')}
-          >
-            <Link to="/training">{t('templates.toTraining')}</Link>
-          </NotFoundState>
-        ) : (
-          <ErrorState
-            className="px-4 py-4"
-            onRetry={() => {
-              void template.refetch();
-            }}
-          />
-        )
-      ) : null}
+      {template.isError ? renderError() : null}
 
       {data ? (
         <>
@@ -104,72 +99,13 @@ function TemplatePage() {
           </div>
 
           <div className="mt-4 flex flex-col divide-y divide-border border-t border-border">
-            {data.exercises.map((exercise, position) => {
-              const numbers = workingNumbers(exercise.sets);
-              return (
-                <section
-                  key={`${exercise.exerciseId}-${String(position)}`}
-                  className="flex flex-col gap-3 p-4"
-                >
-                  <header className="flex items-center gap-3">
-                    <ExerciseThumb
-                      image={exercise.image}
-                      seed={exercise.exerciseId}
-                      size="sm"
-                    />
-                    <div className="flex min-w-0 flex-1 flex-col">
-                      <Link
-                        to="/exercises/$exerciseId"
-                        params={{ exerciseId: exercise.exerciseId }}
-                        className="truncate text-lg font-semibold text-primary outline-none focus-visible:underline"
-                      >
-                        {exercise.name}
-                      </Link>
-                      {exercise.archived ? (
-                        <Text size="sm" tone="muted">
-                          {t('templates.archivedExercise')}
-                        </Text>
-                      ) : null}
-                    </div>
-                  </header>
-                  {exercise.restSeconds !== null ? (
-                    <Text size="sm" tone="muted">
-                      {t('workout.rest.button', {
-                        value: formatClock(exercise.restSeconds),
-                      })}
-                    </Text>
-                  ) : null}
-                  {exercise.notes ? (
-                    <Text
-                      size="sm"
-                      tone="muted"
-                      className="whitespace-pre-wrap"
-                    >
-                      {exercise.notes}
-                    </Text>
-                  ) : null}
-                  <ol className="flex flex-col gap-1.5">
-                    {exercise.sets.map((set, index) => (
-                      <li
-                        key={index}
-                        className="flex items-center gap-3 text-base"
-                      >
-                        <Badge shape="square">
-                          {setMark(set.kind, numbers[index] ?? 0, t)}
-                        </Badge>
-                        <Text as="span" numeric>
-                          {setLabel(set, {
-                            units,
-                            language: i18n.language,
-                            t,
-                          }) || t('templates.noValues')}
-                        </Text>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              );
-            })}
+            {data.exercises.map((exercise, position) => (
+              <TemplateExerciseSection
+                key={`${exercise.exerciseId}-${String(position)}`}
+                exercise={exercise}
+                units={units}
+              />
+            ))}
           </div>
 
           <div className="sticky bottom-0 mt-4 bg-background px-4 pt-3 pb-4">

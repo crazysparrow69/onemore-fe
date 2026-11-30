@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
 import { ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import {
@@ -233,6 +233,51 @@ function ExerciseForm({
     }))
     .filter((group) => group.options.length > 0);
 
+  const handleCancel = () => {
+    if (isDirty(values, initial)) {
+      setConfirmingCancel(true);
+    } else {
+      leave();
+    }
+  };
+
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (data && !photoBusy) {
+      submit();
+    }
+  };
+
+  const applyEquipment = ([id]: string[]) => {
+    sheet.close();
+    if (id !== undefined) {
+      change('equipment', id);
+    }
+  };
+
+  const applyType = ([id]: string[]) => {
+    sheet.close();
+    if (id !== undefined) {
+      change('type', id);
+    }
+  };
+
+  const applyPrimaryMuscle = ([id]: string[]) => {
+    sheet.close();
+    if (id !== undefined) {
+      change('primary', [id]);
+      change(
+        'secondary',
+        secondary.filter((muscle) => muscle !== id),
+      );
+    }
+  };
+
+  const applySecondaryMuscles = (ids: string[]) => {
+    sheet.close();
+    change('secondary', ids);
+  };
+
   return (
     <main className="flex flex-1 flex-col">
       <header className="sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center bg-background px-4 pt-4 pb-3">
@@ -241,13 +286,7 @@ function ExerciseForm({
           variant="ghost"
           size="sm"
           className="justify-self-start px-2"
-          onClick={() => {
-            if (isDirty(values, initial)) {
-              setConfirmingCancel(true);
-            } else {
-              leave();
-            }
-          }}
+          onClick={handleCancel}
         >
           {t('common.cancel')}
         </Button>
@@ -271,12 +310,7 @@ function ExerciseForm({
 
       <form
         className="flex flex-1 flex-col gap-4 px-4 pb-10"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (data && !photoBusy) {
-            submit();
-          }
-        }}
+        onSubmit={handleSubmit}
       >
         <PhotoField
           url={photoUrl}
@@ -374,12 +408,7 @@ function ExerciseForm({
         selected={values.equipment ? [values.equipment] : []}
         clearLabel={t('exerciseForm.clear')}
         doneLabel={t('exerciseForm.done')}
-        onApply={([id]) => {
-          sheet.close();
-          if (id !== undefined) {
-            change('equipment', id);
-          }
-        }}
+        onApply={applyEquipment}
       />
       <OptionSheet
         {...sheet.bind('type')}
@@ -390,12 +419,7 @@ function ExerciseForm({
         thumbs={false}
         clearLabel={t('exerciseForm.clear')}
         doneLabel={t('exerciseForm.done')}
-        onApply={([id]) => {
-          sheet.close();
-          if (id !== undefined) {
-            change('type', id);
-          }
-        }}
+        onApply={applyType}
       />
       <OptionSheet
         {...sheet.bind('primary')}
@@ -404,16 +428,7 @@ function ExerciseForm({
         selected={primary}
         clearLabel={t('exerciseForm.clear')}
         doneLabel={t('exerciseForm.done')}
-        onApply={([id]) => {
-          sheet.close();
-          if (id !== undefined) {
-            change('primary', [id]);
-            change(
-              'secondary',
-              secondary.filter((muscle) => muscle !== id),
-            );
-          }
-        }}
+        onApply={applyPrimaryMuscle}
       />
       <OptionSheet
         {...sheet.bind('secondary')}
@@ -423,10 +438,7 @@ function ExerciseForm({
         multiple
         clearLabel={t('exerciseForm.clear')}
         doneLabel={t('exerciseForm.done')}
-        onApply={(ids) => {
-          sheet.close();
-          change('secondary', ids);
-        }}
+        onApply={applySecondaryMuscles}
       />
 
       <ConfirmSheet

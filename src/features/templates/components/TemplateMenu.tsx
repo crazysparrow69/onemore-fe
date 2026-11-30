@@ -51,49 +51,61 @@ function TemplateMenu({
     });
   }
 
+  const handleMenuOpenChange = (open: boolean) => {
+    if (!open) {
+      close();
+    }
+  };
+
+  const editTemplate = () => {
+    if (template) {
+      const target = template;
+      close();
+      launch.editProgram(target);
+    }
+  };
+
+  const duplicateTemplate = () => {
+    if (!template) {
+      return;
+    }
+    copy.duplicate(template, t('templates.copySuffix'), {
+      onSuccess: () => {
+        toast.success(t('templates.duplicated'));
+      },
+      onError: () => {
+        toast.error(t('templates.errors.generic'));
+      },
+    });
+    close();
+  };
+
+  const handleConfirmOpenChange = (open: boolean) => {
+    if (!open) {
+      close();
+    }
+  };
+
   return (
     <>
       <BottomSheet
         compact
         open={template !== null && step === 'actions'}
-        onOpenChange={(open) => {
-          if (!open) {
-            close();
-          }
-        }}
+        onOpenChange={handleMenuOpenChange}
         title={template?.name ?? ''}
       >
         <ActionList>
           <ActionItem
             icon={Pencil}
             disabled={!launch.ready}
-            onClick={() => {
-              if (template) {
-                const target = template;
-                close();
-                launch.editProgram(target);
-              }
-            }}
+            onClick={editTemplate}
           >
             {t('templates.edit')}
           </ActionItem>
           <ActionItem
             icon={Copy}
             disabled={copy.pending}
-            onClick={() => {
-              if (!template) {
-                return;
-              }
-              copy.duplicate(template, t('templates.copySuffix'), {
-                onSuccess: () => {
-                  toast.success(t('templates.duplicated'));
-                },
-                onError: () => {
-                  toast.error(t('templates.errors.generic'));
-                },
-              });
-              close();
-            }}
+            onClick={duplicateTemplate}
           >
             {t('templates.duplicate')}
           </ActionItem>
@@ -111,11 +123,7 @@ function TemplateMenu({
 
       <ConfirmSheet
         open={template !== null && step === 'delete'}
-        onOpenChange={(open) => {
-          if (!open) {
-            close();
-          }
-        }}
+        onOpenChange={handleConfirmOpenChange}
         title={t('templates.deleteTitle')}
         cancelLabel={t('common.cancel')}
         onCancel={close}

@@ -94,6 +94,13 @@ function FoodEntryForm({
   };
   const error = (message: string | undefined) => fieldError(t, message);
 
+  const fillCaloriesFromMacros = () => {
+    form.setValue('calories', String(fromMacros), {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+  };
+
   return (
     <form
       className="flex flex-col gap-5"
@@ -125,12 +132,7 @@ function FoodEntryForm({
             variant="link"
             size="none"
             className="self-start"
-            onClick={() => {
-              form.setValue('calories', String(fromMacros), {
-                shouldDirty: true,
-                shouldValidate: true,
-              });
-            }}
+            onClick={fillCaloriesFromMacros}
           >
             {t('nutrition.form.fillCalories', { value: fromMacros })}
           </Button>

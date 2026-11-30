@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { useEffect, type SubmitEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { toast } from '@/shared/lib/toast';
@@ -40,17 +40,15 @@ function SignInForm() {
     reportProviderError(t('auth.errors.googleFailed'));
   }, [t]);
 
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    void form.handleSubmit((values) => {
+      signIn.mutate(values);
+    })(event);
+  };
+
   return (
     <AuthScreen title={t('auth.signIn.title')}>
-      <form
-        className="flex flex-col gap-5"
-        noValidate
-        onSubmit={(event) => {
-          void form.handleSubmit((values) => {
-            signIn.mutate(values);
-          })(event);
-        }}
-      >
+      <form className="flex flex-col gap-5" noValidate onSubmit={handleSubmit}>
         <TextField
           label={t('auth.signIn.email')}
           type="email"

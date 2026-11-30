@@ -13,7 +13,11 @@ import {
   type OnboardingProfileValues,
 } from '@/features/onboarding/model/profile-form';
 import { applyLanguage } from '@/shared/i18n/apply-language';
-import { LANGUAGE_NAMES, LANGUAGES } from '@/shared/i18n/language';
+import {
+  LANGUAGE_NAMES,
+  LANGUAGES,
+  type Language,
+} from '@/shared/i18n/language';
 import { fieldError } from '@/shared/lib/field-error';
 import { toast } from '@/shared/lib/toast';
 import { Button } from '@/shared/ui/button';
@@ -53,6 +57,14 @@ function OnboardingProfileStep({
     });
   }
 
+  const changeLanguage = (
+    language: Language,
+    setValue: (value: Language) => void,
+  ) => {
+    setValue(language);
+    void applyLanguage(language);
+  };
+
   return (
     <>
       <OnboardingProgress
@@ -82,8 +94,7 @@ function OnboardingProfileStep({
               label={t('settings.language')}
               value={field.value}
               onChange={(language) => {
-                field.onChange(language);
-                void applyLanguage(language);
+                changeLanguage(language, field.onChange);
               }}
               options={LANGUAGES.map((language) => ({
                 value: language,

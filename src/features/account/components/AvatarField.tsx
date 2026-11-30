@@ -1,5 +1,6 @@
 import { Camera, ImagePlus, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import type { Area } from 'react-easy-crop';
 import { useTranslation } from 'react-i18next';
 import { useUpdateCurrentUser } from '@/features/account/api/use-update-current-user';
 import { initials } from '@/features/account/model/initials';
@@ -97,6 +98,18 @@ function AvatarField({ user }: { user: CurrentUser }) {
     );
   }
 
+  const handleCropConfirm = (area: Area) => {
+    if (picked) {
+      void send(picked.file, area);
+    }
+    setPicked(null);
+  };
+
+  const openFilePicker = () => {
+    sheet.close();
+    picker.current?.open();
+  };
+
   return (
     <div className="flex flex-col items-center gap-2">
       <div className="relative">
@@ -136,12 +149,7 @@ function AvatarField({ user }: { user: CurrentUser }) {
         onCancel={() => {
           setPicked(null);
         }}
-        onConfirm={(area) => {
-          if (picked) {
-            void send(picked.file, area);
-          }
-          setPicked(null);
-        }}
+        onConfirm={handleCropConfirm}
       />
 
       <BottomSheet
@@ -150,13 +158,7 @@ function AvatarField({ user }: { user: CurrentUser }) {
         title={t('media.avatar.title')}
       >
         <ActionList>
-          <ActionItem
-            icon={ImagePlus}
-            onClick={() => {
-              sheet.close();
-              picker.current?.open();
-            }}
-          >
+          <ActionItem icon={ImagePlus} onClick={openFilePicker}>
             {t('media.avatar.choose')}
           </ActionItem>
           <ActionItem

@@ -120,6 +120,80 @@ function EditorForm({ editor }: { editor: Editor }) {
     );
   }
 
+  const openKindSheet = (
+    exercise: Editor['exercises'][number],
+    setId: string,
+    kind: string,
+  ) => {
+    const index = exercise.sets.findIndex((s) => s.id === setId);
+    setKindSheet({ exerciseId: exercise.id, setId, number: index + 1, kind });
+  };
+
+  const currentKind =
+    kindSheet?.kind === 'warmup' ||
+    kindSheet?.kind === 'drop' ||
+    kindSheet?.kind === 'failure'
+      ? kindSheet.kind
+      : 'working';
+
+  const handleRestOpenChange = (open: boolean) => {
+    if (!open) {
+      setRestExercise(null);
+    }
+  };
+
+  const pickRest = (seconds: number | null) => {
+    if (restExercise) {
+      store.setExerciseRest(restExercise, seconds);
+    }
+    setRestExercise(null);
+  };
+
+  const handleKindSheetOpenChange = (open: boolean) => {
+    if (!open) {
+      setKindSheet(null);
+    }
+  };
+
+  const changeKind = (kind: 'warmup' | 'working' | 'drop' | 'failure') => {
+    if (kindSheet) {
+      store.changeSet(kindSheet.exerciseId, kindSheet.setId, { kind });
+    }
+    setKindSheet(null);
+  };
+
+  const removeKindSet = () => {
+    if (kindSheet) {
+      store.removeSet(kindSheet.exerciseId, kindSheet.setId);
+    }
+    setKindSheet(null);
+  };
+
+  const handleMenuOpenChange = (open: boolean) => {
+    if (!open) {
+      setMenuExercise(null);
+    }
+  };
+
+  const moveMenuExercise = (direction: 1 | -1) => {
+    if (menuExercise) {
+      store.moveExercise(menuExercise, direction);
+    }
+    setMenuExercise(null);
+  };
+
+  const removeMenuExercise = () => {
+    if (menuExercise) {
+      store.removeExercise(menuExercise);
+    }
+    setMenuExercise(null);
+  };
+
+  const confirmDiscard = () => {
+    setConfirmingDiscard(false);
+    leave();
+  };
+
   return (
     <main className="flex flex-1 flex-col pb-10">
       <header className="sticky top-0 z-10 grid grid-cols-[1fr_auto_1fr] items-center bg-background px-4 pt-4 pb-3">
@@ -188,13 +262,7 @@ function EditorForm({ editor }: { editor: Editor }) {
                 store.addSet(exercise.id);
               }}
               onSetKind={(setId, kind) => {
-                const index = exercise.sets.findIndex((s) => s.id === setId);
-                setKindSheet({
-                  exerciseId: exercise.id,
-                  setId,
-                  number: index + 1,
-                  kind,
-                });
+                openKindSheet(exercise, setId, kind);
               }}
               onChangeSet={(setId, key, value) => {
                 store.changeSet(exercise.id, setId, { [key]: value });
@@ -217,75 +285,32 @@ function EditorForm({ editor }: { editor: Editor }) {
 
       <RestPickerSheet
         open={restTarget !== undefined}
-        onOpenChange={(open) => {
-          if (!open) {
-            setRestExercise(null);
-          }
-        }}
+        onOpenChange={handleRestOpenChange}
         title={t('workout.rest.exerciseTitle', {
           name: restTarget?.name ?? '',
         })}
         current={restTarget?.restSeconds ?? null}
         allowOff
-        onPick={(seconds) => {
-          if (restExercise) {
-            store.setExerciseRest(restExercise, seconds);
-          }
-          setRestExercise(null);
-        }}
+        onPick={pickRest}
       />
 
       <SetKindSheet
         open={kindSheet !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setKindSheet(null);
-          }
-        }}
+        onOpenChange={handleKindSheetOpenChange}
         number={kindSheet?.number ?? 1}
-        current={
-          kindSheet?.kind === 'warmup' ||
-          kindSheet?.kind === 'drop' ||
-          kindSheet?.kind === 'failure'
-            ? kindSheet.kind
-            : 'working'
-        }
-        onKind={(kind) => {
-          if (kindSheet) {
-            store.changeSet(kindSheet.exerciseId, kindSheet.setId, { kind });
-          }
-          setKindSheet(null);
-        }}
-        onRemove={() => {
-          if (kindSheet) {
-            store.removeSet(kindSheet.exerciseId, kindSheet.setId);
-          }
-          setKindSheet(null);
-        }}
+        current={currentKind}
+        onKind={changeKind}
+        onRemove={removeKindSet}
       />
 
       <ExerciseMenuSheet
         open={menuTarget !== undefined}
-        onOpenChange={(open) => {
-          if (!open) {
-            setMenuExercise(null);
-          }
-        }}
+        onOpenChange={handleMenuOpenChange}
         title={menuTarget?.name ?? ''}
         canMoveUp={menuIndex > 0}
         canMoveDown={menuIndex >= 0 && menuIndex < editor.exercises.length - 1}
-        onMove={(direction) => {
-          if (menuExercise) {
-            store.moveExercise(menuExercise, direction);
-          }
-          setMenuExercise(null);
-        }}
-        onRemove={() => {
-          if (menuExercise) {
-            store.removeExercise(menuExercise);
-          }
-          setMenuExercise(null);
-        }}
+        onMove={moveMenuExercise}
+        onRemove={removeMenuExercise}
       />
 
       <ConfirmSheet
@@ -294,10 +319,7 @@ function EditorForm({ editor }: { editor: Editor }) {
         title={t('templates.discardTitle')}
         cancelLabel={t('templates.keepEditing')}
         confirmLabel={t('templates.discardConfirm')}
-        onConfirm={() => {
-          setConfirmingDiscard(false);
-          leave();
-        }}
+        onConfirm={confirmDiscard}
       >
         <Text tone="muted">{t('templates.discardHint')}</Text>
       </ConfirmSheet>

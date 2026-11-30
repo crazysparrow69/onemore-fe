@@ -1,3 +1,4 @@
+import { type SubmitEvent } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Link } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
@@ -21,17 +22,15 @@ function SignUpForm() {
     defaultValues: { email: '', password: '', username: '' },
   });
 
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+    void form.handleSubmit((values) => {
+      signUp.mutate(values);
+    })(event);
+  };
+
   return (
     <AuthScreen title={t('auth.signUp.title')}>
-      <form
-        className="flex flex-col gap-5"
-        noValidate
-        onSubmit={(event) => {
-          void form.handleSubmit((values) => {
-            signUp.mutate(values);
-          })(event);
-        }}
-      >
+      <form className="flex flex-col gap-5" noValidate onSubmit={handleSubmit}>
         <TextField
           label={t('auth.signUp.email')}
           type="email"

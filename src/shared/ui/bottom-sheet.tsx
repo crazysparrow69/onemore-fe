@@ -1,5 +1,5 @@
 import { Dialog } from 'radix-ui';
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { cn } from '@/shared/lib/utils';
 
 const CLOSE_DISTANCE_PX = 80;
@@ -35,6 +35,18 @@ function BottomSheet({
     setOffset(0);
   }
 
+  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+    startY.current = event.clientY;
+    setDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const moveDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (startY.current !== null) {
+      setOffset(Math.max(0, event.clientY - startY.current));
+    }
+  };
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -54,16 +66,8 @@ function BottomSheet({
         >
           <div
             className="flex shrink-0 touch-none flex-col items-center gap-3 px-4 pt-3 pb-3"
-            onPointerDown={(event) => {
-              startY.current = event.clientY;
-              setDragging(true);
-              event.currentTarget.setPointerCapture(event.pointerId);
-            }}
-            onPointerMove={(event) => {
-              if (startY.current !== null) {
-                setOffset(Math.max(0, event.clientY - startY.current));
-              }
-            }}
+            onPointerDown={startDrag}
+            onPointerMove={moveDrag}
             onPointerUp={finishDrag}
             onPointerCancel={finishDrag}
           >

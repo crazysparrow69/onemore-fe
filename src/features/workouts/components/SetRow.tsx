@@ -59,6 +59,35 @@ function SetRow({
   const done = set.completedAt !== null;
   const mark = setMark(set.kind, number, t);
 
+  const changeValue = (key: SetValueKey, next: string) => {
+    if (acceptsInput(key, next)) {
+      onChange(key, next);
+    }
+  };
+
+  const fieldInputs = exercise.fields.map((rule) => {
+    const key = FIELD_KEYS[rule.id];
+    return (
+      <Input
+        key={rule.id}
+        variant="cell"
+        value={set[key]}
+        inputMode={INPUT_MODES[key]}
+        autoComplete="off"
+        enterKeyHint="next"
+        aria-label={t(columnLabelKey(rule, units))}
+        placeholder={placeholderValue(exercise, index, key, units)}
+        onChange={(event) => {
+          changeValue(key, event.target.value);
+        }}
+        className={cn(
+          'placeholder:text-muted-foreground/60',
+          done ? 'bg-transparent' : '',
+        )}
+      />
+    );
+  });
+
   return (
     <SwipeToDelete label={t('workout.removeSet')} onDelete={onRemove}>
       <div
@@ -87,31 +116,7 @@ function SetRow({
             ? '—'
             : setLabel(lastTime, { units, language: i18n.language, t })}
         </Button>
-        {exercise.fields.map((rule) => {
-          const key = FIELD_KEYS[rule.id];
-          return (
-            <Input
-              key={rule.id}
-              variant="cell"
-              value={set[key]}
-              inputMode={INPUT_MODES[key]}
-              autoComplete="off"
-              enterKeyHint="next"
-              aria-label={t(columnLabelKey(rule, units))}
-              placeholder={placeholderValue(exercise, index, key, units)}
-              onChange={(event) => {
-                const next = event.target.value;
-                if (acceptsInput(key, next)) {
-                  onChange(key, next);
-                }
-              }}
-              className={cn(
-                'placeholder:text-muted-foreground/60',
-                done ? 'bg-transparent' : '',
-              )}
-            />
-          );
-        })}
+        {fieldInputs}
         <Button
           type="button"
           variant={done ? 'success' : 'secondary'}

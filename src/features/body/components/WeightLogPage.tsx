@@ -40,6 +40,34 @@ function WeightLog({ units }: { units: Units }) {
     });
   }
 
+  const loadMore = () => {
+    if (!log.isFetchingNextPage) {
+      void log.fetchNextPage();
+    }
+  };
+
+  const handleEditOpenChange = (open: boolean) => {
+    if (!open) {
+      setEditing(null);
+    }
+  };
+
+  const askToDelete = (entry: {
+    localDate: string;
+    weightKg: number;
+    note: string | null;
+    updatedAt: string;
+  }) => {
+    setEditing(null);
+    setDeleting(entry);
+  };
+
+  const handleDeleteOpenChange = (open: boolean) => {
+    if (!open) {
+      setDeleting(null);
+    }
+  };
+
   return (
     <div className="flex flex-col gap-4">
       <Button
@@ -87,15 +115,7 @@ function WeightLog({ units }: { units: Units }) {
         </ul>
       ) : null}
 
-      {log.hasNextPage ? (
-        <LoadMore
-          onVisible={() => {
-            if (!log.isFetchingNextPage) {
-              void log.fetchNextPage();
-            }
-          }}
-        />
-      ) : null}
+      {log.hasNextPage ? <LoadMore onVisible={loadMore} /> : null}
 
       <WeightEntrySheet
         open={adding}
@@ -105,25 +125,14 @@ function WeightLog({ units }: { units: Units }) {
       />
       <WeightEntrySheet
         open={editing !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setEditing(null);
-          }
-        }}
+        onOpenChange={handleEditOpenChange}
         entry={editing}
         units={units}
-        onDelete={(entry) => {
-          setEditing(null);
-          setDeleting(entry);
-        }}
+        onDelete={askToDelete}
       />
       <ConfirmSheet
         open={deleting !== null}
-        onOpenChange={(open) => {
-          if (!open) {
-            setDeleting(null);
-          }
-        }}
+        onOpenChange={handleDeleteOpenChange}
         title={t('weight.deleteTitle')}
         cancelLabel={t('common.cancel')}
         confirmLabel={t('weight.delete')}

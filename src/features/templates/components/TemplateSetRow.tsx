@@ -46,6 +46,30 @@ function TemplateSetRow({
 }) {
   const { t } = useTranslation();
 
+  const changeValue = (key: SetValueKey, next: string) => {
+    if (acceptsInput(key, next)) {
+      onChange(key, next);
+    }
+  };
+
+  const fieldInputs = exercise.fields.map((rule) => {
+    const key = FIELD_KEYS[rule.id];
+    return (
+      <Input
+        key={rule.id}
+        variant="cell"
+        value={set[key]}
+        inputMode={INPUT_MODES[key]}
+        autoComplete="off"
+        enterKeyHint="next"
+        aria-label={`${t('workout.setMenu', { number: index + 1 })}: ${t(columnLabelKey(rule, units))}`}
+        onChange={(event) => {
+          changeValue(key, event.target.value);
+        }}
+      />
+    );
+  });
+
   return (
     <SwipeToDelete label={t('workout.removeSet')} onDelete={onRemove}>
       <div
@@ -58,26 +82,7 @@ function TemplateSetRow({
           label={t('workout.setMenu', { number: index + 1 })}
           onClick={onKind}
         />
-        {exercise.fields.map((rule) => {
-          const key = FIELD_KEYS[rule.id];
-          return (
-            <Input
-              key={rule.id}
-              variant="cell"
-              value={set[key]}
-              inputMode={INPUT_MODES[key]}
-              autoComplete="off"
-              enterKeyHint="next"
-              aria-label={`${t('workout.setMenu', { number: index + 1 })}: ${t(columnLabelKey(rule, units))}`}
-              onChange={(event) => {
-                const next = event.target.value;
-                if (acceptsInput(key, next)) {
-                  onChange(key, next);
-                }
-              }}
-            />
-          );
-        })}
+        {fieldInputs}
       </div>
     </SwipeToDelete>
   );
