@@ -2,14 +2,14 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { type ReactNode, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { MEALS } from '@/entities/nutrition/model/diary';
 import {
+  MEALS,
   caloriesFromMacros,
   scaleNutrients,
-} from '@/entities/nutrition/model/nutrients';
-import { portionUnits } from '@/entities/nutrition/model/portion';
-import { parseDecimal } from '@/entities/training/model/format';
-import type { Units } from '@/entities/user/api/current-user.service';
+  portionUnits,
+} from '@/entities/nutrition';
+import { parseDecimal } from '@/entities/training';
+import type { Units } from '@/entities/user';
 import {
   entryFormSchema,
   nutrientValues,
@@ -18,11 +18,8 @@ import {
   type ScaleBase,
 } from '@/features/nutrition/model/entry-form';
 import { mealLabel } from '@/features/nutrition/model/food-labels';
-import { fieldError } from '@/shared/lib/field-error';
-import { Button } from '@/shared/ui/button';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
-import { SelectField } from '@/shared/ui/select-field';
-import { TextField } from '@/shared/ui/text-field';
+import { fieldError } from '@/shared/lib';
+import { Button, SegmentedControl, SelectField, TextField } from '@/shared/ui';
 
 const NUTRIENT_FIELDS = ['calories', 'protein', 'fat', 'carbs'] as const;
 

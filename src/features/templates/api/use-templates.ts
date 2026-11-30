@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { exercisesKeys } from '@/entities/exercise/api/exercises.keys';
+import { exercisesKeys } from '@/entities/exercise';
 import { templatesKeys } from '@/features/templates/api/templates.keys';
 import {
   archiveTemplate,

@@ -1,12 +1,8 @@
 import { Navigate, useNavigate, useSearch } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { Text } from '@/shared/ui/text';
-import {
-  useResendVerification,
-  useVerifyEmail,
-} from '@/entities/user/api/use-auth';
+import { Text, CodeForm } from '@/shared/ui';
+import { useResendVerification, useVerifyEmail } from '@/entities/user';
 import { AuthScreen } from '@/features/auth/components/AuthScreen';
-import { CodeForm } from '@/shared/ui/code-form';
 
 function VerifyEmailPage() {
   const { email } = useSearch({ from: '/verify-email' });

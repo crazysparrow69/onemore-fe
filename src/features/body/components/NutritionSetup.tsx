@@ -1,17 +1,12 @@
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  useBody,
-  useGoal,
-  useLatestWeight,
-} from '@/entities/body/api/use-body';
-import type { Units } from '@/entities/user/api/current-user.service';
+import { useBody, useGoal, useLatestWeight } from '@/entities/body';
+import type { Units } from '@/entities/user';
 import { BodyForm } from '@/features/body/components/BodyForm';
 import { GoalForm } from '@/features/body/components/GoalForm';
 import { WeightForm } from '@/features/body/components/WeightForm';
 import { STEP_TITLES, type SetupStep } from '@/features/body/model/setup-steps';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
+import { ErrorState, Skeleton } from '@/shared/ui';
 
 function NutritionSetup({
   units,

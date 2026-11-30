@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
-import type { WeightEntry } from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { WeightEntry } from '@/entities/body';
+import type { Units } from '@/entities/user';
 import { WeightForm } from '@/features/body/components/WeightForm';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
+import { BottomSheet } from '@/shared/ui';
 
 function WeightEntrySheet({
   open,

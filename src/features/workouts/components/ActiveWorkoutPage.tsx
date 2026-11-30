@@ -2,33 +2,33 @@ import { Link, Navigate, useRouter } from '@tanstack/react-router';
 import { ChevronDown, Dumbbell, Plus, Timer } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { usePreviousSets } from '@/entities/training/api/use-workouts';
-import { RestPickerSheet } from '@/entities/training/components/RestPickerSheet';
-import { RestTimerPanel } from '@/features/workouts/components/RestTimerPanel';
-import { ExerciseCard } from '@/features/workouts/components/ExerciseCard';
-import { ExerciseMenuSheet } from '@/entities/training/components/ExerciseMenuSheet';
-import { SetKindSheet } from '@/entities/training/components/SetKindSheet';
+import { useCurrentUser } from '@/entities/user';
 import {
+  usePreviousSets,
+  RestPickerSheet,
+  ExerciseMenuSheet,
+  SetKindSheet,
   completedSetCount,
   elapsedSeconds,
   isEditing,
   type DraftExercise,
-} from '@/entities/training/model/draft';
-import {
   useDraftStore,
   useWorkoutDraft,
-} from '@/entities/training/model/draft-store';
-import { formatClock } from '@/entities/training/model/format';
-import { restLeftSeconds } from '@/entities/training/model/rest';
-import { useNow } from '@/entities/training/model/use-now';
-import { unlockRestAudio } from '@/shared/lib/rest-signal';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { Button } from '@/shared/ui/button';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Stat } from '@/shared/ui/stat';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+  formatClock,
+  restLeftSeconds,
+  useNow,
+} from '@/entities/training';
+import { RestTimerPanel } from '@/features/workouts/components/RestTimerPanel';
+import { ExerciseCard } from '@/features/workouts/components/ExerciseCard';
+import { unlockRestAudio } from '@/shared/lib';
+import {
+  ConfirmSheet,
+  Button,
+  IconButton,
+  Stat,
+  Skeleton,
+  Text,
+} from '@/shared/ui';
 
 function ActiveWorkoutPage() {
   const { t } = useTranslation();

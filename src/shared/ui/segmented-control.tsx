@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 import { Text } from '@/shared/ui/text';
 
 interface Option<T extends string> {

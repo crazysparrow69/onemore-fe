@@ -1,8 +1,6 @@
-import { api } from '@/entities/user/api/http';
+import { api } from '@/entities/user';
 import { targetSchema, type Target } from '@/entities/nutrition/model/schemas';
-import type { ApiClient } from '@/shared/api/client';
-import { hasErrorCode } from '@/shared/api/error';
-import { parseResponse } from '@/shared/api/parse';
+import { type ApiClient, hasErrorCode, parseResponse } from '@/shared/api';
 
 export async function fetchTarget(
   date: string,

@@ -1,8 +1,7 @@
 import type { TFunction } from 'i18next';
-import type { Meal } from '@/entities/nutrition/model/diary';
-import { toPortion } from '@/entities/nutrition/model/portion';
-import { formatNumber } from '@/entities/training/model/format';
-import type { Units } from '@/entities/user/api/current-user.service';
+import { type Meal, toPortion } from '@/entities/nutrition';
+import { formatNumber } from '@/entities/training';
+import type { Units } from '@/entities/user';
 import type { Food } from '@/features/nutrition/model/entry-form';
 
 export function mealLabel(t: TFunction, meal: Meal): string {

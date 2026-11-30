@@ -1,7 +1,7 @@
 import { useRouter } from '@tanstack/react-router';
 import { useCallback } from 'react';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { useExerciseDictionaries } from '@/entities/exercise/api/use-exercises';
+import { useCurrentUser } from '@/entities/user';
+import { useExerciseDictionaries } from '@/entities/exercise';
 import type { Template } from '@/features/templates/api/templates.service';
 import {
   createEditor,
@@ -16,10 +16,9 @@ import { copyName } from '@/features/templates/model/summary';
 import {
   useDraftStore,
   useWorkoutDraft,
-} from '@/entities/training/model/draft-store';
-import type { FieldRule } from '@/entities/training/model/draft';
-import { uuidV7 } from '@/shared/lib/uuid';
-import { newId } from '@/shared/lib/uuid';
+  type FieldRule,
+} from '@/entities/training';
+import { uuidV7, newId } from '@/shared/lib';
 
 export function useFieldsOf(): ((type: string) => FieldRule[]) | null {
   const dictionaries = useExerciseDictionaries();

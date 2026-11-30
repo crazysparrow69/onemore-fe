@@ -1,7 +1,7 @@
 import { api } from '@/entities/user/api/http';
 import { i18n } from '@/shared/i18n';
 import { isLanguage } from '@/shared/i18n/language';
-import type { ApiClient } from '@/shared/api/client';
+import type { ApiClient } from '@/shared/api';
 
 export async function rememberMailLanguage(
   email: string,

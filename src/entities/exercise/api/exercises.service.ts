@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { api } from '@/entities/user/api/http';
+import { api } from '@/entities/user';
 import type { CatalogFilters } from '@/entities/exercise/model/catalog-search';
-import { parseResponse, resourcePath } from '@/shared/api/parse';
-import type { ApiClient } from '@/shared/api/client';
+import { parseResponse, resourcePath, type ApiClient } from '@/shared/api';
 
 export const EXERCISES_PAGE_SIZE = 50;
 

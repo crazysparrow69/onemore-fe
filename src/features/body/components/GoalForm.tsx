@@ -2,13 +2,13 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useSaveGoal } from '@/entities/body/api/use-body';
 import {
+  useSaveGoal,
   GOAL_TYPES,
   type Goal,
   type GoalInput,
-} from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
+} from '@/entities/body';
+import type { Units } from '@/entities/user';
 import {
   goalDefaults,
   goalFormSchema,
@@ -17,12 +17,8 @@ import {
   type GoalFormValues,
 } from '@/features/body/model/goal-form';
 import { unitLabel } from '@/features/body/model/labels';
-import { fieldError } from '@/shared/lib/field-error';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { fieldError, toast } from '@/shared/lib';
+import { Button, SegmentedControl, Text, TextField } from '@/shared/ui';
 
 function GoalForm({
   goal,

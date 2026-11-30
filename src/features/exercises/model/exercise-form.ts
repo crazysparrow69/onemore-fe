@@ -1,8 +1,5 @@
 import { z } from 'zod';
-import type {
-  ExerciseDetails,
-  ExerciseInput,
-} from '@/entities/exercise/api/exercises.service';
+import type { ExerciseDetails, ExerciseInput } from '@/entities/exercise';
 
 export const exerciseFormSchema = z.object({
   name: z.string().refine((value) => value.trim().length > 0),

@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import {
   acceptsInput,
   FIELD_KEYS,
@@ -8,18 +8,15 @@ import {
   type DraftExercise,
   type DraftSet,
   type SetValueKey,
-} from '@/entities/training/model/draft';
-import {
   columnLabelKey,
   columnTemplate,
-} from '@/entities/training/model/columns';
-import { setLabel, setMark } from '@/entities/training/model/display';
-import { matchPrevious } from '@/entities/training/model/previous';
-import { SetKindButton } from '@/entities/training/components/SetKindButton';
-import { cn } from '@/shared/lib/utils';
-import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
-import { SwipeToDelete } from '@/shared/ui/swipe-to-delete';
+  setLabel,
+  setMark,
+  matchPrevious,
+  SetKindButton,
+} from '@/entities/training';
+import { cn } from '@/shared/lib';
+import { Button, Input, SwipeToDelete } from '@/shared/ui';
 
 const INPUT_MODES: Readonly<
   Record<SetValueKey, 'decimal' | 'numeric' | 'text'>

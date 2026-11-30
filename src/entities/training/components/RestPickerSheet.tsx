@@ -3,13 +3,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatClock } from '@/entities/training/model/format';
 import { REST_PRESETS_SECONDS } from '@/entities/training/model/rest';
-import {
-  restSoundEnabled,
-  setRestSoundEnabled,
-} from '@/shared/lib/rest-signal';
-import { cn } from '@/shared/lib/utils';
-import { ActionItem, ActionList } from '@/shared/ui/action-list';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
+import { restSoundEnabled, setRestSoundEnabled, cn } from '@/shared/lib';
+import { ActionItem, ActionList, BottomSheet } from '@/shared/ui';
 
 function RestPickerSheet({
   open,

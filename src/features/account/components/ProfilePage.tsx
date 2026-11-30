@@ -2,14 +2,10 @@ import { Link } from '@tanstack/react-router';
 import { Dumbbell, Pencil, Scale, Settings } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { initials } from '@/features/account/model/initials';
-import { mediaUrl } from '@/entities/media/model/media-url';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { WorkoutHistoryList } from '@/entities/training/components/WorkoutHistoryList';
-import { useWorkoutList } from '@/entities/training/api/use-workouts';
-import { Avatar } from '@/shared/ui/avatar';
-import { Button } from '@/shared/ui/button';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { mediaUrl } from '@/entities/media';
+import { useCurrentUser } from '@/entities/user';
+import { WorkoutHistoryList, useWorkoutList } from '@/entities/training';
+import { Avatar, Button, Skeleton, Text } from '@/shared/ui';
 
 const ICON_LINK =
   'inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary outline-none hover:bg-secondary/80 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-5';

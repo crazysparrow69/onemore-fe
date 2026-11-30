@@ -1,8 +1,7 @@
 import { ArrowLeft } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
+import { IconButton, Text } from '@/shared/ui';
 
 function NutritionScreen({
   title,

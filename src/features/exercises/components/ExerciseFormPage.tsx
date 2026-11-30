@@ -7,16 +7,17 @@ import { useTranslation } from 'react-i18next';
 import {
   useCreateExercise,
   useUpdateExercise,
-} from '@/entities/exercise/api/use-exercise-mutations';
-import {
   useExercise,
   useExerciseDictionaries,
   useExerciseLabels,
-} from '@/entities/exercise/api/use-exercises';
-import { useImagePreparation } from '@/entities/media/api/use-image-preparation';
-import { useMediaUpload } from '@/entities/media/api/use-media-upload';
-import { isAborted, mediaErrorKey } from '@/entities/media/model/media-error';
-import { mediaUrl } from '@/entities/media/model/media-url';
+} from '@/entities/exercise';
+import {
+  useImagePreparation,
+  useMediaUpload,
+  isAborted,
+  mediaErrorKey,
+  mediaUrl,
+} from '@/entities/media';
 import { PhotoField } from '@/features/exercises/components/PhotoField';
 import {
   OptionSheet,
@@ -31,16 +32,16 @@ import {
   toInput,
   type ExerciseFormValues,
 } from '@/features/exercises/model/exercise-form';
-import { apiErrorKey, hasErrorCode, isApiError } from '@/shared/api/error';
-import { toast } from '@/shared/lib/toast';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { Button } from '@/shared/ui/button';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
-import { Textarea } from '@/shared/ui/textarea';
-import { useSheet } from '@/shared/lib/use-sheet';
-import { newId } from '@/shared/lib/uuid';
+import { apiErrorKey, hasErrorCode, isApiError } from '@/shared/api';
+import { toast, useSheet, newId } from '@/shared/lib';
+import {
+  ConfirmSheet,
+  Button,
+  Skeleton,
+  Text,
+  TextField,
+  Textarea,
+} from '@/shared/ui';
 
 const createRoute = getRouteApi('/exercises/new');
 const editRoute = getRouteApi('/exercises/$exerciseId/edit');

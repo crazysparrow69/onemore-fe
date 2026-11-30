@@ -6,10 +6,7 @@ import {
 } from '@/entities/exercise/api/use-exercises';
 import { ExercisePhotos } from '@/entities/exercise/components/ExercisePhotos';
 import { ExercisePlaceholder } from '@/entities/exercise/components/ExercisePlaceholder';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { Badge, Button, Skeleton, Text } from '@/shared/ui';
 
 function ExercisePreview({ exerciseId }: { exerciseId: string }) {
   const { t } = useTranslation();

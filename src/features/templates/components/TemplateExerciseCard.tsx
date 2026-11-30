@@ -2,19 +2,19 @@ import { Link } from '@tanstack/react-router';
 import { Ellipsis, FilePlus, Plus, Timer } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { ExerciseThumb } from '@/entities/exercise/components/ExerciseRow';
+import type { Units } from '@/entities/user';
+import { ExerciseThumb } from '@/entities/exercise';
 import { TemplateSetRow } from '@/features/templates/components/TemplateSetRow';
 import type { EditorExercise } from '@/features/templates/model/editor';
 import { setGridTemplate } from '@/features/templates/model/grid';
-import { columnLabelKey } from '@/entities/training/model/columns';
-import { workingNumbers } from '@/entities/training/model/display';
-import type { SetKind, SetValueKey } from '@/entities/training/model/draft';
-import { formatClock } from '@/entities/training/model/format';
-import { Button } from '@/shared/ui/button';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
-import { Textarea } from '@/shared/ui/textarea';
+import {
+  columnLabelKey,
+  workingNumbers,
+  type SetKind,
+  type SetValueKey,
+  formatClock,
+} from '@/entities/training';
+import { Button, IconButton, Text, Textarea } from '@/shared/ui';
 
 function TemplateExerciseCard({
   exercise,

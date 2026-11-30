@@ -1,14 +1,11 @@
 import { Link } from '@tanstack/react-router';
 import { Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Body } from '@/entities/body/model/schemas';
-import { useToday } from '@/entities/user/api/use-today';
-import { formatNumber } from '@/entities/training/model/format';
+import type { Body } from '@/entities/body';
+import { useToday } from '@/entities/user';
+import { formatNumber } from '@/entities/training';
 import { ageOn } from '@/features/body/model/dates';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Card } from '@/shared/ui/card';
-import { Stat } from '@/shared/ui/stat';
-import { Text } from '@/shared/ui/text';
+import { IconButton, Card, Stat, Text } from '@/shared/ui';
 
 function BodyCard({ body }: { body: Body }) {
   const { t, i18n } = useTranslation();

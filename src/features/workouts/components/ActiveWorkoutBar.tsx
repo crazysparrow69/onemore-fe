@@ -2,12 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useRouterState } from '@tanstack/react-router';
 import { ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { currentUserQuery } from '@/entities/user/api/current-user.query';
-import { isEditing } from '@/entities/training/model/draft';
-import { useWorkoutDraft } from '@/entities/training/model/draft-store';
-import { formatClock } from '@/entities/training/model/format';
-import { restLeftSeconds } from '@/entities/training/model/rest';
-import { useNow } from '@/entities/training/model/use-now';
+import { currentUserQuery } from '@/entities/user';
+import {
+  isEditing,
+  useWorkoutDraft,
+  formatClock,
+  restLeftSeconds,
+  useNow,
+} from '@/entities/training';
 
 const HIDDEN_PREFIXES = ['/workout', '/sign-in', '/sign-up', '/auth'] as const;
 

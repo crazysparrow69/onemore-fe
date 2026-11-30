@@ -1,14 +1,11 @@
 import { Link } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { FoodEntry, Meal } from '@/entities/nutrition/model/diary';
-import { sumTotals } from '@/entities/nutrition/model/day-totals';
-import type { Units } from '@/entities/user/api/current-user.service';
+import { type FoodEntry, type Meal, sumTotals } from '@/entities/nutrition';
+import type { Units } from '@/entities/user';
 import { FoodEntryRow } from '@/features/nutrition/components/FoodEntryRow';
 import { kcalLabel, mealLabel } from '@/features/nutrition/model/food-labels';
-import { Card } from '@/shared/ui/card';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
+import { Card, IconButton, Text } from '@/shared/ui';
 
 function MealSection({
   meal,

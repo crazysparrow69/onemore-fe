@@ -4,7 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from '@tanstack/react-query';
-import { exercisesKeys } from '@/entities/exercise/api/exercises.keys';
+import { exercisesKeys } from '@/entities/exercise';
 import { workoutsKeys } from '@/entities/training/api/workouts.keys';
 import {
   deleteWorkout,

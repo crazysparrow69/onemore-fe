@@ -1,11 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { currentUserQuery } from '@/entities/user/api/current-user.query';
-import { useDraftStore } from '@/entities/training/model/draft-store';
-import { formatClock } from '@/entities/training/model/format';
-import { playRestSignal } from '@/shared/lib/rest-signal';
-import { toast } from '@/shared/lib/toast';
+import { currentUserQuery } from '@/entities/user';
+import { useDraftStore, formatClock } from '@/entities/training';
+import { playRestSignal, toast } from '@/shared/lib';
 
 const SIGNAL_GRACE_MS = 3000;
 const CHECK_MS = 250;

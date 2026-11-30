@@ -1,11 +1,9 @@
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Suggestion } from '@/entities/nutrition/model/diary';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Suggestion } from '@/entities/nutrition';
+import type { Units } from '@/entities/user';
 import { foodDetails, kcalLabel } from '@/features/nutrition/model/food-labels';
-import { Button } from '@/shared/ui/button';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
+import { Button, IconButton, Text } from '@/shared/ui';
 
 function SuggestionRow({
   suggestion,

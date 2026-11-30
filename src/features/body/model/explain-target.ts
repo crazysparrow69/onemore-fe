@@ -2,7 +2,7 @@ import {
   ACTIVITY_FACTORS,
   type Target,
   type TargetInputs,
-} from '@/entities/nutrition/model/schemas';
+} from '@/entities/nutrition';
 
 const KCAL_PER_G_PROTEIN = 4;
 const KCAL_PER_G_FAT = 9;

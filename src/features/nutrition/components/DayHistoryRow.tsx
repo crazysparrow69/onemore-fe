@@ -1,12 +1,17 @@
 import { Link } from '@tanstack/react-router';
+import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { DaySummary } from '@/entities/nutrition/model/diary';
-import { formatNumber } from '@/entities/training/model/format';
+import { useGoal } from '@/entities/body';
+import type { DaySummary } from '@/entities/nutrition';
+import { formatNumber } from '@/entities/training';
 import { dayTitle } from '@/features/nutrition/model/day-title';
 import { kcalLabel } from '@/features/nutrition/model/food-labels';
+import {
+  caloriesTone,
+  TEXT_TONES,
+} from '@/features/nutrition/model/intake-tone';
 import { diarySearch } from '@/features/nutrition/model/search';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+import { Button, Text } from '@/shared/ui';
 
 function DayHistoryRow({
   day,
@@ -22,7 +27,23 @@ function DayHistoryRow({
   const { t, i18n } = useTranslation();
   const { totals, target } = day;
   const number = (value: number) => formatNumber(value, i18n.language);
-  const over = target !== null && totals.caloriesKcal > target.caloriesKcal;
+  const goal = useGoal();
+  const tone =
+    target === null
+      ? null
+      : caloriesTone(totals.caloriesKcal, target.caloriesKcal, goal.data?.type);
+  const excess = target ? totals.caloriesKcal - target.caloriesKcal : 0;
+  const showExcess = excess > 0 && (tone === 'warning' || tone === 'danger');
+
+  function totalTone() {
+    if (tone === null) {
+      return 'default';
+    }
+    if (tone === 'progress' && day.date !== today) {
+      return 'muted';
+    }
+    return TEXT_TONES[tone];
+  }
 
   return (
     <Button
@@ -53,10 +74,13 @@ function DayHistoryRow({
           <Text
             as="span"
             weight="medium"
-            tone={over ? 'danger' : 'default'}
+            tone={totalTone()}
+            className="flex items-center gap-1"
             numeric
           >
+            {tone === 'done' ? <Check className="size-4" aria-hidden /> : null}
             {kcalLabel(t, totals.caloriesKcal, i18n.language)}
+            {showExcess ? ` +${number(excess)}` : null}
           </Text>
           {target ? (
             <Text as="span" size="sm" tone="muted" numeric>

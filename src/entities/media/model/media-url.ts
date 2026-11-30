@@ -1,4 +1,4 @@
-import { cloudinaryCloudName } from '@/shared/lib/client-env';
+import { cloudinaryCloudName } from '@/shared/lib';
 
 export type MediaVariant =
   'avatar_sm' | 'avatar_lg' | 'exercise_thumb' | 'exercise_photo';

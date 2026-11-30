@@ -1,12 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import type { Body } from '@/entities/body/model/schemas';
-import type { Target } from '@/entities/nutrition/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { formatNumber, formatWeight } from '@/entities/training/model/format';
+import type { Body } from '@/entities/body';
+import type { Target } from '@/entities/nutrition';
+import type { Units } from '@/entities/user';
+import { formatNumber, formatWeight } from '@/entities/training';
 import { unitLabel } from '@/features/body/model/labels';
 import { explainTarget } from '@/features/body/model/explain-target';
-import { Stat } from '@/shared/ui/stat';
-import { Text } from '@/shared/ui/text';
+import { Stat, Text } from '@/shared/ui';
 
 function signed(value: number, language: string): string {
   const sign = value < 0 ? '−' : '+';

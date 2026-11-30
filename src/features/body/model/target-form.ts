@@ -1,9 +1,6 @@
 import { z } from 'zod';
-import {
-  MAX_MANUAL_KCAL,
-  MIN_MANUAL_KCAL,
-} from '@/entities/nutrition/model/schemas';
-import { parseInteger } from '@/entities/training/model/format';
+import { MAX_MANUAL_KCAL, MIN_MANUAL_KCAL } from '@/entities/nutrition';
+import { parseInteger } from '@/entities/training';
 
 export interface ManualTargetValues {
   calories: string;

@@ -1,4 +1,4 @@
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import type { FieldRule } from '@/entities/training/model/draft';
 
 export function columnTemplate(fields: readonly FieldRule[]): string {

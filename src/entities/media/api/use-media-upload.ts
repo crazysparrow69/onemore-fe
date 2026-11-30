@@ -14,7 +14,7 @@ import {
   COMPRESSION,
   type MediaPurpose,
 } from '@/entities/media/model/media-purpose';
-import { captureError } from '@/shared/lib/capture-error';
+import { captureError } from '@/shared/lib';
 
 export interface UploadedMedia {
   id: string;

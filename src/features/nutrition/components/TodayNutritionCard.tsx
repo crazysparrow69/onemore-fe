@@ -1,11 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useDay } from '@/entities/nutrition/api/use-diary';
-import { useToday } from '@/entities/user/api/use-today';
+import { useDay } from '@/entities/nutrition';
+import { useToday } from '@/entities/user';
 import { CaloriesLeft } from '@/features/nutrition/components/CaloriesLeft';
-import { Card } from '@/shared/ui/card';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { Card, Skeleton, Text } from '@/shared/ui';
 
 function TodayNutritionCard() {
   const { t } = useTranslation();

@@ -1,7 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { redirect } from '@tanstack/react-router';
-import { currentUserQuery } from '@/entities/user/api/current-user.query';
-import type { CurrentUser } from '@/entities/user/api/current-user.service';
+import { currentUserQuery, type CurrentUser } from '@/entities/user';
 
 async function loadUser(queryClient: QueryClient): Promise<CurrentUser | null> {
   try {

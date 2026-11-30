@@ -10,17 +10,15 @@ import {
   type FoodEntryInput,
   type Meal,
   type Nutrients,
-} from '@/entities/nutrition/model/diary';
-import {
   fromPortion,
   PORTION_UNITS,
   portionUnits,
   toPortion,
   type Portion,
   type PortionUnit,
-} from '@/entities/nutrition/model/portion';
-import { parseDecimal, parseInteger } from '@/entities/training/model/format';
-import type { Units } from '@/entities/user/api/current-user.service';
+} from '@/entities/nutrition';
+import { parseDecimal, parseInteger } from '@/entities/training';
+import type { Units } from '@/entities/user';
 
 export interface EntryFormValues {
   name: string;

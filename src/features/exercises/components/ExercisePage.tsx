@@ -1,24 +1,26 @@
 import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeft, Ellipsis } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { hasErrorCode } from '@/shared/api/error';
+import { hasErrorCode } from '@/shared/api';
 import {
   useExercise,
   useExerciseLabels,
-} from '@/entities/exercise/api/use-exercises';
-import { useDeleteExercise } from '@/entities/exercise/api/use-exercise-mutations';
-import { ExercisePhotos } from '@/entities/exercise/components/ExercisePhotos';
-import { ExercisePlaceholder } from '@/entities/exercise/components/ExercisePlaceholder';
-import { toast } from '@/shared/lib/toast';
-import { Badge } from '@/shared/ui/badge';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { Button } from '@/shared/ui/button';
-import { ErrorState, NotFoundState } from '@/shared/ui/error-state';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
-import { useSheet } from '@/shared/lib/use-sheet';
+  useDeleteExercise,
+  ExercisePhotos,
+  ExercisePlaceholder,
+} from '@/entities/exercise';
+import { toast, useSheet } from '@/shared/lib';
+import {
+  Badge,
+  BottomSheet,
+  Button,
+  ErrorState,
+  NotFoundState,
+  ConfirmSheet,
+  IconButton,
+  Skeleton,
+  Text,
+} from '@/shared/ui';
 
 const route = getRouteApi('/exercises/$exerciseId');
 

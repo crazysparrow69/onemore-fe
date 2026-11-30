@@ -1,6 +1,6 @@
 import { type SetKind } from '@/entities/training/model/draft';
-import { cn } from '@/shared/lib/utils';
-import { Button } from '@/shared/ui/button';
+import { cn } from '@/shared/lib';
+import { Button } from '@/shared/ui';
 
 const KIND_TONE: Readonly<Record<SetKind, string>> = {
   working: '',

@@ -1,38 +1,29 @@
 import { Navigate, useRouter } from '@tanstack/react-router';
 import { useMemo, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { CurrentUser } from '@/entities/user/api/current-user.service';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { type CurrentUser, useCurrentUser } from '@/entities/user';
 import {
   useSaveTemplate,
   useTemplates,
 } from '@/features/templates/api/use-templates';
 import { UpdateProgramToggle } from '@/features/templates/components/UpdateProgramToggle';
 import { computeTemplateUpdate } from '@/features/templates/model/update-from-workout';
-import { useSaveWorkout } from '@/entities/training/api/use-workouts';
 import {
+  useSaveWorkout,
   completedSetCount,
   elapsedSeconds,
   toWorkoutPayload,
   unfinishedSetCount,
   type Draft,
-} from '@/entities/training/model/draft';
-import {
   useDraftStore,
   useWorkoutDraft,
-} from '@/entities/training/model/draft-store';
-import {
   fromLocalInput,
   parseInteger,
   toLocalInput,
-} from '@/entities/training/model/format';
-import { apiErrorKey } from '@/shared/api/error';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { Input } from '@/shared/ui/input';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
-import { Textarea } from '@/shared/ui/textarea';
+} from '@/entities/training';
+import { apiErrorKey } from '@/shared/api';
+import { toast } from '@/shared/lib';
+import { Button, Input, Text, TextField, Textarea } from '@/shared/ui';
 
 const ERROR_KEYS = {
   WORKOUT_EMPTY: 'workout.errors.empty',

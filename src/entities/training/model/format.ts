@@ -1,4 +1,4 @@
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 
 const LB_PER_KG = 2.2046226218;
 const DISPLAY_DIGITS = 2;

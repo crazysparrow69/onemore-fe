@@ -1,8 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Controller, useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import type { CurrentUser } from '@/entities/user/api/current-user.service';
-import { useSignOut } from '@/entities/user/api/use-auth';
+import { type CurrentUser, useSignOut } from '@/entities/user';
 import { useUpdateCurrentUser } from '@/features/account/api/use-update-current-user';
 import { timeZoneOptions } from '@/features/account/model/time-zones';
 import { OnboardingProgress } from '@/features/onboarding/components/OnboardingProgress';
@@ -18,12 +17,8 @@ import {
   LANGUAGES,
   type Language,
 } from '@/shared/i18n/language';
-import { fieldError } from '@/shared/lib/field-error';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
-import { SelectField } from '@/shared/ui/select-field';
-import { TextField } from '@/shared/ui/text-field';
+import { fieldError, toast } from '@/shared/lib';
+import { Button, SegmentedControl, SelectField, TextField } from '@/shared/ui';
 
 function OnboardingProfileStep({
   user,

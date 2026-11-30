@@ -5,11 +5,9 @@ import {
   useDay,
   useDeleteEntry,
   useSaveEntry,
-} from '@/entities/nutrition/api/use-diary';
-import type { FoodEntry } from '@/entities/nutrition/model/diary';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { useToday } from '@/entities/user/api/use-today';
+  type FoodEntry,
+} from '@/entities/nutrition';
+import { type Units, useCurrentUser, useToday } from '@/entities/user';
 import { FoodEntryForm } from '@/features/nutrition/components/FoodEntryForm';
 import { NutritionScreen } from '@/features/nutrition/components/NutritionScreen';
 import {
@@ -20,11 +18,14 @@ import {
 import { saveErrorMessage } from '@/features/nutrition/model/save-error';
 import { diarySearch } from '@/features/nutrition/model/search';
 import { useDiaryReturn } from '@/features/nutrition/model/use-diary-return';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { ErrorState, NotFoundState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
+import { toast } from '@/shared/lib';
+import {
+  Button,
+  ConfirmSheet,
+  ErrorState,
+  NotFoundState,
+  Skeleton,
+} from '@/shared/ui';
 
 const route = getRouteApi('/nutrition/edit');
 

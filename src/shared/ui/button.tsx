@@ -1,7 +1,7 @@
 import { type ComponentProps, type ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { Slot } from 'radix-ui';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 import {
   buttonVariants,
   type ButtonVariantProps,

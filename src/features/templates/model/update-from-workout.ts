@@ -1,4 +1,4 @@
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import type {
   TemplateExercisePayload,
   TemplatePayload,
@@ -10,8 +10,8 @@ import {
   type DraftExercise,
   type DraftSet,
   type SetValueKey,
-} from '@/entities/training/model/draft';
-import { previousValues } from '@/entities/training/model/previous';
+  previousValues,
+} from '@/entities/training';
 
 export type TemplateChange =
   | { kind: 'added'; name: string }

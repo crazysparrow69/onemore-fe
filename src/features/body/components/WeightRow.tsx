@@ -1,11 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import type { WeightEntry } from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { dateLabel } from '@/entities/training/model/display';
-import { formatWeight } from '@/entities/training/model/format';
+import type { WeightEntry } from '@/entities/body';
+import type { Units } from '@/entities/user';
+import { dateLabel, formatWeight } from '@/entities/training';
 import { unitLabel } from '@/features/body/model/labels';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+import { Button, Text } from '@/shared/ui';
 
 function WeightRow({
   entry,

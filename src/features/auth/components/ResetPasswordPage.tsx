@@ -3,17 +3,14 @@ import { Navigate, useNavigate, useSearch } from '@tanstack/react-router';
 import { useState, type SubmitEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { Button, Text, TextField, CodeForm } from '@/shared/ui';
 import {
   useCheckResetCode,
   useRequestPasswordReset,
   useResetPassword,
-} from '@/entities/user/api/use-auth';
+} from '@/entities/user';
 import { AuthScreen } from '@/features/auth/components/AuthScreen';
-import { CodeForm } from '@/shared/ui/code-form';
-import { fieldError } from '@/shared/lib/field-error';
+import { fieldError } from '@/shared/lib';
 import {
   newPasswordSchema,
   type NewPasswordValues,

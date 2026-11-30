@@ -1,12 +1,11 @@
 import { z } from 'zod';
-import { api } from '@/entities/user/api/http';
+import { api } from '@/entities/user';
 import {
   MEDIA_PURPOSES,
   type MediaPurpose,
 } from '@/entities/media/model/media-purpose';
 import { MediaUploadError } from '@/entities/media/model/media-error';
-import type { ApiClient } from '@/shared/api/client';
-import { parseResponse, resourcePath } from '@/shared/api/parse';
+import { type ApiClient, parseResponse, resourcePath } from '@/shared/api';
 
 const ticketSchema = z.object({
   id: z.string(),

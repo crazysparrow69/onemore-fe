@@ -1,7 +1,6 @@
 import { Check } from 'lucide-react';
 import { type ReactNode } from 'react';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+import { Button, Text } from '@/shared/ui';
 
 function FilterCard({
   selected,

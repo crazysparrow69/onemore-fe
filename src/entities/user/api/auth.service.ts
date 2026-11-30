@@ -3,7 +3,7 @@ import {
   BetterAuthVanillaAdapter,
   type BetterAuthVanillaAdapterInstance,
 } from '@neon/neon-js/auth/vanilla/adapters';
-import { neonAuthUrl } from '@/shared/lib/client-env';
+import { neonAuthUrl } from '@/shared/lib';
 import { rememberMailLanguage } from '@/entities/user/api/mail-language.service';
 import {
   AuthError,

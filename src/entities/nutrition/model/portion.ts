@@ -1,5 +1,5 @@
 import type { AmountUnit } from '@/entities/nutrition/model/diary';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 
 export const PORTION_UNITS = [
   'g',

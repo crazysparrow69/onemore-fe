@@ -6,8 +6,7 @@ import { z } from 'zod';
 import { Button } from '@/shared/ui/button';
 import { type ButtonVariantProps } from '@/shared/ui/button-variants';
 import { OTP_LENGTH, OtpField } from '@/shared/ui/otp-field';
-import { fieldError } from '@/shared/lib/field-error';
-import { useCountdown } from '@/shared/lib/use-countdown';
+import { fieldError, useCountdown } from '@/shared/lib';
 
 const RESEND_DELAY_SECONDS = 60;
 

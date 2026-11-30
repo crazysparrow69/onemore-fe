@@ -1,16 +1,11 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSuggestions } from '@/entities/nutrition/api/use-diary';
-import type { Suggestion } from '@/entities/nutrition/model/diary';
-import type { Units } from '@/entities/user/api/current-user.service';
+import { useSuggestions, type Suggestion } from '@/entities/nutrition';
+import type { Units } from '@/entities/user';
 import { SuggestionRow } from '@/features/nutrition/components/SuggestionRow';
-import { useDebouncedCallback } from '@/shared/lib/use-debounced-callback';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { SearchField } from '@/shared/ui/search-field';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { useDebouncedCallback } from '@/shared/lib';
+import { Button, ErrorState, SearchField, Skeleton, Text } from '@/shared/ui';
 
 const SEARCH_DELAY_MS = 200;
 const SKELETON_ROWS = 3;

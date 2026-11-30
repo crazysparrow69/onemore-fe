@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { blankToNull, mapById, moveById, takeRoom } from '@/shared/lib/list';
-import { UNITS, type Units } from '@/entities/user/api/current-user.service';
+import { blankToNull, mapById, moveById, takeRoom } from '@/shared/lib';
+import { UNITS, type Units } from '@/entities/user';
 import {
   draftFieldRuleSchema,
   exerciseFromPicked,
@@ -13,8 +13,8 @@ import {
   type PickedExercise,
   type SetKind,
   type SetValueKey,
-} from '@/entities/training/model/draft';
-import { previousValues } from '@/entities/training/model/previous';
+  previousValues,
+} from '@/entities/training';
 import type { TemplatePayload } from '@/features/templates/model/payload';
 
 export const MAX_TEMPLATE_NAME = 80;

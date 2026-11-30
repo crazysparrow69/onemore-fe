@@ -2,11 +2,8 @@ import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { AccountScreen } from '@/features/account/components/AccountScreen';
 import { SettingsForm } from '@/features/account/components/SettingsForm';
-import {
-  useRequestPasswordReset,
-  useSignOut,
-} from '@/entities/user/api/use-auth';
-import { Button } from '@/shared/ui/button';
+import { useRequestPasswordReset, useSignOut } from '@/entities/user';
+import { Button } from '@/shared/ui';
 
 function SettingsPage() {
   const { t } = useTranslation();

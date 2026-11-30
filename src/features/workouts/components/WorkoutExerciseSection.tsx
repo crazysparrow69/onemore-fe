@@ -1,15 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { ExerciseThumb } from '@/entities/exercise/components/ExerciseRow';
-import type { useWorkout } from '@/entities/training/api/use-workouts';
+import { ExerciseThumb } from '@/entities/exercise';
 import {
+  type useWorkout,
   setLabel,
   setMark,
   workingNumbers,
-} from '@/entities/training/model/display';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { Badge } from '@/shared/ui/badge';
-import { Text } from '@/shared/ui/text';
+} from '@/entities/training';
+import type { Units } from '@/entities/user';
+import { Badge, Text } from '@/shared/ui';
 
 function WorkoutExerciseSection({
   exercise,

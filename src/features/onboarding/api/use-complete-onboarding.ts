@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { authKeys } from '@/entities/user/api/auth.keys';
-import { completeOnboarding } from '@/entities/user/api/current-user.service';
+import { authKeys, completeOnboarding } from '@/entities/user';
 
 export function useCompleteOnboarding() {
   const queryClient = useQueryClient();

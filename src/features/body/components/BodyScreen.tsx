@@ -2,10 +2,8 @@ import { Link } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
-import type { CurrentUser } from '@/entities/user/api/current-user.service';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { useCurrentUser, type CurrentUser } from '@/entities/user';
+import { Skeleton, Text } from '@/shared/ui';
 
 function BodyScreen({
   title,

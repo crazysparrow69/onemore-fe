@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useCallback } from 'react';
-import { useToday } from '@/entities/user/api/use-today';
+import { useToday } from '@/entities/user';
 import { diarySearch } from '@/features/nutrition/model/search';
 
 export function useDiaryReturn(date: string): () => void {

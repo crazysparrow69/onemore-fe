@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { BodyScreen } from '@/features/body/components/BodyScreen';
 import { NutritionSetup } from '@/features/body/components/NutritionSetup';
 import { SETUP_STEPS } from '@/features/body/model/setup-steps';
-import { Text } from '@/shared/ui/text';
+import { Text } from '@/shared/ui';
 
 function BodySetupPage() {
   const { t } = useTranslation();

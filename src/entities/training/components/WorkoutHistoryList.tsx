@@ -1,10 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useWorkoutList } from '@/entities/training/api/use-workouts';
 import { WorkoutCard } from '@/entities/training/components/WorkoutCard';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadMore } from '@/shared/ui/load-more';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { ErrorState, LoadMore, Skeleton, Text } from '@/shared/ui';
 
 function WorkoutHistoryList() {
   const { t } = useTranslation();

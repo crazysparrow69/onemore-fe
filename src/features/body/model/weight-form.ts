@@ -1,12 +1,8 @@
 import { z } from 'zod';
-import type { WeightEntry } from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import {
-  kgToUnits,
-  parseDecimal,
-  unitsToKg,
-} from '@/entities/training/model/format';
-import { isCalendarDate } from '@/shared/lib/local-date';
+import type { WeightEntry } from '@/entities/body';
+import type { Units } from '@/entities/user';
+import { kgToUnits, parseDecimal, unitsToKg } from '@/entities/training';
+import { isCalendarDate } from '@/shared/lib';
 import {
   MAX_WEIGHT_KG,
   MIN_WEIGHT_DATE,

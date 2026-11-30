@@ -24,7 +24,7 @@ import {
   type SetKind,
   type SetValueKey,
 } from '@/entities/training/model/draft';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import type { PreviousExercise } from '@/entities/training/model/previous';
 import type { TemplateSource } from '@/entities/training/model/template-link';
 import {
@@ -33,8 +33,7 @@ import {
   skipRest,
   startRest,
 } from '@/entities/training/model/rest';
-import { uuidV7 } from '@/shared/lib/uuid';
-import { newId } from '@/shared/lib/uuid';
+import { uuidV7, newId } from '@/shared/lib';
 
 export const DRAFT_STORAGE_KEY = 'onemore.workout-draft';
 

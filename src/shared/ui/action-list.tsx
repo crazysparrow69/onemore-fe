@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 function ActionList({ children }: { children: ReactNode }) {
   return <ul className="flex flex-col">{children}</ul>;

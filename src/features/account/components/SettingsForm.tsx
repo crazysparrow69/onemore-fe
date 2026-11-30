@@ -7,16 +7,10 @@ import {
   type SettingsValues,
 } from '@/features/account/model/schema';
 import { timeZoneOptions } from '@/features/account/model/time-zones';
-import type {
-  CurrentUser,
-  UserPatch,
-} from '@/entities/user/api/current-user.service';
-import { fieldError } from '@/shared/lib/field-error';
+import type { CurrentUser, UserPatch } from '@/entities/user';
+import { fieldError, toast } from '@/shared/lib';
 import { LANGUAGE_NAMES, LANGUAGES } from '@/shared/i18n/language';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
-import { SelectField } from '@/shared/ui/select-field';
+import { Button, SegmentedControl, SelectField } from '@/shared/ui';
 
 function valuesOf(user: CurrentUser): SettingsValues {
   return {

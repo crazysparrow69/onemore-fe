@@ -1,17 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useSetManualTarget } from '@/entities/nutrition/api/use-target';
+import { useSetManualTarget } from '@/entities/nutrition';
 import {
   manualTargetSchema,
   type ManualTargetValues,
 } from '@/features/body/model/target-form';
-import { fieldError } from '@/shared/lib/field-error';
-import { toast } from '@/shared/lib/toast';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { fieldError, toast } from '@/shared/lib';
+import { BottomSheet, Button, Text, TextField } from '@/shared/ui';
 
 function ManualTargetForm({
   calories,

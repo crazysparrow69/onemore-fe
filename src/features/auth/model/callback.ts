@@ -1,11 +1,8 @@
 import { type QueryClient } from '@tanstack/react-query';
 import { isRedirect, redirect } from '@tanstack/react-router';
 import { i18n } from '@/shared/i18n';
-import { captureError } from '@/shared/lib/capture-error';
-import { toast } from '@/shared/lib/toast';
-import { authKeys } from '@/entities/user/api/auth.keys';
-import { getSession } from '@/entities/user/api/auth.service';
-import { fetchCurrentUser } from '@/entities/user/api/current-user.service';
+import { captureError, toast } from '@/shared/lib';
+import { authKeys, getSession, fetchCurrentUser } from '@/entities/user';
 
 export async function completeSocialSignIn(
   queryClient: QueryClient,

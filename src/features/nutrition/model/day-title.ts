@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
-import { dateLabel } from '@/entities/training/model/display';
-import { shiftLocalDate } from '@/shared/lib/local-date';
+import { dateLabel } from '@/entities/training';
+import { shiftLocalDate } from '@/shared/lib';
 
 export function dayTitle(
   t: TFunction,

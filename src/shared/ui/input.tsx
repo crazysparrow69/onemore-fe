@@ -1,5 +1,5 @@
 import { type ComponentProps, type FocusEvent, type MouseEvent } from 'react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 import {
   inputVariants,
   type InputVariantProps,

@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { applyLanguage } from '@/shared/i18n/apply-language';
-import { toast } from '@/shared/lib/toast';
+import { toast } from '@/shared/lib';
 import {
   isAuthFailure,
   type AuthErrorCode,

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { mediaUrl } from '@/entities/media/model/media-url';
-import { cn } from '@/shared/lib/utils';
-import { Button } from '@/shared/ui/button';
+import { mediaUrl } from '@/entities/media';
+import { cn } from '@/shared/lib';
+import { Button } from '@/shared/ui';
 
 const FRAME_MS = 1200;
 

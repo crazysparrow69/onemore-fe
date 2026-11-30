@@ -1,10 +1,8 @@
 import { ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ExercisePlaceholder } from '@/entities/exercise/components/ExercisePlaceholder';
-import { FilePicker, type FilePickerHandle } from '@/shared/ui/file-picker';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+import { ExercisePlaceholder } from '@/entities/exercise';
+import { FilePicker, type FilePickerHandle, Button, Text } from '@/shared/ui';
 
 function PhotoField({
   url,

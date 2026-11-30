@@ -1,8 +1,5 @@
 import type { z } from 'zod';
-import type {
-  CurrentUser,
-  UserPatch,
-} from '@/entities/user/api/current-user.service';
+import type { CurrentUser, UserPatch } from '@/entities/user';
 import { profileSchema, settingsSchema } from '@/features/account/model/schema';
 
 export const onboardingProfileSchema = profileSchema

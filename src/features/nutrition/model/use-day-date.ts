@@ -1,4 +1,4 @@
-import { useToday } from '@/entities/user/api/use-today';
+import { useToday } from '@/entities/user';
 
 export function useDayDate(requested: string | undefined): {
   date: string;

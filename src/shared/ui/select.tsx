@@ -6,7 +6,7 @@ import {
   type ChangeEvent,
 } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 import {
   inputVariants,
   type InputVariantProps,

@@ -1,6 +1,6 @@
 import { type ComponentProps } from 'react';
 import { Slot } from 'radix-ui';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 function IconButton({
   className,

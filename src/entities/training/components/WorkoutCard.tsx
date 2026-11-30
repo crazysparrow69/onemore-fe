@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import type { WorkoutListItem } from '@/entities/training/api/workouts.service';
 import {
   dateLabel,
@@ -8,9 +8,7 @@ import {
   volumeLabel,
 } from '@/entities/training/model/display';
 
-import { Card } from '@/shared/ui/card';
-import { Stat } from '@/shared/ui/stat';
-import { Text } from '@/shared/ui/text';
+import { Card, Stat, Text } from '@/shared/ui';
 
 const SHOWN_EXERCISES = 3;
 

@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ReactNode } from 'react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 const badgeVariants = cva(
   'inline-flex shrink-0 items-center justify-center bg-secondary',

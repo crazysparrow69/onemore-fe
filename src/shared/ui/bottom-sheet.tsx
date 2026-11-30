@@ -1,6 +1,6 @@
 import { Dialog } from 'radix-ui';
 import { useRef, useState, type PointerEvent, type ReactNode } from 'react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 const CLOSE_DISTANCE_PX = 80;
 

@@ -1,5 +1,5 @@
 import { Dumbbell } from 'lucide-react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 const TONES = [
   'from-sky-500 to-indigo-600',

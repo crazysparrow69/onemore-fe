@@ -10,7 +10,7 @@ import { scrubBreadcrumb } from '@/app/monitoring/privacy';
 import { isReportable } from '@/app/monitoring/reportable';
 import { trackUser } from '@/app/monitoring/track-user';
 import type { AppRouter } from '@/app/router';
-import { sentryDsn, sentryEnvironment } from '@/shared/lib/client-env';
+import { sentryDsn, sentryEnvironment } from '@/shared/lib';
 
 export function initMonitoring(
   router: AppRouter,

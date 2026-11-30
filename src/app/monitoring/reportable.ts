@@ -1,6 +1,6 @@
-import { MediaUploadError } from '@/entities/media/model/media-error';
-import { isAuthFailure } from '@/entities/user/api/auth-error';
-import { isApiError } from '@/shared/api/error';
+import { MediaUploadError } from '@/entities/media';
+import { isAuthFailure } from '@/entities/user';
+import { isApiError } from '@/shared/api';
 
 export function isReportable(error: unknown): boolean {
   if (isApiError(error)) {

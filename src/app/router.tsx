@@ -14,7 +14,7 @@ import { RouteErrorPage } from '@/app/routes/RouteErrorPage';
 import {
   validateCatalogSearch,
   validateNewExerciseSearch,
-} from '@/entities/exercise/model/catalog-search';
+} from '@/entities/exercise';
 import { completeSocialSignIn } from '@/features/auth/model/callback';
 import { requireGuest, requireUser } from '@/features/auth/model/guards';
 import { validateEmailSearch } from '@/features/auth/model/search';
@@ -28,7 +28,7 @@ import {
   requireOnboarded,
 } from '@/features/onboarding/model/guards';
 import { validateOnboardingSearch } from '@/features/onboarding/model/search';
-import { captureError } from '@/shared/lib/capture-error';
+import { captureError } from '@/shared/lib';
 
 export interface RouterContext {
   queryClient: QueryClient;

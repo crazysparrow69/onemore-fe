@@ -3,7 +3,7 @@ import { TabBar } from '@/app/layout/TabBar';
 import { UpdatePrompt } from '@/app/pwa/UpdatePrompt';
 import { RestEffects } from '@/features/workouts/components/RestEffects';
 import { ActiveWorkoutBar } from '@/features/workouts/components/ActiveWorkoutBar';
-import { Toaster } from '@/shared/ui/toaster';
+import { Toaster } from '@/shared/ui';
 
 export function RootLayout() {
   return (

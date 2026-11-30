@@ -6,10 +6,7 @@ import {
   exercisesLine,
   lastPerformedLabel,
 } from '@/features/templates/model/summary';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
+import { Button, Card, IconButton, Text } from '@/shared/ui';
 
 function TemplateCard({
   template,

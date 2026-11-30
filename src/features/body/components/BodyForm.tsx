@@ -2,26 +2,27 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useSaveBody } from '@/entities/body/api/use-body';
 import {
+  useSaveBody,
   ACTIVITY_LEVELS,
   SEXES,
   type Body,
   type BodyInput,
-} from '@/entities/body/model/schemas';
-import { useToday } from '@/entities/user/api/use-today';
+} from '@/entities/body';
+import { useToday } from '@/entities/user';
 import {
   bodyDefaults,
   bodyFormSchema,
   type BodyFormValues,
 } from '@/features/body/model/body-form';
-import { fieldError } from '@/shared/lib/field-error';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { SegmentedControl } from '@/shared/ui/segmented-control';
-import { SelectField } from '@/shared/ui/select-field';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { fieldError, toast } from '@/shared/lib';
+import {
+  Button,
+  SegmentedControl,
+  SelectField,
+  Text,
+  TextField,
+} from '@/shared/ui';
 
 function BodyForm({
   body,

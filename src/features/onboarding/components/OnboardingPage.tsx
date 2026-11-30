@@ -1,12 +1,11 @@
 import { getRouteApi } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import { OnboardingDoneStep } from '@/features/onboarding/components/OnboardingDoneStep';
 import { OnboardingNutritionStep } from '@/features/onboarding/components/OnboardingNutritionStep';
 import { OnboardingProfileStep } from '@/features/onboarding/components/OnboardingProfileStep';
 import type { OnboardingStep } from '@/features/onboarding/model/search';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
+import { ErrorState, Skeleton } from '@/shared/ui';
 
 const route = getRouteApi('/onboarding');
 

@@ -1,5 +1,5 @@
 import { api } from '@/entities/user/api/http';
-import type { ApiClient } from '@/shared/api/client';
+import type { ApiClient } from '@/shared/api';
 
 const DELETION_TIMEOUT_MS = 60_000;
 

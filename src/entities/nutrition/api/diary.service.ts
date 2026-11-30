@@ -9,9 +9,8 @@ import {
   type FoodEntryInput,
   type Suggestion,
 } from '@/entities/nutrition/model/diary';
-import { api } from '@/entities/user/api/http';
-import type { ApiClient } from '@/shared/api/client';
-import { parseResponse, resourcePath } from '@/shared/api/parse';
+import { api } from '@/entities/user';
+import { type ApiClient, parseResponse, resourcePath } from '@/shared/api';
 
 export const SUGGESTION_LIMIT = 10;
 

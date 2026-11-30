@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { localDate } from '@/shared/lib/local-date';
+import { localDate } from '@/shared/lib';
 
 export function useToday(): () => string {
   const user = useCurrentUser();

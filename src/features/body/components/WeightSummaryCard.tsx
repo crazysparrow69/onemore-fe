@@ -1,20 +1,15 @@
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useRecentWeight } from '@/entities/body/api/use-body';
-import type { WeightEntry } from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { useToday } from '@/entities/user/api/use-today';
-import { dateLabel } from '@/entities/training/model/display';
-import { formatWeight } from '@/entities/training/model/format';
+import { useRecentWeight, type WeightEntry } from '@/entities/body';
+import { type Units, useToday } from '@/entities/user';
+import { dateLabel, formatWeight } from '@/entities/training';
 import { WeightEntrySheet } from '@/features/body/components/WeightEntrySheet';
 import { unitLabel } from '@/features/body/model/labels';
 import { WEIGHT_WINDOW_DAYS } from '@/features/body/model/rules';
 import { weightChangeKg } from '@/features/body/model/weight-change';
-import { shiftLocalDate } from '@/shared/lib/local-date';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { Text } from '@/shared/ui/text';
+import { shiftLocalDate } from '@/shared/lib';
+import { Button, Card, Text } from '@/shared/ui';
 
 function WeightSummaryCard({
   latest,

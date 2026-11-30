@@ -6,9 +6,9 @@ import {
   type Body,
   type BodyInput,
   type Sex,
-} from '@/entities/body/model/schemas';
+} from '@/entities/body';
 import { ageOn } from '@/features/body/model/dates';
-import { isCalendarDate } from '@/shared/lib/local-date';
+import { isCalendarDate } from '@/shared/lib';
 import {
   MAX_AGE,
   MAX_FAT_SHARE_PERCENT,
@@ -20,7 +20,7 @@ import {
   MIN_HEIGHT_CM,
   MIN_PROTEIN_G_PER_KG,
 } from '@/features/body/model/rules';
-import { parseDecimal, parseInteger } from '@/entities/training/model/format';
+import { parseDecimal, parseInteger } from '@/entities/training';
 
 const TENTH = 10;
 

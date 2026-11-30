@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import { type ElementType, type HTMLAttributes } from 'react';
 import { Slot } from 'radix-ui';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 const cardVariants = cva('flex flex-col rounded-xl bg-card', {
   variants: {

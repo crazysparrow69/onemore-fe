@@ -1,13 +1,11 @@
 import { Link } from '@tanstack/react-router';
 import { Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { Goal } from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { formatWeight } from '@/entities/training/model/format';
+import type { Goal } from '@/entities/body';
+import type { Units } from '@/entities/user';
+import { formatWeight } from '@/entities/training';
 import { unitLabel } from '@/features/body/model/labels';
-import { Card } from '@/shared/ui/card';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
+import { Card, IconButton, Text } from '@/shared/ui';
 
 function GoalCard({ goal, units }: { goal: Goal; units: Units }) {
   const { t, i18n } = useTranslation();

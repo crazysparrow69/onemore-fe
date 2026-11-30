@@ -130,6 +130,26 @@ function restrictImports(forbidden = []) {
   };
 }
 
+const PUBLIC_API_SLICES = [
+  ...Object.keys(ENTITY_FORBIDS).map((entity) => `entities/${entity}`),
+  'shared/ui',
+  'shared/lib',
+  'shared/api',
+];
+
+function restrictDeepImports(own) {
+  const closed = PUBLIC_API_SLICES.filter((slice) => slice !== own);
+  return {
+    patterns: [
+      {
+        regex: `^@/(${closed.join('|')})/`,
+        message:
+          'Import from the public API of the slice (its index.ts), for example @/entities/training or @/shared/ui.',
+      },
+    ],
+  };
+}
+
 export default defineConfig([
   globalIgnores(['dist', 'dev-dist', 'coverage']),
   {
@@ -211,6 +231,26 @@ export default defineConfig([
     files: [`src/features/${feature}/**/*.{ts,tsx}`],
     rules: {
       'no-restricted-imports': ['error', restrictImports(forbidden)],
+    },
+  })),
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['**/*.test.{ts,tsx}', 'src/test/**'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        restrictDeepImports(),
+      ],
+    },
+  },
+  ...PUBLIC_API_SLICES.map((slice) => ({
+    files: [`src/${slice}/**/*.{ts,tsx}`],
+    ignores: ['**/*.test.{ts,tsx}'],
+    rules: {
+      '@typescript-eslint/no-restricted-imports': [
+        'error',
+        restrictDeepImports(slice),
+      ],
     },
   })),
   eslintConfigPrettier,

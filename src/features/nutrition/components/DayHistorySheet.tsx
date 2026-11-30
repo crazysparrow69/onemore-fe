@@ -1,13 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { useDayHistory } from '@/entities/nutrition/api/use-diary';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useDayHistory } from '@/entities/nutrition';
+import { useCurrentUser } from '@/entities/user';
 import { DayHistoryRow } from '@/features/nutrition/components/DayHistoryRow';
-import { localDate } from '@/shared/lib/local-date';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadMore } from '@/shared/ui/load-more';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { localDate } from '@/shared/lib';
+import { BottomSheet, ErrorState, LoadMore, Skeleton, Text } from '@/shared/ui';
 
 function HistorySkeleton() {
   return (

@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 import { textVariants, type TextVariantProps } from '@/shared/ui/text-variants';
 
 type TextTag = 'p' | 'span' | 'h1' | 'h2' | 'h3' | 'label' | 'dt' | 'dd';

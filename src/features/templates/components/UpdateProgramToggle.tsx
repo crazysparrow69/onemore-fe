@@ -1,9 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { changeLabel } from '@/features/templates/model/summary';
 import type { TemplateChange } from '@/features/templates/model/update-from-workout';
-import { Card } from '@/shared/ui/card';
-import { Switch } from '@/shared/ui/switch';
-import { Text } from '@/shared/ui/text';
+import { Card, Switch, Text } from '@/shared/ui';
 
 const MAX_SHOWN = 5;
 

@@ -6,17 +6,11 @@ import {
   profileSchema,
   type ProfileValues,
 } from '@/features/account/model/schema';
-import type {
-  CurrentUser,
-  UserPatch,
-} from '@/entities/user/api/current-user.service';
-import { fieldError } from '@/shared/lib/field-error';
-import { hasErrorCode } from '@/shared/api/error';
-import { toast } from '@/shared/lib/toast';
+import type { CurrentUser, UserPatch } from '@/entities/user';
+import { fieldError, toast } from '@/shared/lib';
+import { hasErrorCode } from '@/shared/api';
 import { AvatarField } from '@/features/account/components/AvatarField';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
+import { Button, Text, TextField } from '@/shared/ui';
 
 function valuesOf(user: CurrentUser): ProfileValues {
   return { name: user.name ?? '', nickname: user.nickname ?? '' };

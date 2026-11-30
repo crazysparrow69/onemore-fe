@@ -8,11 +8,7 @@ import { useStartProgram } from '@/features/templates/model/use-start-program';
 import { TemplateCard } from '@/features/templates/components/TemplateCard';
 import { TemplateMenu } from '@/features/templates/components/TemplateMenu';
 import { useEditorLaunch } from '@/features/templates/model/use-launch';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { Button, Card, ErrorState, Skeleton, Text } from '@/shared/ui';
 
 function ProgramsSection() {
   const { t } = useTranslation();

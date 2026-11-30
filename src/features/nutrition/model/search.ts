@@ -1,5 +1,5 @@
-import { MEALS, type Meal } from '@/entities/nutrition/model/diary';
-import { isCalendarDate } from '@/shared/lib/local-date';
+import { MEALS, type Meal } from '@/entities/nutrition';
+import { isCalendarDate } from '@/shared/lib';
 
 export interface DiarySearch {
   date?: string;

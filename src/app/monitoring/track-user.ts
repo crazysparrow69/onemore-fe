@@ -1,6 +1,6 @@
 import { setUser } from '@sentry/react';
 import { hashKey, type QueryClient } from '@tanstack/react-query';
-import { currentUserQuery } from '@/entities/user/api/current-user.query';
+import { currentUserQuery } from '@/entities/user';
 
 export function trackUser(queryClient: QueryClient): () => void {
   const { queryKey } = currentUserQuery;

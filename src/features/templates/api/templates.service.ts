@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { api } from '@/entities/user/api/http';
+import { api } from '@/entities/user';
 import type { TemplatePayload } from '@/features/templates/model/payload';
-import type { ApiClient } from '@/shared/api/client';
-import { parseResponse, resourcePath } from '@/shared/api/parse';
+import { type ApiClient, parseResponse, resourcePath } from '@/shared/api';
 
 const setSchema = z.object({
   kind: z.enum(['warmup', 'working', 'drop', 'failure']),

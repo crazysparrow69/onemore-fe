@@ -1,14 +1,13 @@
 import { SkipForward } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { formatClock } from '@/entities/training/model/format';
 import {
+  formatClock,
   REST_ADJUST_SECONDS,
   restLeftSeconds,
   type Rest,
-} from '@/entities/training/model/rest';
-import { useNow } from '@/entities/training/model/use-now';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+  useNow,
+} from '@/entities/training';
+import { Button, Text } from '@/shared/ui';
 
 function RestTimerPanel({
   rest,

@@ -1,17 +1,24 @@
 import { Progress as ProgressPrimitive } from 'radix-ui';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
+
+const TONE_CLASSES = {
+  progress: 'bg-primary',
+  done: 'bg-success',
+  warning: 'bg-warning',
+  danger: 'bg-destructive',
+} as const;
 
 function Progress({
   value,
   max,
-  over = false,
+  tone = 'progress',
   size = 'md',
   className,
   'aria-label': label,
 }: {
   value: number;
   max: number;
-  over?: boolean;
+  tone?: keyof typeof TONE_CLASSES;
   size?: 'sm' | 'md';
   className?: string;
   'aria-label': string;
@@ -33,7 +40,7 @@ function Progress({
       <ProgressPrimitive.Indicator
         className={cn(
           'h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none',
-          over ? 'bg-destructive' : 'bg-primary',
+          TONE_CLASSES[tone],
         )}
         style={{ width: `${String((filled / total) * 100)}%` }}
       />

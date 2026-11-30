@@ -1,9 +1,8 @@
 import { Check, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SET_KINDS, type SetKind } from '@/entities/training/model/draft';
-import { cn } from '@/shared/lib/utils';
-import { ActionItem, ActionList } from '@/shared/ui/action-list';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
+import { cn } from '@/shared/lib';
+import { ActionItem, ActionList, BottomSheet } from '@/shared/ui';
 
 function SetKindSheet({
   open,

@@ -1,20 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useUseAutoTarget } from '@/entities/nutrition/api/use-target';
-import type { Body } from '@/entities/body/model/schemas';
-import type { Target } from '@/entities/nutrition/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { dateLabel } from '@/entities/training/model/display';
-import { formatNumber } from '@/entities/training/model/format';
+import { useUseAutoTarget, type Target } from '@/entities/nutrition';
+import type { Body } from '@/entities/body';
+import type { Units } from '@/entities/user';
+import { dateLabel, formatNumber } from '@/entities/training';
 import { ManualTargetSheet } from '@/features/body/components/ManualTargetSheet';
 import { TargetDetails } from '@/features/body/components/TargetDetails';
-import { hasErrorCode } from '@/shared/api/error';
-import { toast } from '@/shared/lib/toast';
-import { Badge } from '@/shared/ui/badge';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { Stat } from '@/shared/ui/stat';
-import { Text } from '@/shared/ui/text';
+import { hasErrorCode } from '@/shared/api';
+import { toast } from '@/shared/lib';
+import { Badge, Button, Card, Stat, Text } from '@/shared/ui';
 
 function TargetCard({
   target,

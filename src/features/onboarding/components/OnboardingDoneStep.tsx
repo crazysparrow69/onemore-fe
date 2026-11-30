@@ -1,16 +1,11 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useTarget } from '@/entities/nutrition/api/use-target';
-import type { Target } from '@/entities/nutrition/model/schemas';
-import { formatNumber } from '@/entities/training/model/format';
-import { useToday } from '@/entities/user/api/use-today';
+import { useTarget, type Target } from '@/entities/nutrition';
+import { formatNumber } from '@/entities/training';
+import { useToday } from '@/entities/user';
 import { useCompleteOnboarding } from '@/features/onboarding/api/use-complete-onboarding';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Stat } from '@/shared/ui/stat';
-import { Text } from '@/shared/ui/text';
+import { toast } from '@/shared/lib';
+import { Button, Card, Skeleton, Stat, Text } from '@/shared/ui';
 
 function TargetSummary({ target }: { target: Target }) {
   const { t, i18n } = useTranslation();

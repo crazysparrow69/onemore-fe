@@ -1,23 +1,14 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import {
-  useBody,
-  useGoal,
-  useLatestWeight,
-} from '@/entities/body/api/use-body';
-import { useTarget } from '@/entities/nutrition/api/use-target';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { useToday } from '@/entities/user/api/use-today';
+import { useBody, useGoal, useLatestWeight } from '@/entities/body';
+import { useTarget } from '@/entities/nutrition';
+import { type Units, useToday } from '@/entities/user';
 import { BodyCard } from '@/features/body/components/BodyCard';
 import { BodyScreen } from '@/features/body/components/BodyScreen';
 import { GoalCard } from '@/features/body/components/GoalCard';
 import { TargetCard } from '@/features/body/components/TargetCard';
 import { WeightSummaryCard } from '@/features/body/components/WeightSummaryCard';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { Button, Card, ErrorState, Skeleton, Text } from '@/shared/ui';
 
 function BodyOverview({ units }: { units: Units }) {
   const { t } = useTranslation();

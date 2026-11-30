@@ -1,10 +1,9 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useBody } from '@/entities/body/api/use-body';
+import { useBody } from '@/entities/body';
 import { BodyForm } from '@/features/body/components/BodyForm';
 import { BodyScreen } from '@/features/body/components/BodyScreen';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
+import { ErrorState, Skeleton } from '@/shared/ui';
 
 function BodyEdit() {
   const { t } = useTranslation();

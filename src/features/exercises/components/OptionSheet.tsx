@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { FilterCard } from '@/features/exercises/components/FilterCard';
 import { FilterThumb } from '@/features/exercises/components/FilterThumb';
-import { cn } from '@/shared/lib/utils';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { SheetActions } from '@/shared/ui/sheet-actions';
-import { Text } from '@/shared/ui/text';
+import { cn } from '@/shared/lib';
+import { BottomSheet, SheetActions, Text } from '@/shared/ui';
 
 export interface OptionSection {
   id: string;

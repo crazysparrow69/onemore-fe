@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { blankToNull, mapById, moveById, takeRoom } from '@/shared/lib/list';
-import type { Units } from '@/entities/user/api/current-user.service';
+import { blankToNull, mapById, moveById, takeRoom } from '@/shared/lib';
+import type { Units } from '@/entities/user';
 import {
   previousExerciseSchema,
   previousSetSchema,

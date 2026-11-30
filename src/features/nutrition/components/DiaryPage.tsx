@@ -1,16 +1,13 @@
 import { getRouteApi } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useDay } from '@/entities/nutrition/api/use-diary';
-import { MEALS, type Day } from '@/entities/nutrition/model/diary';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useDay, MEALS, type Day } from '@/entities/nutrition';
+import { type Units, useCurrentUser } from '@/entities/user';
 import { DayNav } from '@/features/nutrition/components/DayNav';
 import { DaySummaryCard } from '@/features/nutrition/components/DaySummaryCard';
 import { MealSection } from '@/features/nutrition/components/MealSection';
 import { useDayDate } from '@/features/nutrition/model/use-day-date';
 import { useDaySwipe } from '@/features/nutrition/model/use-day-swipe';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
+import { ErrorState, Skeleton } from '@/shared/ui';
 
 const route = getRouteApi('/nutrition');
 

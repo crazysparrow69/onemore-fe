@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowUp, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { ActionItem, ActionList } from '@/shared/ui/action-list';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
+import { ActionItem, ActionList, BottomSheet } from '@/shared/ui';
 
 function ExerciseMenuSheet({
   open,

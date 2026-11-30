@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text } from '@/shared/ui/text';
+import { Text } from '@/shared/ui';
 
 function AuthScreen({
   title,

@@ -2,10 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { useSaveWeight } from '@/entities/body/api/use-body';
-import type { WeightEntry } from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { useToday } from '@/entities/user/api/use-today';
+import { useSaveWeight, type WeightEntry } from '@/entities/body';
+import { type Units, useToday } from '@/entities/user';
 import { unitLabel } from '@/features/body/model/labels';
 import { MIN_WEIGHT_DATE } from '@/features/body/model/rules';
 import {
@@ -14,10 +12,8 @@ import {
   type WeightFormOutput,
   type WeightFormValues,
 } from '@/features/body/model/weight-form';
-import { fieldError } from '@/shared/lib/field-error';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { TextField } from '@/shared/ui/text-field';
+import { fieldError, toast } from '@/shared/lib';
+import { Button, TextField } from '@/shared/ui';
 
 function WeightForm({
   entry,

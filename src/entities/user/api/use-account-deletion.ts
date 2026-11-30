@@ -1,8 +1,8 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { apiErrorKey } from '@/shared/api/error';
-import { toast } from '@/shared/lib/toast';
+import { apiErrorKey } from '@/shared/api';
+import { toast } from '@/shared/lib';
 import {
   deleteAccount,
   requestDeletionCode,

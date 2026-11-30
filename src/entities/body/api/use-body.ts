@@ -21,9 +21,9 @@ import type {
   GoalInput,
   WeightInput,
 } from '@/entities/body/model/schemas';
-import { invalidateTargets } from '@/entities/nutrition/api/invalidate';
-import { useToday } from '@/entities/user/api/use-today';
-import { shiftLocalDate } from '@/shared/lib/local-date';
+import { invalidateTargets } from '@/entities/nutrition';
+import { useToday } from '@/entities/user';
+import { shiftLocalDate } from '@/shared/lib';
 
 export function useBody() {
   return useQuery({ queryKey: bodyKeys.profile(), queryFn: () => fetchBody() });

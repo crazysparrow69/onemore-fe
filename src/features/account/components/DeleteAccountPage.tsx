@@ -2,13 +2,8 @@ import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccountScreen } from '@/features/account/components/AccountScreen';
-import {
-  useDeleteAccount,
-  useRequestDeletionCode,
-} from '@/entities/user/api/use-account-deletion';
-import { Button } from '@/shared/ui/button';
-import { CodeForm } from '@/shared/ui/code-form';
-import { Text } from '@/shared/ui/text';
+import { useDeleteAccount, useRequestDeletionCode } from '@/entities/user';
+import { Button, CodeForm, Text } from '@/shared/ui';
 
 type Step = 'confirm' | 'code';
 

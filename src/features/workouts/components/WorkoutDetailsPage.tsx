@@ -2,30 +2,31 @@ import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
 import { ArrowLeft, Ellipsis, FilePlus, Pencil, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { WorkoutExerciseSection } from '@/features/workouts/components/WorkoutExerciseSection';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import { useEditorLaunch } from '@/features/templates/model/use-launch';
 import { useEditWorkout } from '@/features/workouts/model/use-edit-workout';
 import {
   useDeleteWorkout,
   useWorkout,
-} from '@/entities/training/api/use-workouts';
-import {
   dateLabel,
   durationLabel,
   timeLabel,
   volumeLabel,
-} from '@/entities/training/model/display';
-import { hasErrorCode } from '@/shared/api/error';
-import { toast } from '@/shared/lib/toast';
-import { ActionItem, ActionList } from '@/shared/ui/action-list';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { ErrorState, NotFoundState } from '@/shared/ui/error-state';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Stat } from '@/shared/ui/stat';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
-import { useSheet } from '@/shared/lib/use-sheet';
+} from '@/entities/training';
+import { hasErrorCode } from '@/shared/api';
+import { toast, useSheet } from '@/shared/lib';
+import {
+  ActionItem,
+  ActionList,
+  BottomSheet,
+  ConfirmSheet,
+  ErrorState,
+  NotFoundState,
+  IconButton,
+  Stat,
+  Skeleton,
+  Text,
+} from '@/shared/ui';
 
 const route = getRouteApi('/workouts/$workoutId');
 

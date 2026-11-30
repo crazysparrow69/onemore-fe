@@ -1,7 +1,5 @@
 import { z } from 'zod';
-import { ApiError } from '@/shared/api/error';
-import { parseResponse } from '@/shared/api/parse';
-import type { ApiClient } from '@/shared/api/client';
+import { ApiError, parseResponse, type ApiClient } from '@/shared/api';
 import { api } from '@/entities/user/api/http';
 import {
   detectLanguage,

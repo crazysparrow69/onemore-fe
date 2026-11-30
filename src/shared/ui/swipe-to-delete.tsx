@@ -1,6 +1,6 @@
 import { Trash2 } from 'lucide-react';
 import { type PointerEvent, type ReactNode, useRef, useState } from 'react';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 const BUTTON_PX = 44;
 const GAP_PX = 8;

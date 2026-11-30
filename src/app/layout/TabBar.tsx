@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { Dumbbell, House, UserRound, Utensils } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 
 const TABS = [
   { to: '/', label: 'nav.home', icon: House, routes: ['/'] },

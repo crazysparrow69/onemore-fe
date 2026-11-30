@@ -6,30 +6,28 @@ import {
   useExerciseDictionaries,
   useExerciseLabels,
   useExerciseList,
-} from '@/entities/exercise/api/use-exercises';
-import { ExerciseRow } from '@/entities/exercise/components/ExerciseRow';
+  ExerciseRow,
+  filtersFromSearch,
+  hasFilters,
+  joinIds,
+  type CatalogSearch,
+  type ExerciseListItem,
+} from '@/entities/exercise';
 import {
   FilterSheet,
   type FilterField,
   type FilterSection,
 } from '@/features/exercises/components/FilterSheet';
+import { useDebouncedCallback, cn, useSheet } from '@/shared/lib';
 import {
-  filtersFromSearch,
-  hasFilters,
-  joinIds,
-  type CatalogSearch,
-} from '@/entities/exercise/model/catalog-search';
-import type { ExerciseListItem } from '@/entities/exercise/api/exercises.service';
-import { useDebouncedCallback } from '@/shared/lib/use-debounced-callback';
-import { cn } from '@/shared/lib/utils';
-import { Button } from '@/shared/ui/button';
-import { ErrorState } from '@/shared/ui/error-state';
-import { IconButton } from '@/shared/ui/icon-button';
-import { LoadMore } from '@/shared/ui/load-more';
-import { SearchField } from '@/shared/ui/search-field';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
-import { useSheet } from '@/shared/lib/use-sheet';
+  Button,
+  ErrorState,
+  IconButton,
+  LoadMore,
+  SearchField,
+  Skeleton,
+  Text,
+} from '@/shared/ui';
 
 const listRoute = getRouteApi('/exercises');
 const SEARCH_DELAY_MS = 300;

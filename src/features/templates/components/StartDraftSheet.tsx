@@ -1,8 +1,7 @@
 import { useRouter } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import type { Template } from '@/features/templates/api/templates.service';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { Text } from '@/shared/ui/text';
+import { ConfirmSheet, Text } from '@/shared/ui';
 
 function StartDraftSheet({
   pending,

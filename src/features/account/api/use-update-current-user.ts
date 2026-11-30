@@ -1,9 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { authKeys } from '@/entities/user/api/auth.keys';
-import {
-  patchCurrentUser,
-  type UserPatch,
-} from '@/entities/user/api/current-user.service';
+import { authKeys, patchCurrentUser, type UserPatch } from '@/entities/user';
 
 export function useUpdateCurrentUser() {
   const queryClient = useQueryClient();

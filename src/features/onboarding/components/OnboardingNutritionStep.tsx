@@ -1,9 +1,9 @@
 import { Navigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import { NutritionSetup } from '@/features/body/components/NutritionSetup';
 import { OnboardingProgress } from '@/features/onboarding/components/OnboardingProgress';
-import { Button } from '@/shared/ui/button';
+import { Button } from '@/shared/ui';
 
 function OnboardingNutritionStep({
   units,

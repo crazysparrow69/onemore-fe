@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/shared/ui/button';
-import { useGoogleSignIn } from '@/entities/user/api/use-auth';
+import { Button } from '@/shared/ui';
+import { useGoogleSignIn } from '@/entities/user';
 import { GoogleIcon } from '@/features/auth/components/GoogleIcon';
 
 function GoogleSignInButton() {

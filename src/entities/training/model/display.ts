@@ -1,5 +1,5 @@
 import type { TFunction } from 'i18next';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import type { WorkoutSet } from '@/entities/training/api/workouts.service';
 import {
   formatClock,

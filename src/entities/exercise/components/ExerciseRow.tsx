@@ -5,13 +5,10 @@ import { useTranslation } from 'react-i18next';
 import type { ExerciseListItem } from '@/entities/exercise/api/exercises.service';
 import { ExercisePlaceholder } from '@/entities/exercise/components/ExercisePlaceholder';
 import { ExercisePreview } from '@/entities/exercise/components/ExercisePreview';
-import { mediaUrl } from '@/entities/media/model/media-url';
+import { mediaUrl } from '@/entities/media';
 import type { ExerciseLabels } from '@/entities/exercise/model/labels';
-import { cn } from '@/shared/lib/utils';
-import { Button } from '@/shared/ui/button';
-import { Collapsible } from '@/shared/ui/collapsible';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
+import { cn } from '@/shared/lib';
+import { Button, Collapsible, IconButton, Text } from '@/shared/ui';
 
 function ExerciseThumb({
   image,

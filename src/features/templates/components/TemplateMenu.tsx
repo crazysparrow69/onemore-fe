@@ -7,11 +7,14 @@ import {
   useDuplicateTemplate,
   useEditorLaunch,
 } from '@/features/templates/model/use-launch';
-import { toast } from '@/shared/lib/toast';
-import { ActionItem, ActionList } from '@/shared/ui/action-list';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { Text } from '@/shared/ui/text';
+import { toast } from '@/shared/lib';
+import {
+  ActionItem,
+  ActionList,
+  BottomSheet,
+  ConfirmSheet,
+  Text,
+} from '@/shared/ui';
 
 type Step = 'actions' | 'delete';
 

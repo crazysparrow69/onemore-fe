@@ -1,14 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
-import { useWorkoutList } from '@/entities/training/api/use-workouts';
-import { WorkoutCard } from '@/entities/training/components/WorkoutCard';
+import { useCurrentUser } from '@/entities/user';
+import { useWorkoutList, WorkoutCard } from '@/entities/training';
 import { TodayNutritionCard } from '@/features/nutrition/components/TodayNutritionCard';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { Button, Card, ErrorState, Skeleton, Text } from '@/shared/ui';
 
 export function HomePage() {
   const { t } = useTranslation();

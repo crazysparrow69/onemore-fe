@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import { exercisesKeys } from '@/entities/exercise/api/exercises.keys';
 import {
   createExercise,

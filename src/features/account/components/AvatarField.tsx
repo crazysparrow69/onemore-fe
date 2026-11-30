@@ -4,22 +4,28 @@ import type { Area } from 'react-easy-crop';
 import { useTranslation } from 'react-i18next';
 import { useUpdateCurrentUser } from '@/features/account/api/use-update-current-user';
 import { initials } from '@/features/account/model/initials';
-import { useImagePreparation } from '@/entities/media/api/use-image-preparation';
-import { useMediaUpload } from '@/entities/media/api/use-media-upload';
-import type { Rect } from '@/entities/media/model/compress-image';
-import { isAborted, mediaErrorKey } from '@/entities/media/model/media-error';
-import { mediaUrl } from '@/entities/media/model/media-url';
-import type { CurrentUser } from '@/entities/user/api/current-user.service';
-import { useSheet } from '@/shared/lib/use-sheet';
-import { toast } from '@/shared/lib/toast';
-import { ActionItem, ActionList } from '@/shared/ui/action-list';
-import { Avatar } from '@/shared/ui/avatar';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { FilePicker, type FilePickerHandle } from '@/shared/ui/file-picker';
-import { IconButton } from '@/shared/ui/icon-button';
-import { ImageCropper } from '@/shared/ui/image-cropper';
-import { Text } from '@/shared/ui/text';
+import {
+  useImagePreparation,
+  useMediaUpload,
+  type Rect,
+  isAborted,
+  mediaErrorKey,
+  mediaUrl,
+} from '@/entities/media';
+import type { CurrentUser } from '@/entities/user';
+import { useSheet, toast } from '@/shared/lib';
+import {
+  ActionItem,
+  ActionList,
+  Avatar,
+  BottomSheet,
+  ConfirmSheet,
+  FilePicker,
+  type FilePickerHandle,
+  IconButton,
+  ImageCropper,
+  Text,
+} from '@/shared/ui';
 
 type SheetName = 'actions' | 'remove';
 

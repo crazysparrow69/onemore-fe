@@ -3,13 +3,10 @@ import { Link } from '@tanstack/react-router';
 import { useEffect, type SubmitEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
-import { useSignIn } from '@/entities/user/api/use-auth';
+import { toast, fieldError } from '@/shared/lib';
+import { Button, Text, TextField } from '@/shared/ui';
+import { useSignIn } from '@/entities/user';
 import { AuthScreen, OrDivider } from '@/features/auth/components/AuthScreen';
-import { fieldError } from '@/shared/lib/field-error';
 import { GoogleSignInButton } from '@/features/auth/components/GoogleSignInButton';
 import { signInSchema, type SignInValues } from '@/features/auth/model/schema';
 

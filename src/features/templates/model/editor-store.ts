@@ -14,12 +14,8 @@ import {
   updateSet,
   type Editor,
 } from '@/features/templates/model/editor';
-import type {
-  PickedExercise,
-  SetKind,
-  SetValueKey,
-} from '@/entities/training/model/draft';
-import { newId } from '@/shared/lib/uuid';
+import type { PickedExercise, SetKind, SetValueKey } from '@/entities/training';
+import { newId } from '@/shared/lib';
 
 export const EDITOR_STORAGE_KEY = 'onemore.template-editor';
 

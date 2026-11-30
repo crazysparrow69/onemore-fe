@@ -1,4 +1,4 @@
-import { api } from '@/entities/user/api/http';
+import { api } from '@/entities/user';
 import {
   bodySchema,
   goalSchema,
@@ -11,9 +11,12 @@ import {
   type WeightEntry,
   type WeightInput,
 } from '@/entities/body/model/schemas';
-import type { ApiClient } from '@/shared/api/client';
-import { hasErrorCode } from '@/shared/api/error';
-import { parseResponse, resourcePath } from '@/shared/api/parse';
+import {
+  type ApiClient,
+  hasErrorCode,
+  parseResponse,
+  resourcePath,
+} from '@/shared/api';
 
 export const WEIGHT_PAGE_SIZE = 30;
 

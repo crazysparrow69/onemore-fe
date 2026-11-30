@@ -1,7 +1,6 @@
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { useTranslation } from 'react-i18next';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+import { Button, Text } from '@/shared/ui';
 
 export function UpdatePrompt() {
   const {

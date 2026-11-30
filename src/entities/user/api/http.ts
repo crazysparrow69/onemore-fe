@@ -1,4 +1,4 @@
-import { createApiClient } from '@/shared/api/client';
+import { createApiClient } from '@/shared/api';
 import {
   getAccessToken,
   refreshAccessToken,

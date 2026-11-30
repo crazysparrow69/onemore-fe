@@ -1,20 +1,25 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDeleteWeight, useWeightLog } from '@/entities/body/api/use-body';
-import type { WeightEntry } from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import { dateLabel } from '@/entities/training/model/display';
+import {
+  useDeleteWeight,
+  useWeightLog,
+  type WeightEntry,
+} from '@/entities/body';
+import type { Units } from '@/entities/user';
+import { dateLabel } from '@/entities/training';
 import { BodyScreen } from '@/features/body/components/BodyScreen';
 import { WeightEntrySheet } from '@/features/body/components/WeightEntrySheet';
 import { WeightRow } from '@/features/body/components/WeightRow';
-import { toast } from '@/shared/lib/toast';
-import { Button } from '@/shared/ui/button';
-import { Card } from '@/shared/ui/card';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { ErrorState } from '@/shared/ui/error-state';
-import { LoadMore } from '@/shared/ui/load-more';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { toast } from '@/shared/lib';
+import {
+  Button,
+  Card,
+  ConfirmSheet,
+  ErrorState,
+  LoadMore,
+  Skeleton,
+  Text,
+} from '@/shared/ui';
 
 function WeightLog({ units }: { units: Units }) {
   const { t, i18n } = useTranslation();

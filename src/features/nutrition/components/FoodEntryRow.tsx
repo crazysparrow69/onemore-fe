@@ -1,11 +1,10 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import type { FoodEntry } from '@/entities/nutrition/model/diary';
-import { formatNumber } from '@/entities/training/model/format';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { FoodEntry } from '@/entities/nutrition';
+import { formatNumber } from '@/entities/training';
+import type { Units } from '@/entities/user';
 import { foodDetails } from '@/features/nutrition/model/food-labels';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+import { Button, Text } from '@/shared/ui';
 
 function FoodEntryRow({ entry, units }: { entry: FoodEntry; units: Units }) {
   const { t, i18n } = useTranslation();

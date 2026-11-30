@@ -1,11 +1,10 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { useGoal } from '@/entities/body/api/use-body';
-import type { Units } from '@/entities/user/api/current-user.service';
+import { useGoal } from '@/entities/body';
+import type { Units } from '@/entities/user';
 import { BodyScreen } from '@/features/body/components/BodyScreen';
 import { GoalForm } from '@/features/body/components/GoalForm';
-import { ErrorState } from '@/shared/ui/error-state';
-import { Skeleton } from '@/shared/ui/skeleton';
+import { ErrorState, Skeleton } from '@/shared/ui';
 
 function GoalEdit({ units }: { units: Units }) {
   const { t } = useTranslation();

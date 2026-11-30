@@ -1,7 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { COUNTED_STEPS } from '@/features/onboarding/model/search';
-import { Progress } from '@/shared/ui/progress';
-import { Text } from '@/shared/ui/text';
+import { Progress, Text } from '@/shared/ui';
 
 function OnboardingProgress({
   current,

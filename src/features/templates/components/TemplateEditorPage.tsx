@@ -2,7 +2,7 @@ import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
 import { Dumbbell, Plus } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import {
   useSaveTemplate,
   useTemplate,
@@ -22,19 +22,15 @@ import {
   useTemplateEditor,
 } from '@/features/templates/model/editor-store';
 import { useFieldsOf } from '@/features/templates/model/use-launch';
-import { ExerciseMenuSheet } from '@/entities/training/components/ExerciseMenuSheet';
-import { RestPickerSheet } from '@/entities/training/components/RestPickerSheet';
-import { SetKindSheet } from '@/entities/training/components/SetKindSheet';
-import { MAX_EXERCISES } from '@/entities/training/model/draft';
-import { apiErrorKey } from '@/shared/api/error';
-import { toast } from '@/shared/lib/toast';
-import { uuidV7 } from '@/shared/lib/uuid';
-import { ConfirmSheet } from '@/shared/ui/confirm-sheet';
-import { Button } from '@/shared/ui/button';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
-import { TextField } from '@/shared/ui/text-field';
-import { newId } from '@/shared/lib/uuid';
+import {
+  ExerciseMenuSheet,
+  RestPickerSheet,
+  SetKindSheet,
+  MAX_EXERCISES,
+} from '@/entities/training';
+import { apiErrorKey } from '@/shared/api';
+import { toast, uuidV7, newId } from '@/shared/lib';
+import { ConfirmSheet, Button, Skeleton, Text, TextField } from '@/shared/ui';
 
 const editRoute = getRouteApi('/programs/$programId/edit');
 

@@ -1,20 +1,19 @@
 import { useTranslation } from 'react-i18next';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import type {
   EditorExercise,
   EditorSet,
 } from '@/features/templates/model/editor';
 import { setGridTemplate } from '@/features/templates/model/grid';
-import { columnLabelKey } from '@/entities/training/model/columns';
-import { setMark } from '@/entities/training/model/display';
 import {
+  columnLabelKey,
+  setMark,
   acceptsInput,
   FIELD_KEYS,
   type SetValueKey,
-} from '@/entities/training/model/draft';
-import { SetKindButton } from '@/entities/training/components/SetKindButton';
-import { Input } from '@/shared/ui/input';
-import { SwipeToDelete } from '@/shared/ui/swipe-to-delete';
+  SetKindButton,
+} from '@/entities/training';
+import { Input, SwipeToDelete } from '@/shared/ui';
 
 const INPUT_MODES: Readonly<
   Record<SetValueKey, 'decimal' | 'numeric' | 'text'>

@@ -1,11 +1,11 @@
 import { useRouter } from '@tanstack/react-router';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import { useFieldsOf } from '@/features/templates/model/use-launch';
 import {
   useDraftStore,
   useWorkoutDraft,
-} from '@/entities/training/model/draft-store';
-import type { WorkoutSource } from '@/entities/training/model/draft';
+  type WorkoutSource,
+} from '@/entities/training';
 
 export function useEditWorkout() {
   const router = useRouter();

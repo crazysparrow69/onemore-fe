@@ -16,6 +16,8 @@ export const textVariants = cva('', {
       muted: 'text-muted-foreground',
       accent: 'text-primary',
       danger: 'text-destructive',
+      success: 'text-success',
+      warning: 'text-warning',
     },
     numeric: {
       true: 'tabular-nums',

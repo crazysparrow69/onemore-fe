@@ -1,15 +1,10 @@
 import { useRouter } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import { ProgramsSection } from '@/features/templates/components/ProgramsSection';
-import { isEditing } from '@/entities/training/model/draft';
-import {
-  useDraftStore,
-  useWorkoutDraft,
-} from '@/entities/training/model/draft-store';
-import { Button } from '@/shared/ui/button';
-import { Text } from '@/shared/ui/text';
+import { isEditing, useDraftStore, useWorkoutDraft } from '@/entities/training';
+import { Button, Text } from '@/shared/ui';
 
 function TrainingPage() {
   const { t } = useTranslation();

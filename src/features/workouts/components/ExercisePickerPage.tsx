@@ -1,15 +1,17 @@
 import { getRouteApi, Navigate, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
-import type { ExerciseListItem } from '@/entities/exercise/api/exercises.service';
-import { useExerciseDictionaries } from '@/entities/exercise/api/use-exercises';
+import { useCurrentUser } from '@/entities/user';
+import {
+  type ExerciseListItem,
+  useExerciseDictionaries,
+} from '@/entities/exercise';
 import { ExerciseCatalog } from '@/features/exercises/components/ExerciseListPage';
 import {
   useDraftStore,
   useWorkoutDraft,
-} from '@/entities/training/model/draft-store';
-import { MAX_EXERCISES } from '@/entities/training/model/draft';
+  MAX_EXERCISES,
+} from '@/entities/training';
 
 const route = getRouteApi('/workout/add');
 

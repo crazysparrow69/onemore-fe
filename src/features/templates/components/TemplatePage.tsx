@@ -3,18 +3,21 @@ import { ArrowLeft, Ellipsis } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TemplateExerciseSection } from '@/features/templates/components/TemplateExerciseSection';
-import { useCurrentUser } from '@/entities/user/api/use-auth';
+import { useCurrentUser } from '@/entities/user';
 import { useTemplate } from '@/features/templates/api/use-templates';
 import { StartDraftSheet } from '@/features/templates/components/StartDraftSheet';
 import { useStartProgram } from '@/features/templates/model/use-start-program';
 import { TemplateMenu } from '@/features/templates/components/TemplateMenu';
 import { lastPerformedLabel } from '@/features/templates/model/summary';
-import { hasErrorCode } from '@/shared/api/error';
-import { Button } from '@/shared/ui/button';
-import { ErrorState, NotFoundState } from '@/shared/ui/error-state';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Skeleton } from '@/shared/ui/skeleton';
-import { Text } from '@/shared/ui/text';
+import { hasErrorCode } from '@/shared/api';
+import {
+  Button,
+  ErrorState,
+  NotFoundState,
+  IconButton,
+  Skeleton,
+  Text,
+} from '@/shared/ui';
 
 const route = getRouteApi('/programs/$programId');
 

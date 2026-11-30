@@ -5,10 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { DayHistorySheet } from '@/features/nutrition/components/DayHistorySheet';
 import { dayTitle } from '@/features/nutrition/model/day-title';
 import { diarySearch } from '@/features/nutrition/model/search';
-import { shiftLocalDate } from '@/shared/lib/local-date';
-import { Button } from '@/shared/ui/button';
-import { IconButton } from '@/shared/ui/icon-button';
-import { Text } from '@/shared/ui/text';
+import { shiftLocalDate } from '@/shared/lib';
+import { Button, IconButton, Text } from '@/shared/ui';
 
 function DayNav({ date, today }: { date: string; today: string }) {
   const { t, i18n } = useTranslation();

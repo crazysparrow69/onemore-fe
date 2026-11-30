@@ -1,4 +1,4 @@
-import { shiftLocalDate } from '@/shared/lib/local-date';
+import { shiftLocalDate } from '@/shared/lib';
 
 export const HISTORY_WINDOW_DAYS = 31;
 

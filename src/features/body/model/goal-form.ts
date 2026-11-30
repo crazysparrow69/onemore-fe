@@ -4,13 +4,9 @@ import {
   type Goal,
   type GoalInput,
   type GoalType,
-} from '@/entities/body/model/schemas';
-import type { Units } from '@/entities/user/api/current-user.service';
-import {
-  kgToUnits,
-  parseDecimal,
-  unitsToKg,
-} from '@/entities/training/model/format';
+} from '@/entities/body';
+import type { Units } from '@/entities/user';
+import { kgToUnits, parseDecimal, unitsToKg } from '@/entities/training';
 import { weightToKg } from '@/features/body/model/weight-form';
 
 export const RATE_PRESETS: Record<Units, readonly string[]> = {

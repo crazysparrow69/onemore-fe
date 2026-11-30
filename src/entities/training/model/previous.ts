@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Units } from '@/entities/user/api/current-user.service';
+import type { Units } from '@/entities/user';
 import { formatClock, kgToUnits } from '@/entities/training/model/format';
 
 export const previousSetSchema = z.object({

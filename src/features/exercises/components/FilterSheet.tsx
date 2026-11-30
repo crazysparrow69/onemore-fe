@@ -1,12 +1,9 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useExerciseCount } from '@/entities/exercise/api/use-exercises';
+import { useExerciseCount, type CatalogFilters } from '@/entities/exercise';
 import { FilterCard } from '@/features/exercises/components/FilterCard';
 import { FilterThumb } from '@/features/exercises/components/FilterThumb';
-import type { CatalogFilters } from '@/entities/exercise/model/catalog-search';
-import { BottomSheet } from '@/shared/ui/bottom-sheet';
-import { SheetActions } from '@/shared/ui/sheet-actions';
-import { Text } from '@/shared/ui/text';
+import { BottomSheet, SheetActions, Text } from '@/shared/ui';
 
 export type FilterField = 'muscle' | 'equipment';
 

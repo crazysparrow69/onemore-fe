@@ -1,4 +1,4 @@
-import { isApiError } from '@/shared/api/error';
+import { isApiError } from '@/shared/api';
 
 export type MediaFailure = 'unsupported' | 'failed' | 'aborted';
 

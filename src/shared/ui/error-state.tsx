@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { cn } from '@/shared/lib/utils';
+import { cn } from '@/shared/lib';
 import { Button } from '@/shared/ui/button';
 import { Text } from '@/shared/ui/text';
 

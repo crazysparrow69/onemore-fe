@@ -1,4 +1,4 @@
-import type { WeightEntry } from '@/entities/body/model/schemas';
+import type { WeightEntry } from '@/entities/body';
 
 export function weightChangeKg(entries: readonly WeightEntry[]): number | null {
   const latest = entries[0];

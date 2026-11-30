@@ -6,7 +6,7 @@ import {
   requestAutoTarget,
   setManualTarget,
 } from '@/entities/nutrition/api/target.service';
-import { useToday } from '@/entities/user/api/use-today';
+import { useToday } from '@/entities/user';
 
 export function useTarget(date: string) {
   return useQuery({

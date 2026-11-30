@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { UNITS } from '@/entities/user/api/current-user.service';
+import { UNITS } from '@/entities/user';
 import { LANGUAGES } from '@/shared/i18n/language';
 
 export const NAME_MAX_LENGTH = 100;

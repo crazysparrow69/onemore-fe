@@ -1,7 +1,6 @@
 import { useRouter } from '@tanstack/react-router';
 import { useRef, type TouchEvent } from 'react';
-import { shiftLocalDate } from '@/shared/lib/local-date';
-import { swipeAction } from '@/shared/lib/swipe';
+import { shiftLocalDate, swipeAction } from '@/shared/lib';
 import { diarySearch } from '@/features/nutrition/model/search';
 
 interface Start {
