@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initials } from '@/features/account/model/initials';
+import { initials } from '@/entities/user/model/initials';
 
 const base = { name: null, nickname: null, email: 'zed@example.com' };
 

@@ -1,6 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { AccountScreen } from '@/features/account/components/AccountScreen';
+import { PrivacySettings } from '@/features/account/components/PrivacySettings';
 import { SettingsForm } from '@/features/account/components/SettingsForm';
 import { useRequestPasswordReset, useSignOut } from '@/entities/user';
 import { Button } from '@/shared/ui';
@@ -16,6 +17,7 @@ function SettingsPage() {
       {(user) => (
         <>
           <SettingsForm user={user} />
+          <PrivacySettings user={user} />
           <Button
             type="button"
             variant="secondary"

@@ -28,6 +28,12 @@ import {
   requireOnboarded,
 } from '@/features/onboarding/model/guards';
 import { validateOnboardingSearch } from '@/features/onboarding/model/search';
+import { validatePeopleSearch } from '@/features/people/model/search';
+import {
+  validateCommentsSearch,
+  validateNewPostSearch,
+} from '@/features/posts/model/search';
+import { validateProfileSearch } from '@/features/profile/model/search';
 import { captureError } from '@/shared/lib';
 
 export interface RouterContext {
@@ -62,9 +68,119 @@ const indexRoute = createRoute({
 const profileRoute = createRoute({
   ...authed,
   path: '/profile',
+  validateSearch: validateProfileSearch,
   component: lazyRouteComponent(
-    () => import('@/features/account'),
-    'ProfilePage',
+    () => import('@/features/profile'),
+    'OwnProfilePage',
+  ),
+});
+
+const userProfileRoute = createRoute({
+  ...authed,
+  path: '/u/$nickname',
+  validateSearch: validateProfileSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/profile'),
+    'UserProfilePage',
+  ),
+});
+
+const followersRoute = createRoute({
+  ...authed,
+  path: '/u/$nickname/followers',
+  component: lazyRouteComponent(
+    () => import('@/features/people'),
+    'FollowersPage',
+  ),
+});
+
+const followingRoute = createRoute({
+  ...authed,
+  path: '/u/$nickname/following',
+  component: lazyRouteComponent(
+    () => import('@/features/people'),
+    'FollowingPage',
+  ),
+});
+
+const userWorkoutRoute = createRoute({
+  ...authed,
+  path: '/u/$nickname/workouts/$workoutId',
+  component: lazyRouteComponent(
+    () => import('@/features/posts'),
+    'UserWorkoutPage',
+  ),
+});
+
+const peopleRoute = createRoute({
+  ...authed,
+  path: '/people',
+  validateSearch: validatePeopleSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/people'),
+    'PeoplePage',
+  ),
+});
+
+const followRequestsRoute = createRoute({
+  ...authed,
+  path: '/people/requests',
+  component: lazyRouteComponent(
+    () => import('@/features/people'),
+    'RequestsPage',
+  ),
+});
+
+const blockedRoute = createRoute({
+  ...authed,
+  path: '/people/blocked',
+  component: lazyRouteComponent(
+    () => import('@/features/people'),
+    'BlockedPage',
+  ),
+});
+
+const postNewRoute = createRoute({
+  ...authed,
+  path: '/posts/new',
+  validateSearch: validateNewPostSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/posts'),
+    'PostNewPage',
+  ),
+});
+
+const postRoute = createRoute({
+  ...authed,
+  path: '/posts/$postId',
+  component: lazyRouteComponent(() => import('@/features/posts'), 'PostPage'),
+});
+
+const postCommentsRoute = createRoute({
+  ...authed,
+  path: '/posts/$postId/comments',
+  validateSearch: validateCommentsSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/posts'),
+    'CommentsPage',
+  ),
+});
+
+const postEditRoute = createRoute({
+  ...authed,
+  path: '/posts/$postId/edit',
+  component: lazyRouteComponent(
+    () => import('@/features/posts'),
+    'PostEditPage',
+  ),
+});
+
+const postWorkoutRoute = createRoute({
+  ...authed,
+  path: '/posts/$postId/workout',
+  component: lazyRouteComponent(
+    () => import('@/features/posts'),
+    'PostWorkoutPage',
   ),
 });
 
@@ -354,6 +470,18 @@ const routeTree = rootRoute.addChildren([
   indexRoute,
   trainingRoute,
   profileRoute,
+  userProfileRoute,
+  followersRoute,
+  followingRoute,
+  userWorkoutRoute,
+  peopleRoute,
+  followRequestsRoute,
+  blockedRoute,
+  postNewRoute,
+  postRoute,
+  postCommentsRoute,
+  postEditRoute,
+  postWorkoutRoute,
   profileEditRoute,
   settingsRoute,
   deleteAccountRoute,

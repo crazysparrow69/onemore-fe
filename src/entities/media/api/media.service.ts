@@ -30,6 +30,10 @@ const receiptSchema = z.object({
 export type UploadTicket = z.infer<typeof ticketSchema>;
 export type MediaAsset = z.infer<typeof assetSchema>;
 export type UploadReceipt = z.infer<typeof receiptSchema>;
+export type UploadConfirmation = UploadReceipt & {
+  width?: number;
+  height?: number;
+};
 
 export async function createUpload(
   purpose: MediaPurpose,
@@ -43,7 +47,7 @@ export async function createUpload(
 
 export async function completeUpload(
   id: string,
-  receipt: UploadReceipt,
+  receipt: UploadConfirmation,
   client: ApiClient = api,
 ): Promise<MediaAsset> {
   return parseResponse(

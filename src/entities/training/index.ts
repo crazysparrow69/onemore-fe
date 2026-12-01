@@ -1,4 +1,8 @@
 export {
+  useChangeWorkoutMedia,
+  useLoadWorkout,
+  usePostWorkout,
+  useUserWorkout,
   useDeleteWorkout,
   usePreviousSets,
   useSaveWorkout,
@@ -9,19 +13,24 @@ export { ExerciseMenuSheet } from '@/entities/training/components/ExerciseMenuSh
 export { RestPickerSheet } from '@/entities/training/components/RestPickerSheet';
 export { SetKindButton } from '@/entities/training/components/SetKindButton';
 export { SetKindSheet } from '@/entities/training/components/SetKindSheet';
-export { WorkoutCard } from '@/entities/training/components/WorkoutCard';
+export { UserWorkoutList } from '@/entities/training/components/UserWorkoutList';
 export { WorkoutHistoryList } from '@/entities/training/components/WorkoutHistoryList';
+export { WorkoutExerciseSection } from '@/entities/training/components/WorkoutExerciseSection';
+export { WorkoutSummaryStats } from '@/entities/training/components/WorkoutSummaryStats';
+export {
+  setValuesSchema,
+  totalsSchema,
+  type WorkoutDetails,
+} from '@/entities/training/api/workouts.service';
 export {
   columnLabelKey,
   columnTemplate,
 } from '@/entities/training/model/columns';
 export {
   dateLabel,
-  durationLabel,
   setLabel,
   setMark,
   timeLabel,
-  volumeLabel,
   workingNumbers,
 } from '@/entities/training/model/display';
 export {

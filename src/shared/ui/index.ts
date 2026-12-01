@@ -1,6 +1,7 @@
 export { ActionItem, ActionList } from '@/shared/ui/action-list';
 export { Avatar } from '@/shared/ui/avatar';
 export { Badge } from '@/shared/ui/badge';
+export { BottomDock, BottomDockProvider } from '@/shared/ui/bottom-dock';
 export { BottomSheet } from '@/shared/ui/bottom-sheet';
 export { Button } from '@/shared/ui/button';
 export { Card } from '@/shared/ui/card';
@@ -13,7 +14,9 @@ export { IconButton } from '@/shared/ui/icon-button';
 export { ImageCropper } from '@/shared/ui/image-cropper';
 export { Input } from '@/shared/ui/input';
 export { LoadMore } from '@/shared/ui/load-more';
+export { PagedList, type PagedQuery } from '@/shared/ui/paged-list';
 export { Progress } from '@/shared/ui/progress';
+export { ScreenHeader } from '@/shared/ui/screen-header';
 export { SearchField } from '@/shared/ui/search-field';
 export { SegmentedControl } from '@/shared/ui/segmented-control';
 export { SelectField } from '@/shared/ui/select-field';

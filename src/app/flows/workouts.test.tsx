@@ -73,6 +73,13 @@ vi.mock('@/entities/training/api/workouts.service', async (importOriginal) => ({
   fetchPreviousSets: vi.fn(),
 }));
 
+vi.mock('@/entities/post/api/posts.service', async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import('@/entities/post/api/posts.service')
+  >()),
+  fetchFeed: vi.fn(() => Promise.resolve({ items: [], nextCursor: null })),
+}));
+
 vi.mock('@/shared/lib/rest-signal', () => ({
   playRestSignal: vi.fn(),
   unlockRestAudio: vi.fn(),
@@ -90,6 +97,9 @@ const user: CurrentUser = {
   units: 'kg',
   timeZone: 'Europe/Kyiv',
   avatar: null,
+  bio: null,
+  profileVisibility: 'public',
+  workoutsVisibility: 'followers',
   onboardedAt: '2026-11-01T10:00:00.000Z',
   createdAt: '2026-01-01T00:00:00.000Z',
 };
@@ -133,6 +143,7 @@ const bench: ExerciseListItem = {
 };
 
 const saved: WorkoutDetails = {
+  media: [],
   id: '019a0000-0000-7000-8000-000000000000',
   name: 'Evening workout',
   notes: null,
@@ -334,35 +345,10 @@ describe('workouts', () => {
     ).toBeTruthy();
   });
 
-  it('shows the last workout on home', async () => {
-    vi.mocked(fetchWorkouts).mockResolvedValue({
-      items: [
-        {
-          ...saved,
-          exercises: [
-            {
-              exerciseId: bench.id,
-              name: 'Bench press',
-              image: null,
-              setCount: 1,
-            },
-          ],
-        },
-      ],
-      total: 1,
-      nextOffset: null,
-    });
+  it('leads from home to a new workout', async () => {
     await renderAt('/');
-    expect(await screen.findByText('Last workout')).toBeTruthy();
-    expect(await screen.findByText('Evening workout')).toBeTruthy();
-  });
-
-  it('points to the training tab when there is no workout yet', async () => {
-    await renderAt('/');
-    expect(await screen.findByText('No workouts yet')).toBeTruthy();
-    expect(
-      screen.getByRole('link', { name: 'Go to Training' }).getAttribute('href'),
-    ).toBe('/training');
+    const link = await screen.findByRole('link', { name: 'Start a workout' });
+    expect(link.getAttribute('href')).toBe('/training');
   });
 
   it('shows the user data and the exercises link on the profile', async () => {

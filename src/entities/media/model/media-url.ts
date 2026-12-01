@@ -1,7 +1,12 @@
 import { cloudinaryCloudName } from '@/shared/lib';
 
 export type MediaVariant =
-  'avatar_sm' | 'avatar_lg' | 'exercise_thumb' | 'exercise_photo';
+  | 'avatar_sm'
+  | 'avatar_lg'
+  | 'exercise_thumb'
+  | 'exercise_photo'
+  | 'post_photo'
+  | 'post_thumb';
 
 const STATIC_PREFIX = 'exercises/';
 

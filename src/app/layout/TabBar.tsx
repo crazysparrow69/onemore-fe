@@ -4,7 +4,24 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/shared/lib';
 
 const TABS = [
-  { to: '/', label: 'nav.home', icon: House, routes: ['/'] },
+  {
+    to: '/',
+    label: 'nav.home',
+    icon: House,
+    routes: [
+      '/',
+      '/people',
+      '/people/requests',
+      '/people/blocked',
+      '/u/$nickname',
+      '/u/$nickname/followers',
+      '/u/$nickname/following',
+      '/u/$nickname/workouts/$workoutId',
+      '/posts/$postId',
+      '/posts/$postId/comments',
+      '/posts/$postId/workout',
+    ],
+  },
   {
     to: '/training',
     label: 'nav.training',

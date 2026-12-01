@@ -7,11 +7,13 @@ export interface FilePickerHandle {
 function FilePicker({
   ref,
   accept = 'image/*',
+  multiple = false,
   onPick,
 }: {
   ref?: Ref<FilePickerHandle>;
   accept?: string;
-  onPick: (file: File) => void;
+  multiple?: boolean;
+  onPick: (file: File, rest: File[]) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
 
@@ -28,10 +30,10 @@ function FilePicker({
   const handleChange = (
     event: ChangeEvent<HTMLInputElement, HTMLInputElement>,
   ) => {
-    const file = event.target.files?.[0];
+    const [file, ...rest] = Array.from(event.target.files ?? []);
     event.target.value = '';
     if (file) {
-      onPick(file);
+      onPick(file, rest);
     }
   };
 
@@ -40,6 +42,7 @@ function FilePicker({
       ref={input}
       type="file"
       accept={accept}
+      multiple={multiple}
       hidden
       data-slot="file-picker"
       onChange={handleChange}

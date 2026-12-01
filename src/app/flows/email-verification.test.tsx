@@ -53,6 +53,9 @@ const account: CurrentUser = {
   units: 'kg',
   timeZone: 'Europe/Kyiv',
   avatar: null,
+  bio: null,
+  profileVisibility: 'public',
+  workoutsVisibility: 'followers',
   onboardedAt: '2026-11-01T10:00:00.000Z',
   createdAt: '2026-01-01T00:00:00.000Z',
 };

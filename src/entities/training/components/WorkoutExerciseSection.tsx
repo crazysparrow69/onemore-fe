@@ -1,23 +1,23 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { ExerciseThumb } from '@/entities/exercise';
+import type { WorkoutExercise } from '@/entities/training/api/workouts.service';
 import {
-  type useWorkout,
   setLabel,
   setMark,
   workingNumbers,
-} from '@/entities/training';
+} from '@/entities/training/model/display';
 import type { Units } from '@/entities/user';
 import { Badge, Text } from '@/shared/ui';
 
 function WorkoutExerciseSection({
   exercise,
   units,
+  linked = true,
 }: {
-  exercise: NonNullable<
-    ReturnType<typeof useWorkout>['data']
-  >['exercises'][number];
+  exercise: WorkoutExercise;
   units: Units;
+  linked?: boolean;
 }) {
   const { t, i18n } = useTranslation();
   const numbers = workingNumbers(exercise.sets);
@@ -30,13 +30,24 @@ function WorkoutExerciseSection({
           seed={exercise.exerciseId}
           size="sm"
         />
-        <Link
-          to="/exercises/$exerciseId"
-          params={{ exerciseId: exercise.exerciseId }}
-          className="min-w-0 flex-1 truncate text-lg font-semibold text-primary outline-none focus-visible:underline"
-        >
-          {exercise.name}
-        </Link>
+        {linked ? (
+          <Link
+            to="/exercises/$exerciseId"
+            params={{ exerciseId: exercise.exerciseId }}
+            className="min-w-0 flex-1 truncate text-lg font-semibold text-primary outline-none focus-visible:underline"
+          >
+            {exercise.name}
+          </Link>
+        ) : (
+          <Text
+            as="span"
+            size="lg"
+            weight="semibold"
+            className="min-w-0 flex-1 truncate"
+          >
+            {exercise.name}
+          </Text>
+        )}
       </header>
       {exercise.notes ? (
         <Text size="sm" tone="muted" className="whitespace-pre-wrap">

@@ -57,7 +57,7 @@ export function useMediaUpload(purpose: MediaPurpose): MediaUploader {
       setUploading(true);
       setProgress(0);
       try {
-        const compressed = await compressImage(
+        const { blob, width, height } = await compressImage(
           file,
           { ...COMPRESSION[purpose], ...options },
           browserCodec,
@@ -66,12 +66,15 @@ export function useMediaUpload(purpose: MediaPurpose): MediaUploader {
           throw new MediaUploadError('aborted');
         }
         const ticket = await createUpload(purpose);
-        const receipt = await sendToStorage(ticket.upload, compressed, {
+        const receipt = await sendToStorage(ticket.upload, blob, {
           signal: own.signal,
           onProgress: setProgress,
         });
-        const asset = await completeUpload(ticket.id, receipt);
-        const previewUrl = URL.createObjectURL(compressed);
+        const asset = await completeUpload(ticket.id, {
+          ...receipt,
+          ...(purpose === 'post_photo' ? { width, height } : {}),
+        });
+        const previewUrl = URL.createObjectURL(blob);
         previews.current.push(previewUrl);
         return { id: asset.id, key: asset.key, previewUrl };
       } catch (error) {

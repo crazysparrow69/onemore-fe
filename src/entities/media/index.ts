@@ -7,3 +7,11 @@ export {
   MediaUploadError,
 } from '@/entities/media/model/media-error';
 export { mediaUrl } from '@/entities/media/model/media-url';
+export { usePhotoUploads } from '@/entities/media/api/use-photo-uploads';
+export { PhotoListEditor } from '@/entities/media/components/PhotoListEditor';
+export {
+  type EditablePhoto,
+  type Photo,
+  photoSchema,
+} from '@/entities/media/model/photo';
+export { appendPhotos, replacePhotos } from '@/entities/media/model/photo-list';

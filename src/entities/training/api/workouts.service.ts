@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { photoSchema } from '@/entities/media';
 import { api } from '@/entities/user';
 import type { WorkoutPayload } from '@/entities/training/model/draft';
 import { previousExerciseSchema } from '@/entities/training/model/previous';
@@ -6,19 +7,22 @@ import { type ApiClient, parseResponse, resourcePath } from '@/shared/api';
 
 export const WORKOUTS_PAGE_SIZE = 20;
 
-const totalsSchema = z.object({
+export const totalsSchema = z.object({
   durationS: z.number(),
   volumeKg: z.number(),
   setCount: z.number(),
   exerciseCount: z.number(),
 });
 
-const setSchema = z.object({
-  kind: z.enum(['warmup', 'working', 'drop', 'failure']),
+export const setValuesSchema = z.object({
   weightKg: z.number().nullable(),
   reps: z.number().nullable(),
   durationS: z.number().nullable(),
   distanceM: z.number().nullable(),
+});
+
+const setSchema = setValuesSchema.extend({
+  kind: z.enum(['warmup', 'working', 'drop', 'failure']),
   completedAt: z.string().nullable(),
 });
 
@@ -49,6 +53,7 @@ const baseShape = {
 const detailsSchema = z.object({
   ...baseShape,
   exercises: z.array(exerciseSchema),
+  media: z.array(photoSchema),
 });
 
 const listItemSchema = z.object({
@@ -110,6 +115,55 @@ export async function fetchWorkout(
   return parseResponse(
     detailsSchema,
     await client.get(resourcePath('/workouts', id)),
+  );
+}
+
+export async function saveWorkoutMedia(
+  id: string,
+  mediaIds: readonly string[],
+  client: ApiClient = api,
+): Promise<WorkoutDetails> {
+  return parseResponse(
+    detailsSchema,
+    await client.put(`${resourcePath('/workouts', id)}/media`, { mediaIds }),
+  );
+}
+
+export async function fetchUserWorkouts(
+  userId: string,
+  offset: number,
+  limit: number = WORKOUTS_PAGE_SIZE,
+  client: ApiClient = api,
+): Promise<WorkoutList> {
+  return parseResponse(
+    listSchema,
+    await client.get(`${resourcePath('/users', userId)}/workouts`, {
+      offset,
+      limit,
+    }),
+  );
+}
+
+export async function fetchUserWorkout(
+  userId: string,
+  id: string,
+  client: ApiClient = api,
+): Promise<WorkoutDetails> {
+  return parseResponse(
+    detailsSchema,
+    await client.get(
+      `${resourcePath('/users', userId)}${resourcePath('/workouts', id)}`,
+    ),
+  );
+}
+
+export async function fetchPostWorkout(
+  postId: string,
+  client: ApiClient = api,
+): Promise<WorkoutDetails> {
+  return parseResponse(
+    detailsSchema,
+    await client.get(`${resourcePath('/posts', postId)}/workout`),
   );
 }
 

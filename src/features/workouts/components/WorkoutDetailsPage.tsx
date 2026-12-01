@@ -1,7 +1,14 @@
 import { getRouteApi, Link, useRouter } from '@tanstack/react-router';
-import { ArrowLeft, Ellipsis, FilePlus, Pencil, Trash2 } from 'lucide-react';
+import {
+  ArrowLeft,
+  Ellipsis,
+  FilePlus,
+  Pencil,
+  Share2,
+  Trash2,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { WorkoutExerciseSection } from '@/features/workouts/components/WorkoutExerciseSection';
+import { WorkoutPhotos } from '@/features/workouts/components/WorkoutPhotos';
 import { useCurrentUser } from '@/entities/user';
 import { useEditorLaunch } from '@/features/templates/model/use-launch';
 import { useEditWorkout } from '@/features/workouts/model/use-edit-workout';
@@ -9,9 +16,9 @@ import {
   useDeleteWorkout,
   useWorkout,
   dateLabel,
-  durationLabel,
   timeLabel,
-  volumeLabel,
+  WorkoutExerciseSection,
+  WorkoutSummaryStats,
 } from '@/entities/training';
 import { hasErrorCode } from '@/shared/api';
 import { toast, useSheet } from '@/shared/lib';
@@ -19,11 +26,11 @@ import {
   ActionItem,
   ActionList,
   BottomSheet,
+  Button,
   ConfirmSheet,
   ErrorState,
   NotFoundState,
   IconButton,
-  Stat,
   Skeleton,
   Text,
 } from '@/shared/ui';
@@ -150,17 +157,23 @@ function WorkoutDetailsPage() {
             ) : null}
           </div>
 
-          <dl className="mt-4 grid grid-cols-3 gap-3 border-y border-border px-4 py-3">
-            <Stat label={t('workout.totalDuration')} valueSize="md">
-              {durationLabel(data.summary.durationS, t)}
-            </Stat>
-            <Stat label={t('workout.totalVolume')} valueSize="md">
-              {volumeLabel(data.summary.volumeKg, units, i18n.language, t)}
-            </Stat>
-            <Stat label={t('workout.totalSets')} valueSize="md">
-              {data.summary.setCount}
-            </Stat>
-          </dl>
+          <WorkoutSummaryStats
+            totals={data.summary}
+            units={units}
+            size="md"
+            className="mt-4 border-y border-border px-4 py-3"
+          />
+
+          <div className="px-4 pt-4">
+            <Button asChild fullWidth>
+              <Link to="/posts/new" search={{ workoutId: data.id }}>
+                <Share2 className="size-5" aria-hidden />
+                {t('workout.share')}
+              </Link>
+            </Button>
+          </div>
+
+          <WorkoutPhotos key={data.id} workout={data} />
 
           <div className="flex flex-col divide-y divide-border">
             {data.exercises.map((exercise) => (

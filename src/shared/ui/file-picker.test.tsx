@@ -30,7 +30,18 @@ describe('FilePicker', () => {
     const { container } = render(<FilePicker onPick={onPick} />);
     const file = new File(['x'], 'a.jpg', { type: 'image/jpeg' });
     fireEvent.change(input(container), { target: { files: [file] } });
-    expect(onPick).toHaveBeenCalledWith(file);
+    expect(onPick).toHaveBeenCalledWith(file, []);
+  });
+
+  it('hands over the rest of a multiple choice', () => {
+    const onPick = vi.fn();
+    const { container } = render(<FilePicker multiple onPick={onPick} />);
+    const first = new File(['x'], 'a.jpg', { type: 'image/jpeg' });
+    const second = new File(['y'], 'b.jpg', { type: 'image/jpeg' });
+    fireEvent.change(input(container), {
+      target: { files: [first, second] },
+    });
+    expect(onPick).toHaveBeenCalledWith(first, [second]);
   });
 
   it('ignores a cancelled choice', () => {

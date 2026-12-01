@@ -7,7 +7,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const LAYER_RULES = `Dependencies point down only: app, features, entities, shared.
-Entities: user, media, exercise, training, nutrition, body. Features: auth, account, exercises, templates, workouts, body, nutrition, onboarding.
+Entities: user, media, profile, post, exercise, training, nutrition, body. Features: auth, account, exercises, templates, workouts, body, nutrition, onboarding, people, profile, posts.
 Features do not import each other, except workouts (exercises, templates), templates (exercises) and onboarding (account, body).`;
 
 const RAW_ELEMENTS = {
@@ -23,8 +23,32 @@ const RAW_ELEMENTS = {
 };
 
 const ENTITY_FORBIDS = {
-  media: ['entities/exercise', 'entities/training', 'features', 'app'],
-  user: ['entities/exercise', 'entities/training', 'features', 'app'],
+  media: [
+    'entities/profile',
+    'entities/post',
+    'entities/exercise',
+    'entities/training',
+    'features',
+    'app',
+  ],
+  user: [
+    'entities/profile',
+    'entities/post',
+    'entities/exercise',
+    'entities/training',
+    'features',
+    'app',
+  ],
+  profile: [
+    'entities/post',
+    'entities/exercise',
+    'entities/training',
+    'entities/nutrition',
+    'entities/body',
+    'features',
+    'app',
+  ],
+  post: ['entities/nutrition', 'entities/body', 'features', 'app'],
   exercise: ['entities/training', 'features', 'app'],
   training: ['features', 'app'],
   nutrition: [
@@ -37,83 +61,38 @@ const ENTITY_FORBIDS = {
   body: ['entities/exercise', 'entities/training', 'features', 'app'],
 };
 
-const FEATURE_FORBIDS = {
-  auth: [
-    'features/account',
-    'features/exercises',
-    'features/templates',
-    'features/workouts',
-    'features/body',
-    'features/nutrition',
-    'features/onboarding',
-    'app',
-  ],
-  account: [
-    'features/auth',
-    'features/exercises',
-    'features/templates',
-    'features/workouts',
-    'features/body',
-    'features/nutrition',
-    'features/onboarding',
-    'app',
-  ],
-  exercises: [
-    'features/auth',
-    'features/account',
-    'features/templates',
-    'features/workouts',
-    'features/body',
-    'features/nutrition',
-    'features/onboarding',
-    'app',
-  ],
-  templates: [
-    'features/auth',
-    'features/account',
-    'features/workouts',
-    'features/body',
-    'features/nutrition',
-    'features/onboarding',
-    'app',
-  ],
-  workouts: [
-    'features/auth',
-    'features/account',
-    'features/body',
-    'features/nutrition',
-    'features/onboarding',
-    'app',
-  ],
-  body: [
-    'features/auth',
-    'features/account',
-    'features/exercises',
-    'features/templates',
-    'features/workouts',
-    'features/nutrition',
-    'features/onboarding',
-    'app',
-  ],
-  nutrition: [
-    'features/auth',
-    'features/account',
-    'features/exercises',
-    'features/templates',
-    'features/workouts',
-    'features/body',
-    'features/onboarding',
-    'app',
-  ],
-  onboarding: [
-    'features/auth',
-    'features/exercises',
-    'features/templates',
-    'features/workouts',
-    'features/nutrition',
-    'app',
-  ],
+const FEATURES = [
+  'auth',
+  'account',
+  'exercises',
+  'templates',
+  'workouts',
+  'body',
+  'nutrition',
+  'onboarding',
+  'people',
+  'profile',
+  'posts',
+];
+
+const FEATURE_ALLOWS = {
+  templates: ['exercises'],
+  workouts: ['exercises', 'templates'],
+  onboarding: ['account', 'body'],
 };
+
+const FEATURE_FORBIDS = Object.fromEntries(
+  FEATURES.map((feature) => [
+    feature,
+    [
+      ...FEATURES.filter(
+        (other) =>
+          other !== feature && !(FEATURE_ALLOWS[feature] ?? []).includes(other),
+      ).map((other) => `features/${other}`),
+      'app',
+    ],
+  ]),
+);
 
 function restrictImports(forbidden = []) {
   return {

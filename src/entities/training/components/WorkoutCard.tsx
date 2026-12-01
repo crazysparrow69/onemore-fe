@@ -12,7 +12,27 @@ import { Card, Stat, Text } from '@/shared/ui';
 
 const SHOWN_EXERCISES = 3;
 
-function WorkoutCard({ workout }: { workout: WorkoutListItem }) {
+export interface WorkoutOwner {
+  id: string;
+  nickname: string;
+}
+
+function linkTo(workoutId: string, owner: WorkoutOwner | undefined) {
+  return owner
+    ? ({
+        to: '/u/$nickname/workouts/$workoutId',
+        params: { nickname: owner.nickname, workoutId },
+      } as const)
+    : ({ to: '/workouts/$workoutId', params: { workoutId } } as const);
+}
+
+function WorkoutCard({
+  workout,
+  owner,
+}: {
+  workout: WorkoutListItem;
+  owner?: WorkoutOwner;
+}) {
   const { t, i18n } = useTranslation();
   const user = useCurrentUser();
   const units = user.data?.units ?? 'kg';
@@ -20,7 +40,7 @@ function WorkoutCard({ workout }: { workout: WorkoutListItem }) {
 
   return (
     <Card asChild interactive>
-      <Link to="/workouts/$workoutId" params={{ workoutId: workout.id }}>
+      <Link {...linkTo(workout.id, owner)}>
         <span className="flex flex-col">
           <Text as="span" size="lg" weight="semibold" className="truncate">
             {workout.name}

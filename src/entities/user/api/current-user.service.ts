@@ -10,6 +10,16 @@ import {
 export const UNITS = ['kg', 'lb'] as const;
 export type Units = (typeof UNITS)[number];
 
+export const PROFILE_VISIBILITIES = ['public', 'private'] as const;
+export type ProfileVisibility = (typeof PROFILE_VISIBILITIES)[number];
+
+export const WORKOUTS_VISIBILITIES = [
+  'everyone',
+  'followers',
+  'nobody',
+] as const;
+export type WorkoutsVisibility = (typeof WORKOUTS_VISIBILITIES)[number];
+
 export const currentUserSchema = z.object({
   id: z.string(),
   email: z.string(),
@@ -20,6 +30,9 @@ export const currentUserSchema = z.object({
   units: z.enum(UNITS),
   timeZone: z.string(),
   avatar: z.string().nullable(),
+  bio: z.string().nullable(),
+  profileVisibility: z.enum(PROFILE_VISIBILITIES),
+  workoutsVisibility: z.enum(WORKOUTS_VISIBILITIES),
   onboardedAt: z.string().nullable(),
   createdAt: z.string(),
 });
@@ -33,6 +46,9 @@ export interface UserPatch {
   units?: Units;
   timeZone?: string;
   avatarId?: string | null;
+  bio?: string | null;
+  profileVisibility?: ProfileVisibility;
+  workoutsVisibility?: WorkoutsVisibility;
 }
 
 export interface AccountProfile {

@@ -3,6 +3,7 @@ import { UNITS } from '@/entities/user';
 import { LANGUAGES } from '@/shared/i18n/language';
 
 export const NAME_MAX_LENGTH = 100;
+export const BIO_MAX_LENGTH = 150;
 export const NICKNAME_PATTERN = /^[a-z0-9_]{3,20}$/;
 
 export const profileSchema = z.object({
@@ -14,6 +15,7 @@ export const profileSchema = z.object({
     .refine((value) => value === '' || NICKNAME_PATTERN.test(value), {
       error: 'validation.nickname',
     }),
+  bio: z.string().trim().max(BIO_MAX_LENGTH, { error: 'validation.bioMax' }),
 });
 
 export const settingsSchema = z.object({

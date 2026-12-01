@@ -2,6 +2,13 @@ import { LoaderCircle } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '@/shared/lib';
 
+const SIZES = {
+  xs: 'size-6 text-[10px]',
+  sm: 'size-8 text-xs',
+  md: 'size-10 text-base',
+  lg: 'size-20 text-2xl',
+} as const;
+
 function Avatar({
   initials,
   src,
@@ -12,7 +19,7 @@ function Avatar({
   initials: string;
   src?: string | null;
   busy?: boolean;
-  size?: 'md' | 'lg';
+  size?: 'xs' | 'sm' | 'md' | 'lg';
   className?: string;
 }) {
   const [failed, setFailed] = useState<string | null>(null);
@@ -24,7 +31,7 @@ function Avatar({
       data-slot="avatar"
       className={cn(
         'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary font-semibold text-secondary-foreground select-none',
-        size === 'lg' ? 'size-20 text-2xl' : 'size-10 text-base',
+        SIZES[size],
         className,
       )}
     >

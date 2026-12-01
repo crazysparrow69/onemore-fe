@@ -34,14 +34,15 @@ describe('compressImage', () => {
     const { value, encode } = codec([5000, 3000, 900, 100]);
     const result = await compressImage(new Blob(['x']), limits, value);
 
-    expect(result.size).toBe(900);
+    expect(result.blob.size).toBe(900);
     expect(encode.mock.calls.map((call) => call[3])).toEqual([0.85, 0.8, 0.75]);
   });
 
   it('scales the whole image to the maximum side', async () => {
     const { value, encode } = codec([100]);
-    await compressImage(new Blob(['x']), limits, value);
+    const result = await compressImage(new Blob(['x']), limits, value);
 
+    expect(result).toMatchObject({ width: 1000, height: 750 });
     expect(encode.mock.calls[0]?.[1]).toEqual({
       x: 0,
       y: 0,
@@ -66,7 +67,7 @@ describe('compressImage', () => {
     ]);
     const result = await compressImage(new Blob(['x']), limits, value);
 
-    expect(result.size).toBe(4000);
+    expect(result.blob.size).toBe(4000);
     expect(encode).toHaveBeenCalledTimes(QUALITY_STEPS.length);
     expect(release).toHaveBeenCalledTimes(1);
   });

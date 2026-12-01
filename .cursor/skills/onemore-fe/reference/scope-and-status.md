@@ -17,7 +17,10 @@ Frontend learning goal: the PWA installs on a phone and the workout draft surviv
 - **Nutrition:** daily kcal + macros target (computed by the backend), entries (name, amount, kcal, macros, meal), remaining for the day, autosuggest from own history. Manual entry only, NO food database.
 
 ## Not in MVP (do not build or scaffold)
-AI (any `/api/ai` UI), progress charts, food DB / barcode / photo recognition, social / friends feed, trainers and payments, mobile app, wearables / Apple Health, public custom exercises, user image uploads (Cloudinary), landing page, full offline mode, GDPR export/delete UI, CSV import.
+AI (any `/api/ai` UI), progress charts, food DB / barcode / photo recognition, trainers and payments, mobile app, wearables / Apple Health, public custom exercises, video uploads, landing page, full offline mode, GDPR export/delete UI, CSV import.
+
+## Social (built after MVP, before v0.2)
+Feed on Home, people search, profiles with Posts and Workouts tabs, posts (text, photos, an attached workout), likes, comments, private profiles with follow requests, blocking and reports. Photos of a workout and of a post are separate lists. Schedule and calendar (phase 7) are postponed. Video, notifications and an admin UI are not built yet.
 
 ## Roadmap
 v0.1 MVP -> v0.2 charts (est. 1RM, records, sets/muscle/week, weight trend) + weekly AI review + AI food-from-text; contracts move to an npm package (web consumes it via Dependabot) -> v0.3 AI coach (program generator, chat, food photo, Open Food Facts barcode from the browser, Cloudinary) -> v0.4 friends feed, program by link, coach read access -> v1.0 GDPR, offline, translations, landing, adaptive TDEE, CSV import. Later: React Native, trainer marketplace with billing.

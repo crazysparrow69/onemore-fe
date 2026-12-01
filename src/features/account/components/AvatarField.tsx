@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { Area } from 'react-easy-crop';
 import { useTranslation } from 'react-i18next';
 import { useUpdateCurrentUser } from '@/features/account/api/use-update-current-user';
-import { initials } from '@/features/account/model/initials';
 import {
   useImagePreparation,
   useMediaUpload,
@@ -12,7 +11,7 @@ import {
   mediaErrorKey,
   mediaUrl,
 } from '@/entities/media';
-import type { CurrentUser } from '@/entities/user';
+import { type CurrentUser, initials } from '@/entities/user';
 import { useSheet, toast } from '@/shared/lib';
 import {
   ActionItem,

@@ -12,8 +12,10 @@ function SegmentedControl<T extends string>({
   options,
   value,
   onChange,
+  hideLabel = false,
 }: {
   label: string;
+  hideLabel?: boolean;
   options: readonly Option<T>[];
   value: T;
   onChange: (value: T) => void;
@@ -45,7 +47,13 @@ function SegmentedControl<T extends string>({
 
   return (
     <div className="flex flex-col gap-2">
-      <Text as="span" id={labelId} size="sm" tone="muted">
+      <Text
+        as="span"
+        id={labelId}
+        size="sm"
+        tone="muted"
+        className={cn(hideLabel && 'sr-only')}
+      >
         {label}
       </Text>
       <div

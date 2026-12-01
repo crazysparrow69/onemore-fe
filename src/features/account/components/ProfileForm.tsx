@@ -3,6 +3,7 @@ import { useForm, useWatch } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
 import { useUpdateCurrentUser } from '@/features/account/api/use-update-current-user';
 import {
+  BIO_MAX_LENGTH,
   profileSchema,
   type ProfileValues,
 } from '@/features/account/model/schema';
@@ -13,7 +14,11 @@ import { AvatarField } from '@/features/account/components/AvatarField';
 import { Button, Text, TextField } from '@/shared/ui';
 
 function valuesOf(user: CurrentUser): ProfileValues {
-  return { name: user.name ?? '', nickname: user.nickname ?? '' };
+  return {
+    name: user.name ?? '',
+    nickname: user.nickname ?? '',
+    bio: user.bio ?? '',
+  };
 }
 
 function orNull(value: string): string | null {
@@ -32,7 +37,14 @@ function ProfileForm({ user }: { user: CurrentUser }) {
   const { dirtyFields } = form.formState;
 
   function save(values: ProfileValues): void {
+    if (user.nickname && values.nickname === '') {
+      form.setError('nickname', { message: 'validation.nicknamePermanent' });
+      return;
+    }
     const patch: UserPatch = {};
+    if (dirtyFields.bio) {
+      patch.bio = orNull(values.bio);
+    }
     if (dirtyFields.name) {
       patch.name = orNull(values.name);
     }
@@ -91,6 +103,13 @@ function ProfileForm({ user }: { user: CurrentUser }) {
           {t('profile.nicknameHint')}
         </Text>
       </div>
+      <TextField
+        label={t('profile.bio')}
+        maxLength={BIO_MAX_LENGTH}
+        placeholder={t('profile.bioPlaceholder')}
+        error={fieldError(t, form.formState.errors.bio?.message)}
+        {...form.register('bio')}
+      />
       <TextField
         label={t('profile.email')}
         type="email"

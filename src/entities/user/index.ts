@@ -7,9 +7,11 @@ export {
   type CurrentUser,
   fetchCurrentUser,
   patchCurrentUser,
+  type ProfileVisibility,
   type Units,
   UNITS,
   type UserPatch,
+  WORKOUTS_VISIBILITIES,
 } from '@/entities/user/api/current-user.service';
 export { api } from '@/entities/user/api/http';
 export {
@@ -29,3 +31,4 @@ export {
   useVerifyEmail,
 } from '@/entities/user/api/use-auth';
 export { useToday } from '@/entities/user/api/use-today';
+export { initials } from '@/entities/user/model/initials';

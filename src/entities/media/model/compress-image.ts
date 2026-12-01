@@ -25,13 +25,17 @@ export interface ImageCodec<Image extends DecodedImage = DecodedImage> {
   ) => Promise<Blob>;
 }
 
+export interface CompressedImage extends Size {
+  blob: Blob;
+}
+
 export const QUALITY_STEPS = [0.85, 0.8, 0.75, 0.7, 0.65, 0.6] as const;
 
 export async function compressImage<Image extends DecodedImage>(
   source: Blob,
   options: CompressionLimits & { crop?: Rect },
   codec: ImageCodec<Image>,
-): Promise<Blob> {
+): Promise<CompressedImage> {
   let image: Image;
   try {
     image = await codec.decode(source);
@@ -56,7 +60,7 @@ export async function compressImage<Image extends DecodedImage>(
     if (!result) {
       throw new MediaUploadError('failed');
     }
-    return result;
+    return { blob: result, ...size };
   } finally {
     image.release();
   }
