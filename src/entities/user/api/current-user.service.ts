@@ -34,6 +34,8 @@ export const currentUserSchema = z.object({
   profileVisibility: z.enum(PROFILE_VISIBILITIES),
   workoutsVisibility: z.enum(WORKOUTS_VISIBILITIES),
   onboardedAt: z.string().nullable(),
+  blockedAt: z.string().nullable(),
+  blockReason: z.string().nullable(),
   createdAt: z.string(),
 });
 

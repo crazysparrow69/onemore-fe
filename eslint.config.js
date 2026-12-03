@@ -7,7 +7,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 const LAYER_RULES = `Dependencies point down only: app, features, entities, shared.
-Entities: user, media, profile, post, exercise, training, nutrition, body. Features: auth, account, exercises, templates, workouts, body, nutrition, onboarding, people, profile, posts.
+Entities: user, media, profile, post, exercise, training, nutrition, body. Features: auth, account, exercises, templates, workouts, body, nutrition, onboarding, people, profile, posts, admin.
 Features do not import each other, except workouts (exercises, templates), templates (exercises) and onboarding (account, body).`;
 
 const RAW_ELEMENTS = {
@@ -73,6 +73,7 @@ const FEATURES = [
   'people',
   'profile',
   'posts',
+  'admin',
 ];
 
 const FEATURE_ALLOWS = {

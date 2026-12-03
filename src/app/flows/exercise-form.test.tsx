@@ -77,6 +77,8 @@ const user: CurrentUser = {
   profileVisibility: 'public',
   workoutsVisibility: 'followers',
   onboardedAt: '2026-11-01T10:00:00.000Z',
+  blockedAt: null,
+  blockReason: null,
   createdAt: '2026-01-01T00:00:00.000Z',
 };
 

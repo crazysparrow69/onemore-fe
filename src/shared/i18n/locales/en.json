@@ -298,7 +298,8 @@
         "followers": "Followers only",
         "nobody": "Only me"
       }
-    }
+    },
+    "adminPanel": "Admin panel"
   },
   "catalog": {
     "title": "Exercises",
@@ -762,7 +763,8 @@
     },
     "errors": {
       "nicknameRequired": "Choose a nickname in your profile first",
-      "blocked": "Unblock this user first"
+      "blocked": "Unblock this user first",
+      "accountBlocked": "Your account is blocked in the social part"
     },
     "report": {
       "action": "Report",
@@ -774,6 +776,13 @@
         "inappropriate": "Inappropriate content",
         "other": "Something else"
       }
+    },
+    "blocked": {
+      "title": "Social features are turned off for your account",
+      "reason": "Reason",
+      "hint": "Workouts, programs and nutrition work as usual.",
+      "screenTitle": "Social features",
+      "home": "To home"
     }
   },
   "people": {
@@ -854,5 +863,178 @@
     "hours": "{{count}}h",
     "days": "{{count}}d",
     "weeks": "{{count}}w"
+  },
+  "admin": {
+    "title": "Admin panel",
+    "yes": "Yes",
+    "no": "No",
+    "deletedUser": "deleted user",
+    "stats": {
+      "title": "Overview",
+      "users": "Users",
+      "blocked": "Blocked",
+      "new7d": "New in 7 days",
+      "new30d": "New in 30 days",
+      "active7d": "Active in 7 days",
+      "workouts7d": "Workouts in 7 days",
+      "posts7d": "Posts in 7 days",
+      "comments7d": "Comments in 7 days"
+    },
+    "reports": {
+      "title": "Reports",
+      "status": "Report status",
+      "statuses": {
+        "open": "Open",
+        "resolved": "Resolved"
+      },
+      "emptyOpen": "No open reports",
+      "emptyResolved": "No resolved reports yet",
+      "targets": {
+        "post": "Post",
+        "comment": "Comment",
+        "user": "User"
+      },
+      "sameTarget_one": "{{count}} open report on this item",
+      "sameTarget_other": "{{count}} open reports on this item",
+      "reporter": "Reported by @{{nickname}}",
+      "gone": "The reported content no longer exists",
+      "hiddenBadge": "Hidden",
+      "resolutions": {
+        "dismissed": "Dismissed",
+        "content_hidden": "Content hidden",
+        "user_blocked": "User blocked",
+        "user_deleted": "User deleted"
+      },
+      "openPost": "Open post",
+      "openUser": "Open user",
+      "dismiss": "Dismiss",
+      "dismissed": "Report dismissed",
+      "hide": "Hide",
+      "hidden": "Hidden from other users",
+      "blockAuthor": "Block author"
+    },
+    "users": {
+      "title": "Users",
+      "search": "Email, nickname or name",
+      "filter": "Filter",
+      "filters": {
+        "all": "All",
+        "blocked": "Blocked",
+        "admins": "Admins"
+      },
+      "empty": "No users found",
+      "admin": "Admin",
+      "blockedBadge": "Blocked",
+      "details": "User",
+      "registered": "Registered",
+      "lastWorkout": "Last workout",
+      "never": "Never",
+      "language": "Language",
+      "onboarded": "Onboarding done",
+      "blockedSince": "Blocked on {{date}}",
+      "blockedBy": "By @{{nickname}}",
+      "noReason": "No reason given",
+      "activity": "Activity",
+      "counts": {
+        "workouts": "Workouts",
+        "posts": "Posts",
+        "comments": "Comments",
+        "followers": "Followers",
+        "following": "Following",
+        "reportsAgainst": "Reports against",
+        "reportsFiled": "Reports filed"
+      },
+      "block": "Block in social",
+      "unblock": "Unblock",
+      "blockTitle": "Block the social part",
+      "blockHint": "The user keeps workouts and nutrition, but cannot post, comment, like or follow, and others stop seeing their profile, posts and comments.",
+      "reasonLabel": "Reason shown to the user (optional)",
+      "blocked": "User blocked",
+      "unblocked": "User unblocked",
+      "delete": "Delete account",
+      "deleteTitle": "Delete {{name}}?",
+      "deleteSummary": "Everything will be erased: {{workouts}} workouts, {{posts}} posts, {{comments}} comments, nutrition data, photos and the sign-in account.",
+      "deleteWarning": "This cannot be undone.",
+      "deleteConfirm": "Delete forever",
+      "deleted": "Account deleted",
+      "posts": "Posts",
+      "noPosts": "No posts"
+    },
+    "posts": {
+      "title": "Post",
+      "noText": "Post without text",
+      "comments": "Comments",
+      "noComments": "No comments",
+      "counters": "{{likes}} likes, {{comments}} comments",
+      "workout": "Workout: {{name}}",
+      "unhide": "Show again",
+      "shown": "Visible again"
+    },
+    "catalog": {
+      "title": "Shared exercises",
+      "add": "Add exercise",
+      "search": "Search by name",
+      "status": "Status",
+      "statuses": {
+        "active": "Active",
+        "archived": "Archived"
+      },
+      "empty": "No exercises found",
+      "usersCount_one": "Used by {{count}} user",
+      "usersCount_other": "Used by {{count}} users",
+      "curated": "Edited",
+      "curatedHint": "edited by an admin: the seed no longer overwrites it",
+      "titleNew": "New shared exercise",
+      "titleEdit": "Shared exercise",
+      "noPhoto": "No photo",
+      "language": "Language of the texts",
+      "locales": {
+        "uk": "Ukrainian",
+        "en": "English"
+      },
+      "aliases": "Alternative names",
+      "aliasesHint": "Separate with commas",
+      "category": "Category",
+      "level": "Level",
+      "force": "Force",
+      "mechanic": "Mechanic",
+      "notSet": "Not set",
+      "saved": "Exercise saved",
+      "archive": "Archive exercise",
+      "restore": "Restore exercise",
+      "archived": "Exercise archived",
+      "restored": "Exercise restored",
+      "archivedNotice": "This exercise is archived: users no longer see it in the catalog, but their workouts keep it.",
+      "errors": {
+        "aliases": "At most 10 names, up to 80 characters each"
+      }
+    },
+    "actions": {
+      "title": "Action log",
+      "empty": "No actions yet",
+      "script": "script",
+      "types": {
+        "user_block": "User blocked",
+        "user_unblock": "User unblocked",
+        "user_delete": "User deleted",
+        "role_change": "Role changed",
+        "post_hide": "Post hidden",
+        "post_unhide": "Post shown again",
+        "comment_hide": "Comment hidden",
+        "comment_unhide": "Comment shown again",
+        "report_dismiss": "Report dismissed",
+        "exercise_create": "Exercise created",
+        "exercise_update": "Exercise edited",
+        "exercise_archive": "Exercise archived",
+        "exercise_restore": "Exercise restored"
+      }
+    },
+    "errors": {
+      "selfAction": "You cannot do this to your own account",
+      "targetIsAdmin": "You cannot do this to another admin",
+      "typeLocked": "The type can't change: the exercise is used in a workout or a program",
+      "deletionFailed": "Not everything could be deleted. Try again: the deletion continues where it stopped.",
+      "notFound": "Not found"
+    }
   }
 }

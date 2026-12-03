@@ -12,3 +12,17 @@ export const cursorPaging = {
   getNextPageParam: (last: { nextCursor: string | null }) =>
     last.nextCursor ?? undefined,
 };
+
+export function offsetPageSchema<Item extends z.ZodType>(item: Item) {
+  return z.object({
+    items: z.array(item),
+    total: z.number(),
+    nextOffset: z.number().nullable(),
+  });
+}
+
+export const offsetPaging = {
+  initialPageParam: 0,
+  getNextPageParam: (last: { nextOffset: number | null }) =>
+    last.nextOffset ?? undefined,
+};

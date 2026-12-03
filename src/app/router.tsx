@@ -15,6 +15,13 @@ import {
   validateCatalogSearch,
   validateNewExerciseSearch,
 } from '@/entities/exercise';
+import { requireSocialAccess } from '@/features/account/model/guards';
+import { requireAdmin } from '@/features/admin/model/guards';
+import {
+  validateCatalogSearch as validateAdminCatalogSearch,
+  validateReportsSearch,
+  validateUsersSearch,
+} from '@/features/admin/model/search';
 import { completeSocialSignIn } from '@/features/auth/model/callback';
 import { requireGuest, requireUser } from '@/features/auth/model/guards';
 import { validateEmailSearch } from '@/features/auth/model/search';
@@ -34,6 +41,8 @@ import {
   validateNewPostSearch,
 } from '@/features/posts/model/search';
 import { validateProfileSearch } from '@/features/profile/model/search';
+import { authKeys } from '@/entities/user';
+import { hasErrorCode } from '@/shared/api';
 import { captureError } from '@/shared/lib';
 
 export interface RouterContext {
@@ -51,6 +60,24 @@ const authed = {
   beforeLoad: async ({ context }: { context: RouterContext }) => {
     await requireUser();
     await requireOnboarded(context.queryClient);
+  },
+};
+
+const social = {
+  getParentRoute: () => rootRoute,
+  beforeLoad: async ({ context }: { context: RouterContext }) => {
+    await requireUser();
+    await requireOnboarded(context.queryClient);
+    await requireSocialAccess(context.queryClient);
+  },
+};
+
+const admin = {
+  getParentRoute: () => rootRoute,
+  beforeLoad: async ({ context }: { context: RouterContext }) => {
+    await requireUser();
+    await requireOnboarded(context.queryClient);
+    await requireAdmin(context.queryClient);
   },
 };
 
@@ -76,7 +103,7 @@ const profileRoute = createRoute({
 });
 
 const userProfileRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/u/$nickname',
   validateSearch: validateProfileSearch,
   component: lazyRouteComponent(
@@ -86,7 +113,7 @@ const userProfileRoute = createRoute({
 });
 
 const followersRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/u/$nickname/followers',
   component: lazyRouteComponent(
     () => import('@/features/people'),
@@ -95,7 +122,7 @@ const followersRoute = createRoute({
 });
 
 const followingRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/u/$nickname/following',
   component: lazyRouteComponent(
     () => import('@/features/people'),
@@ -104,7 +131,7 @@ const followingRoute = createRoute({
 });
 
 const userWorkoutRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/u/$nickname/workouts/$workoutId',
   component: lazyRouteComponent(
     () => import('@/features/posts'),
@@ -113,7 +140,7 @@ const userWorkoutRoute = createRoute({
 });
 
 const peopleRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/people',
   validateSearch: validatePeopleSearch,
   component: lazyRouteComponent(
@@ -123,7 +150,7 @@ const peopleRoute = createRoute({
 });
 
 const followRequestsRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/people/requests',
   component: lazyRouteComponent(
     () => import('@/features/people'),
@@ -132,7 +159,7 @@ const followRequestsRoute = createRoute({
 });
 
 const blockedRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/people/blocked',
   component: lazyRouteComponent(
     () => import('@/features/people'),
@@ -141,7 +168,7 @@ const blockedRoute = createRoute({
 });
 
 const postNewRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/posts/new',
   validateSearch: validateNewPostSearch,
   component: lazyRouteComponent(
@@ -151,13 +178,13 @@ const postNewRoute = createRoute({
 });
 
 const postRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/posts/$postId',
   component: lazyRouteComponent(() => import('@/features/posts'), 'PostPage'),
 });
 
 const postCommentsRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/posts/$postId/comments',
   validateSearch: validateCommentsSearch,
   component: lazyRouteComponent(
@@ -167,7 +194,7 @@ const postCommentsRoute = createRoute({
 });
 
 const postEditRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/posts/$postId/edit',
   component: lazyRouteComponent(
     () => import('@/features/posts'),
@@ -176,7 +203,7 @@ const postEditRoute = createRoute({
 });
 
 const postWorkoutRoute = createRoute({
-  ...authed,
+  ...social,
   path: '/posts/$postId/workout',
   component: lazyRouteComponent(
     () => import('@/features/posts'),
@@ -418,6 +445,96 @@ const workoutDetailsRoute = createRoute({
   ),
 });
 
+const socialBlockedRoute = createRoute({
+  ...authed,
+  path: '/social-blocked',
+  component: lazyRouteComponent(
+    () => import('@/features/account'),
+    'SocialBlockedPage',
+  ),
+});
+
+const adminRoute = createRoute({
+  ...admin,
+  path: '/admin',
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'AdminHomePage',
+  ),
+});
+
+const adminReportsRoute = createRoute({
+  ...admin,
+  path: '/admin/reports',
+  validateSearch: validateReportsSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'ReportsPage',
+  ),
+});
+
+const adminUsersRoute = createRoute({
+  ...admin,
+  path: '/admin/users',
+  validateSearch: validateUsersSearch,
+  component: lazyRouteComponent(() => import('@/features/admin'), 'UsersPage'),
+});
+
+const adminUserRoute = createRoute({
+  ...admin,
+  path: '/admin/users/$userId',
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'UserDetailsPage',
+  ),
+});
+
+const adminPostRoute = createRoute({
+  ...admin,
+  path: '/admin/posts/$postId',
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'AdminPostPage',
+  ),
+});
+
+const adminCatalogRoute = createRoute({
+  ...admin,
+  path: '/admin/exercises',
+  validateSearch: validateAdminCatalogSearch,
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'CatalogPage',
+  ),
+});
+
+const adminExerciseNewRoute = createRoute({
+  ...admin,
+  path: '/admin/exercises/new',
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'CatalogNewPage',
+  ),
+});
+
+const adminExerciseRoute = createRoute({
+  ...admin,
+  path: '/admin/exercises/$exerciseId',
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'CatalogEditPage',
+  ),
+});
+
+const adminActionsRoute = createRoute({
+  ...admin,
+  path: '/admin/actions',
+  component: lazyRouteComponent(
+    () => import('@/features/admin'),
+    'ActionsPage',
+  ),
+});
+
 const signInRoute = createRoute({
   ...guest,
   path: '/sign-in',
@@ -506,6 +623,16 @@ const routeTree = rootRoute.addChildren([
   programsAddRoute,
   programEditRoute,
   programRoute,
+  socialBlockedRoute,
+  adminRoute,
+  adminReportsRoute,
+  adminUsersRoute,
+  adminUserRoute,
+  adminPostRoute,
+  adminCatalogRoute,
+  adminExerciseNewRoute,
+  adminExerciseRoute,
+  adminActionsRoute,
   signInRoute,
   signUpRoute,
   verifyEmailRoute,
@@ -528,9 +655,16 @@ export function createAppRouter(
   });
 }
 
-export const queryClient = new QueryClient({
-  queryCache: new QueryCache({ onError: captureError }),
-  mutationCache: new MutationCache({ onError: captureError }),
+function handleError(error: unknown): void {
+  captureError(error);
+  if (hasErrorCode(error, 'ACCOUNT_BLOCKED')) {
+    void queryClient.invalidateQueries({ queryKey: authKeys.currentUser() });
+  }
+}
+
+export const queryClient: QueryClient = new QueryClient({
+  queryCache: new QueryCache({ onError: handleError }),
+  mutationCache: new MutationCache({ onError: handleError }),
 });
 export const router = createAppRouter(undefined, queryClient);
 

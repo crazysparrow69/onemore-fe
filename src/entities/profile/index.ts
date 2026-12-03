@@ -15,6 +15,7 @@ export {
 export { FollowButton } from '@/entities/profile/components/FollowButton';
 export { NicknameRequired } from '@/entities/profile/components/NicknameRequired';
 export { ReportSheet } from '@/entities/profile/components/ReportSheet';
+export { SocialBlockedNotice } from '@/entities/profile/components/SocialBlockedNotice';
 export { UserAvatar } from '@/entities/profile/components/UserAvatar';
 export { UserLink } from '@/entities/profile/components/UserLink';
 export { UserList } from '@/entities/profile/components/UserList';

@@ -1,4 +1,4 @@
-import { useNavigate } from '@tanstack/react-router';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { AccountScreen } from '@/features/account/components/AccountScreen';
 import { PrivacySettings } from '@/features/account/components/PrivacySettings';
@@ -18,6 +18,11 @@ function SettingsPage() {
         <>
           <SettingsForm user={user} />
           <PrivacySettings user={user} />
+          {user.role === 'admin' ? (
+            <Button asChild variant="secondary" fullWidth>
+              <Link to="/admin">{t('settings.adminPanel')}</Link>
+            </Button>
+          ) : null}
           <Button
             type="button"
             variant="secondary"

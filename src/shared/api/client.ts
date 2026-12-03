@@ -26,7 +26,7 @@ export interface ApiClient {
   post(path: string, body: unknown, options?: RequestOptions): Promise<unknown>;
   put(path: string, body: unknown): Promise<unknown>;
   patch(path: string, body: unknown): Promise<unknown>;
-  delete(path: string): Promise<void>;
+  delete(path: string, options?: RequestOptions): Promise<void>;
 }
 
 export interface ApiClientDeps {
@@ -106,8 +106,12 @@ export function createApiClient(deps: ApiClientDeps): ApiClient {
       const response = await instance.patch<unknown>(path, body);
       return response.data;
     },
-    async delete(path) {
-      await instance.delete<unknown>(path);
+    async delete(path, options) {
+      await instance.delete<unknown>(path, {
+        ...(options?.timeoutMs === undefined
+          ? {}
+          : { timeout: options.timeoutMs }),
+      });
     },
   };
 }

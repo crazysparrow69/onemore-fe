@@ -52,22 +52,24 @@ function ProfileActions({ profile }: { profile: Profile }) {
 
   return (
     <div className="flex items-center gap-2">
-      {profile.blockedByMe ? (
-        <Button
-          type="button"
-          size="control"
-          variant="secondary"
-          fullWidth
-          loading={block.isPending}
-          onClick={() => {
-            changeBlock(false);
-          }}
-        >
-          {t('social.unblock')}
-        </Button>
-      ) : (
-        <FollowButton userId={profile.id} follow={profile.follow} fullWidth />
-      )}
+      <div className="min-w-0 flex-1">
+        {profile.blockedByMe ? (
+          <Button
+            type="button"
+            size="control"
+            variant="secondary"
+            fullWidth
+            loading={block.isPending}
+            onClick={() => {
+              changeBlock(false);
+            }}
+          >
+            {t('social.unblock')}
+          </Button>
+        ) : (
+          <FollowButton userId={profile.id} follow={profile.follow} fullWidth />
+        )}
+      </div>
       <IconButton
         aria-label={t('profile.menu')}
         onClick={() => {

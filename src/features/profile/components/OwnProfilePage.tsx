@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { OwnIdentity } from '@/features/profile/components/OwnIdentity';
 import { OwnProfile } from '@/features/profile/components/OwnProfile';
 import { OwnShortcuts } from '@/features/profile/components/OwnShortcuts';
-import { NicknameRequired } from '@/entities/profile';
+import { NicknameRequired, SocialBlockedNotice } from '@/entities/profile';
 import { WorkoutHistoryList } from '@/entities/training';
 import { useCurrentUser } from '@/entities/user';
 import { ErrorState, IconButton, Skeleton, Text } from '@/shared/ui';
@@ -13,6 +13,7 @@ function OwnProfilePage() {
   const { t } = useTranslation();
   const user = useCurrentUser();
   const nickname = user.data?.nickname;
+  const blocked = Boolean(user.data?.blockedAt);
 
   function renderBody() {
     if (user.isPending) {
@@ -27,13 +28,17 @@ function OwnProfilePage() {
         />
       );
     }
-    if (nickname) {
+    if (nickname && !blocked) {
       return <OwnProfile nickname={nickname} />;
     }
     return (
       <>
         <OwnIdentity user={user.data} />
-        <NicknameRequired />
+        {blocked ? (
+          <SocialBlockedNotice reason={user.data.blockReason} />
+        ) : (
+          <NicknameRequired />
+        )}
         <OwnShortcuts />
         <section className="flex flex-col gap-3">
           <Text as="h2" size="lg" weight="semibold">
