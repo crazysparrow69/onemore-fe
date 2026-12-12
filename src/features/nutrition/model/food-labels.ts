@@ -1,8 +1,19 @@
 import type { TFunction } from 'i18next';
-import { type Meal, toPortion } from '@/entities/nutrition';
+import {
+  baseAmountOf,
+  type AmountUnit,
+  type Food,
+  type Meal,
+  type Nutrients,
+  toPortion,
+} from '@/entities/nutrition';
 import { formatNumber } from '@/entities/training';
 import type { Units } from '@/entities/user';
-import type { Food } from '@/features/nutrition/model/entry-form';
+
+export interface Portioned extends Nutrients {
+  amount: number;
+  unit: AmountUnit;
+}
 
 export function mealLabel(t: TFunction, meal: Meal): string {
   return t(`nutrition.meals.${meal}`);
@@ -16,21 +27,19 @@ export function kcalLabel(
   return `${formatNumber(value, language)} ${t('target.kcal')}`;
 }
 
-function portionLabel(
-  food: Food,
+export function amountLabel(
+  amount: number,
+  unit: AmountUnit,
   units: Units,
   t: TFunction,
   language: string,
-): string | null {
-  if (food.amount === null || food.unit === null) {
-    return null;
-  }
-  const portion = toPortion(food.amount, food.unit, units);
+): string {
+  const portion = toPortion(amount, unit, units);
   return `${formatNumber(portion.amount, language)} ${t(`nutrition.units.${portion.unit}`)}`;
 }
 
-function macrosLabel(
-  food: Food,
+export function macrosLabel(
+  food: Portioned,
   t: TFunction,
   language: string,
 ): string | null {
@@ -47,15 +56,34 @@ function macrosLabel(
 }
 
 export function foodDetails(
-  food: Food,
+  food: Portioned,
   units: Units,
   t: TFunction,
   language: string,
 ): string {
   return [
-    portionLabel(food, units, t, language),
+    amountLabel(food.amount, food.unit, units, t, language),
     macrosLabel(food, t, language),
   ]
     .filter((part): part is string => part !== null)
     .join(' · ');
+}
+
+export function baseCaption(
+  food: Food,
+  units: Units,
+  t: TFunction,
+  language: string,
+): string {
+  const amount = baseAmountOf(food.unit);
+  const nutrients = { ...food.base, amount, unit: food.unit };
+  return t('nutrition.food.perBase', {
+    amount: amountLabel(amount, food.unit, units, t, language),
+    details: [
+      kcalLabel(t, food.base.caloriesKcal, language),
+      macrosLabel(nutrients, t, language),
+    ]
+      .filter((part): part is string => part !== null)
+      .join(' · '),
+  });
 }

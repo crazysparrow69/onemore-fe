@@ -1,38 +1,41 @@
-import { getRouteApi } from '@tanstack/react-router';
+import { getRouteApi, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  useDeleteEntry,
-  useDeleteSuggestion,
-  useSaveEntry,
-  type Suggestion,
+  foodSource,
   mealAt,
+  portionOfFood,
+  useDeleteEntry,
+  useSaveEntry,
+  useSaveFood,
+  type Food,
 } from '@/entities/nutrition';
 import { useCurrentUser, useToday } from '@/entities/user';
-import { FoodEntryForm } from '@/features/nutrition/components/FoodEntryForm';
+import { FoodForm } from '@/features/nutrition/components/FoodForm';
 import { FoodSearch } from '@/features/nutrition/components/FoodSearch';
 import { NutritionScreen } from '@/features/nutrition/components/NutritionScreen';
+import { PortionForm } from '@/features/nutrition/components/PortionForm';
 import {
-  foodInput,
-  foodValues,
-  newEntryValues,
-  scaleBaseOf,
-  type EntryFormResult,
-} from '@/features/nutrition/model/entry-form';
-import { mealLabel } from '@/features/nutrition/model/food-labels';
+  newFoodValues,
+  type FoodFormResult,
+} from '@/features/nutrition/model/food-form';
+import { baseCaption, mealLabel } from '@/features/nutrition/model/food-labels';
+import {
+  amountChips,
+  portionValues,
+  type PortionFormResult,
+} from '@/features/nutrition/model/portion-form';
 import { saveErrorMessage } from '@/features/nutrition/model/save-error';
 import { useDiaryReturn } from '@/features/nutrition/model/use-diary-return';
 import { localHour, toast, uuidV7 } from '@/shared/lib';
-import { Button, ConfirmSheet } from '@/shared/ui';
+import { Button } from '@/shared/ui';
 
 const route = getRouteApi('/nutrition/add');
 
-type Picked =
-  | { kind: 'suggestion'; suggestion: Suggestion }
-  | { kind: 'new'; name: string };
+type Picked = { kind: 'food'; food: Food } | { kind: 'new'; name: string };
 
 function AddFoodPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const search = route.useSearch();
   const today = useToday();
   const user = useCurrentUser();
@@ -41,23 +44,25 @@ function AddFoodPage() {
   const meal =
     search.meal ?? mealAt(localHour(new Date(), user.data?.timeZone ?? 'UTC'));
   const backToDiary = useDiaryReturn(date);
-  const save = useSaveEntry();
+  const saveEntry = useSaveEntry();
+  const saveFood = useSaveFood();
   const remove = useDeleteEntry();
-  const forget = useDeleteSuggestion();
   const [entryId] = useState(uuidV7);
+  const [newFoodId] = useState(uuidV7);
   const [text, setText] = useState('');
   const [picked, setPicked] = useState<Picked | null>(null);
-  const [forgetting, setForgetting] = useState(false);
 
-  function submit(result: EntryFormResult): void {
-    save.mutate(
+  function submitPortion(food: Food, result: PortionFormResult): void {
+    saveEntry.mutate(
       {
         id: entryId,
         input: {
-          ...result,
           localDate: date,
-          source: picked?.kind === 'suggestion' ? 'suggestion' : 'manual',
+          meal: result.meal,
+          foodId: food.id,
+          amount: result.amount,
         },
+        source: foodSource(food),
       },
       {
         onSuccess: backToDiary,
@@ -68,16 +73,44 @@ function AddFoodPage() {
     );
   }
 
-  function quickAdd(suggestion: Suggestion): void {
+  async function submitNew(result: FoodFormResult): Promise<void> {
+    try {
+      const food = await saveFood.mutateAsync({
+        id: newFoodId,
+        input: result.food,
+      });
+      await saveEntry.mutateAsync({
+        id: entryId,
+        input: {
+          localDate: date,
+          meal: result.meal,
+          foodId: food.id,
+          amount: result.amount,
+        },
+        source: foodSource(food),
+      });
+      backToDiary();
+    } catch (error) {
+      toast.error(saveErrorMessage(t, error));
+    }
+  }
+
+  function quickAdd(food: Food): void {
     const id = uuidV7();
-    save
+    saveEntry
       .mutateAsync({
         id,
-        input: foodInput(suggestion, date, meal, 'suggestion'),
+        input: {
+          localDate: date,
+          meal,
+          foodId: food.id,
+          amount: portionOfFood(food),
+        },
+        source: foodSource(food),
       })
       .then(
         () => {
-          toast.undo(t('nutrition.add.added', { name: suggestion.name }), {
+          toast.undo(t('nutrition.add.added', { name: food.name }), {
             label: t('nutrition.add.undo'),
             onClick: () => {
               remove.mutate({ id, date });
@@ -90,18 +123,6 @@ function AddFoodPage() {
       );
   }
 
-  function forgetPicked(suggestion: Suggestion): void {
-    forget.mutate(suggestion.id, {
-      onSuccess: () => {
-        setForgetting(false);
-        setPicked(null);
-      },
-      onError: () => {
-        toast.error(t('errors.generic.description'));
-      },
-    });
-  }
-
   const handleBack = () => {
     if (picked) {
       setPicked(null);
@@ -112,7 +133,11 @@ function AddFoodPage() {
 
   return (
     <NutritionScreen
-      title={t('nutrition.add.title', { meal: mealLabel(t, meal) })}
+      title={
+        picked?.kind === 'food'
+          ? picked.food.name
+          : t('nutrition.add.title', { meal: mealLabel(t, meal) })
+      }
       onBack={handleBack}
     >
       {picked === null ? (
@@ -120,8 +145,8 @@ function AddFoodPage() {
           text={text}
           onTextChange={setText}
           units={units}
-          onPick={(suggestion) => {
-            setPicked({ kind: 'suggestion', suggestion });
+          onPick={(food) => {
+            setPicked({ kind: 'food', food });
           }}
           onCreate={(name) => {
             setPicked({ kind: 'new', name });
@@ -131,53 +156,48 @@ function AddFoodPage() {
       ) : null}
 
       {picked?.kind === 'new' ? (
-        <FoodEntryForm
-          defaults={newEntryValues(picked.name, meal, units)}
-          scaleBase={null}
+        <FoodForm
+          mode="create"
+          defaults={newFoodValues(picked.name, meal, units)}
           units={units}
           focus={picked.name === '' ? 'name' : 'calories'}
           submitLabel={t('nutrition.form.add')}
-          pending={save.isPending}
-          onSubmit={submit}
-        />
-      ) : null}
-
-      {picked?.kind === 'suggestion' ? (
-        <FoodEntryForm
-          defaults={foodValues(picked.suggestion, meal, units)}
-          scaleBase={scaleBaseOf(picked.suggestion, units)}
-          units={units}
-          submitLabel={t('nutrition.form.add')}
-          pending={save.isPending}
-          onSubmit={submit}
-        >
-          <Button
-            type="button"
-            variant="ghost"
-            fullWidth
-            onClick={() => {
-              setForgetting(true);
-            }}
-          >
-            {t('nutrition.form.forget')}
-          </Button>
-        </FoodEntryForm>
-      ) : null}
-
-      {picked?.kind === 'suggestion' ? (
-        <ConfirmSheet
-          open={forgetting}
-          onOpenChange={setForgetting}
-          title={t('nutrition.form.forgetTitle', {
-            name: picked.suggestion.name,
-          })}
-          cancelLabel={t('common.cancel')}
-          confirmLabel={t('nutrition.form.forgetConfirm')}
-          pending={forget.isPending}
-          onConfirm={() => {
-            forgetPicked(picked.suggestion);
+          pending={saveFood.isPending || saveEntry.isPending}
+          onSubmit={(result) => {
+            void submitNew(result);
           }}
         />
+      ) : null}
+
+      {picked?.kind === 'food' ? (
+        <PortionForm
+          source={foodSource(picked.food)}
+          units={units}
+          defaults={portionValues(
+            portionOfFood(picked.food),
+            picked.food.unit,
+            meal,
+            units,
+          )}
+          chips={amountChips(
+            picked.food.usualAmount,
+            picked.food.recentAmounts,
+          )}
+          caption={baseCaption(picked.food, units, t, i18n.language)}
+          note={picked.food.note}
+          autoFocus
+          submitLabel={t('nutrition.form.add')}
+          pending={saveEntry.isPending}
+          onSubmit={(result) => {
+            submitPortion(picked.food, result);
+          }}
+        >
+          <Button asChild variant="ghost" fullWidth>
+            <Link to="/nutrition/food" search={{ id: picked.food.id }}>
+              {t('nutrition.food.edit')}
+            </Link>
+          </Button>
+        </PortionForm>
       ) : null}
     </NutritionScreen>
   );

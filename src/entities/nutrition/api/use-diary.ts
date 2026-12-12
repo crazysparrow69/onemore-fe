@@ -1,5 +1,4 @@
 import {
-  keepPreviousData,
   useInfiniteQuery,
   useMutation,
   useQuery,
@@ -8,11 +7,9 @@ import {
 } from '@tanstack/react-query';
 import {
   deleteEntry,
-  deleteSuggestion,
   fetchDay,
   fetchDaySummaries,
   saveEntry,
-  searchSuggestions,
 } from '@/entities/nutrition/api/diary.service';
 import { nutritionKeys } from '@/entities/nutrition/api/nutrition.keys';
 import { withEntry, withoutEntry } from '@/entities/nutrition/model/day-totals';
@@ -25,12 +22,15 @@ import type {
   FoodEntry,
   FoodEntryInput,
 } from '@/entities/nutrition/model/diary';
-
-const SUGGESTIONS_STALE_MS = 60_000;
+import {
+  totalsOf,
+  type PortionSource,
+} from '@/entities/nutrition/model/portion-totals';
 
 export interface EntryWrite {
   id: string;
   input: FoodEntryInput;
+  source: PortionSource;
 }
 
 interface DayContext {
@@ -61,13 +61,23 @@ function restoreDay(
   }
 }
 
-function pendingEntry({ id, input }: EntryWrite, day: Day): FoodEntry {
+function pendingEntry({ id, input, source }: EntryWrite, day: Day): FoodEntry {
   const existing = day.entries.find((entry) => entry.id === id);
   return {
     id,
-    ...input,
+    localDate: input.localDate,
+    meal: input.meal,
+    name: source.name,
+    foodId: source.foodId,
+    unit: source.unit,
+    amount: input.amount,
+    ...totalsOf(source, input.amount),
     createdAt: existing?.createdAt ?? new Date().toISOString(),
   };
+}
+
+function invalidateFoods(queryClient: QueryClient): void {
+  void queryClient.invalidateQueries({ queryKey: nutritionKeys.foods() });
 }
 
 function invalidateDay(queryClient: QueryClient, date: string): void {
@@ -99,15 +109,6 @@ export function useDay(date: string) {
   });
 }
 
-export function useSuggestions(query: string) {
-  return useQuery({
-    queryKey: nutritionKeys.suggestionSearch(query),
-    queryFn: () => searchSuggestions(query),
-    placeholderData: keepPreviousData,
-    staleTime: SUGGESTIONS_STALE_MS,
-  });
-}
-
 export function useSaveEntry() {
   const queryClient = useQueryClient();
 
@@ -122,9 +123,7 @@ export function useSaveEntry() {
     },
     onSettled: (_entry, _error, { input }) => {
       invalidateDay(queryClient, input.localDate);
-      void queryClient.invalidateQueries({
-        queryKey: nutritionKeys.suggestions(),
-      });
+      invalidateFoods(queryClient);
     },
   });
 }
@@ -141,19 +140,7 @@ export function useDeleteEntry() {
     },
     onSettled: (_result, _error, { date }) => {
       invalidateDay(queryClient, date);
-    },
-  });
-}
-
-export function useDeleteSuggestion() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: string) => deleteSuggestion(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({
-        queryKey: nutritionKeys.suggestions(),
-      });
+      invalidateFoods(queryClient);
     },
   });
 }

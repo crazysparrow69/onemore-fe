@@ -2,17 +2,13 @@ import {
   daySchema,
   daySummaryListSchema,
   foodEntrySchema,
-  suggestionListSchema,
   type Day,
   type DaySummary,
   type FoodEntry,
   type FoodEntryInput,
-  type Suggestion,
 } from '@/entities/nutrition/model/diary';
 import { api } from '@/entities/user';
 import { type ApiClient, parseResponse, resourcePath } from '@/shared/api';
-
-export const SUGGESTION_LIMIT = 10;
 
 export async function fetchDay(
   date: string,
@@ -43,7 +39,10 @@ export async function saveEntry(
 ): Promise<FoodEntry> {
   return parseResponse(
     foodEntrySchema,
-    await client.put(resourcePath('/nutrition/entries', id), input),
+    await client.put(resourcePath('/nutrition/entries', id), {
+      ...input,
+      foodId: input.foodId ?? undefined,
+    }),
   );
 }
 
@@ -52,25 +51,4 @@ export function deleteEntry(
   client: ApiClient = api,
 ): Promise<void> {
   return client.delete(resourcePath('/nutrition/entries', id));
-}
-
-export async function searchSuggestions(
-  query: string,
-  client: ApiClient = api,
-): Promise<Suggestion[]> {
-  const result = parseResponse(
-    suggestionListSchema,
-    await client.get('/nutrition/suggestions', {
-      q: query,
-      limit: SUGGESTION_LIMIT,
-    }),
-  );
-  return result.items;
-}
-
-export function deleteSuggestion(
-  id: string,
-  client: ApiClient = api,
-): Promise<void> {
-  return client.delete(resourcePath('/nutrition/suggestions', id));
 }

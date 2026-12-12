@@ -2,19 +2,19 @@ import { getRouteApi, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  entrySource,
   useDay,
   useDeleteEntry,
   useSaveEntry,
   type FoodEntry,
 } from '@/entities/nutrition';
 import { type Units, useCurrentUser, useToday } from '@/entities/user';
-import { FoodEntryForm } from '@/features/nutrition/components/FoodEntryForm';
 import { NutritionScreen } from '@/features/nutrition/components/NutritionScreen';
+import { PortionForm } from '@/features/nutrition/components/PortionForm';
 import {
-  foodValues,
-  scaleBaseOf,
-  type EntryFormResult,
-} from '@/features/nutrition/model/entry-form';
+  portionValues,
+  type PortionFormResult,
+} from '@/features/nutrition/model/portion-form';
 import { saveErrorMessage } from '@/features/nutrition/model/save-error';
 import { diarySearch } from '@/features/nutrition/model/search';
 import { useDiaryReturn } from '@/features/nutrition/model/use-diary-return';
@@ -43,11 +43,17 @@ function EntryEditor({
   const remove = useDeleteEntry();
   const [deleting, setDeleting] = useState(false);
 
-  function submit(result: EntryFormResult): void {
+  function submit(result: PortionFormResult): void {
     save.mutate(
       {
         id: entry.id,
-        input: { ...result, localDate: entry.localDate, source: entry.source },
+        input: {
+          localDate: entry.localDate,
+          meal: result.meal,
+          foodId: entry.foodId,
+          amount: result.amount,
+        },
+        source: entrySource(entry),
       },
       {
         onSuccess: onDone,
@@ -67,15 +73,22 @@ function EntryEditor({
 
   return (
     <>
-      <FoodEntryForm
-        defaults={foodValues(entry, entry.meal, units)}
-        scaleBase={scaleBaseOf(entry, units)}
+      <PortionForm
+        source={entrySource(entry)}
         units={units}
+        defaults={portionValues(entry.amount, entry.unit, entry.meal, units)}
         requireChange
         submitLabel={t('nutrition.form.save')}
         pending={save.isPending}
         onSubmit={submit}
       >
+        {entry.foodId ? (
+          <Button asChild variant="ghost" fullWidth>
+            <Link to="/nutrition/food" search={{ id: entry.foodId }}>
+              {t('nutrition.food.edit')}
+            </Link>
+          </Button>
+        ) : null}
         <Button
           type="button"
           variant="destructive"
@@ -86,7 +99,7 @@ function EntryEditor({
         >
           {t('nutrition.form.delete')}
         </Button>
-      </FoodEntryForm>
+      </PortionForm>
       <ConfirmSheet
         open={deleting}
         onOpenChange={setDeleting}

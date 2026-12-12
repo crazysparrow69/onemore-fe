@@ -29,6 +29,7 @@ import {
   validateAddFoodSearch,
   validateDiarySearch,
   validateEditFoodSearch,
+  validateFoodSearch,
 } from '@/features/nutrition/model/search';
 import {
   requireNotOnboarded,
@@ -242,6 +243,13 @@ const nutritionEditRoute = createRoute({
   path: '/nutrition/edit',
   validateSearch: validateEditFoodSearch,
   component: lazyPage(() => import('@/features/nutrition'), 'EditFoodPage'),
+});
+
+const nutritionFoodRoute = createRoute({
+  ...authed,
+  path: '/nutrition/food',
+  validateSearch: validateFoodSearch,
+  component: lazyPage(() => import('@/features/nutrition'), 'FoodPage'),
 });
 
 const onboardingRoute = createRoute({
@@ -478,6 +486,7 @@ const routeTree = rootRoute.addChildren([
   nutritionRoute,
   nutritionAddRoute,
   nutritionEditRoute,
+  nutritionFoodRoute,
   onboardingRoute,
   exercisesRoute,
   exerciseNewRoute,

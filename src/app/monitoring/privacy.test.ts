@@ -26,8 +26,8 @@ describe('scrubBreadcrumb', () => {
 
 describe('withoutQuery', () => {
   it('removes the query and the fragment', () => {
-    expect(withoutQuery('/api/nutrition/suggestions?q=oat&limit=8')).toBe(
-      '/api/nutrition/suggestions',
+    expect(withoutQuery('/api/nutrition/foods?q=oat&limit=8')).toBe(
+      '/api/nutrition/foods',
     );
     expect(withoutQuery('https://app.test/nutrition#top')).toBe(
       'https://app.test/nutrition',

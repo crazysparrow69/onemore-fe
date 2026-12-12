@@ -27,6 +27,16 @@ function parseId(value: unknown): string | undefined {
   return typeof value === 'string' && value.length > 0 ? value : undefined;
 }
 
+export interface FoodPageSearch {
+  id?: string;
+}
+
+export function validateFoodSearch(
+  search: Record<string, unknown>,
+): FoodPageSearch {
+  return { id: parseId(search.id) };
+}
+
 export function validateDiarySearch(
   search: Record<string, unknown>,
 ): DiarySearch {

@@ -6,7 +6,8 @@ export const nutritionKeys = {
   day: (date: string) => [...nutritionKeys.days(), date] as const,
   histories: () => [...nutritionKeys.all, 'history'] as const,
   history: (today: string) => [...nutritionKeys.histories(), today] as const,
-  suggestions: () => [...nutritionKeys.all, 'suggestions'] as const,
-  suggestionSearch: (query: string) =>
-    [...nutritionKeys.suggestions(), query] as const,
+  foods: () => [...nutritionKeys.all, 'food'] as const,
+  foodSearch: (query: string) =>
+    [...nutritionKeys.foods(), 'search', query] as const,
+  food: (id: string) => [...nutritionKeys.foods(), id] as const,
 };

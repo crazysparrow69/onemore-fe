@@ -54,3 +54,11 @@ export function fromPortion({ amount, unit }: Portion): {
       return { amount: tenth(amount), unit };
   }
 }
+
+export function displayUnit(unit: AmountUnit, units: Units): PortionUnit {
+  return toPortion(1, unit, units).unit;
+}
+
+export function defaultPer(unit: PortionUnit): number {
+  return unit === 'g' || unit === 'ml' ? 100 : 1;
+}

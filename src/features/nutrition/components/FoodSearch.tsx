@@ -1,9 +1,10 @@
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSuggestions, type Suggestion } from '@/entities/nutrition';
+import { useFoods, type Food } from '@/entities/nutrition';
 import type { Units } from '@/entities/user';
-import { SuggestionRow } from '@/features/nutrition/components/SuggestionRow';
+import { FoodRow } from '@/features/nutrition/components/FoodRow';
+import { useStableOrder } from '@/features/nutrition/model/stable-order';
 import { useDebouncedCallback } from '@/shared/lib';
 import { Button, ErrorState, SearchField, Skeleton, Text } from '@/shared/ui';
 
@@ -25,17 +26,21 @@ function FoodSearch({
   text: string;
   onTextChange: (text: string) => void;
   units: Units;
-  onPick: (suggestion: Suggestion) => void;
+  onPick: (food: Food) => void;
   onCreate: (name: string) => void;
-  onQuickAdd: (suggestion: Suggestion) => void;
+  onQuickAdd: (food: Food) => void;
 }) {
   const { t } = useTranslation();
   const [query, setQuery] = useState(text.trim());
   const applyQuery = useDebouncedCallback((value: string) => {
     setQuery(value.trim());
   }, SEARCH_DELAY_MS);
-  const suggestions = useSuggestions(query);
-  const items = suggestions.data ?? [];
+  const foods = useFoods(query);
+  const items = useStableOrder(
+    query,
+    foods.data ?? [],
+    foods.isSuccess && !foods.isPlaceholderData,
+  );
   const name = text.trim();
   const canCreate =
     name === '' || !items.some((item) => sameName(item.name, name));
@@ -77,7 +82,7 @@ function FoodSearch({
         </Button>
       ) : null}
 
-      {suggestions.isPending ? (
+      {foods.isPending ? (
         <div className="flex flex-col gap-3 py-2" aria-hidden>
           {Array.from({ length: SKELETON_ROWS }, (_, index) => (
             <Skeleton key={index} className="h-10 w-full" />
@@ -85,10 +90,10 @@ function FoodSearch({
         </div>
       ) : null}
 
-      {suggestions.isError ? (
+      {foods.isError ? (
         <ErrorState
           onRetry={() => {
-            void suggestions.refetch();
+            void foods.refetch();
           }}
         />
       ) : null}
@@ -101,10 +106,10 @@ function FoodSearch({
 
       {items.length > 0 ? (
         <ul className="flex flex-col">
-          {items.map((suggestion) => (
-            <SuggestionRow
-              key={suggestion.id}
-              suggestion={suggestion}
+          {items.map((food) => (
+            <FoodRow
+              key={food.id}
+              food={food}
               units={units}
               onPick={onPick}
               onQuickAdd={onQuickAdd}
@@ -113,14 +118,14 @@ function FoodSearch({
         </ul>
       ) : null}
 
-      {suggestions.isSuccess && items.length === 0 && name === '' ? (
+      {foods.isSuccess && items.length === 0 && name === '' ? (
         <Text size="sm" tone="muted">
           {t('nutrition.add.emptyHistory')}
         </Text>
       ) : null}
 
-      {suggestions.isSuccess &&
-      !suggestions.isPlaceholderData &&
+      {foods.isSuccess &&
+      !foods.isPlaceholderData &&
       items.length === 0 &&
       name !== '' ? (
         <Text size="sm" tone="muted">

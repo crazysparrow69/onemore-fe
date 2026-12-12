@@ -6,13 +6,11 @@ export type Meal = (typeof MEALS)[number];
 export const AMOUNT_UNITS = ['g', 'ml', 'pcs', 'serving'] as const;
 export type AmountUnit = (typeof AMOUNT_UNITS)[number];
 
-export const ENTRY_SOURCES = ['manual', 'suggestion'] as const;
-export type EntrySource = (typeof ENTRY_SOURCES)[number];
-
 export const MAX_NAME_LENGTH = 200;
 export const MAX_CALORIES = 10000;
 export const MAX_MACRO_G = 1000;
 export const MAX_AMOUNT = 99999;
+export const MIN_AMOUNT = 0.1;
 
 const nutrients = {
   caloriesKcal: z.number(),
@@ -26,10 +24,10 @@ export const foodEntrySchema = z.object({
   localDate: z.string(),
   meal: z.enum(MEALS),
   name: z.string(),
-  amount: z.number().nullable(),
-  unit: z.enum(AMOUNT_UNITS).nullable(),
+  foodId: z.string().nullable(),
+  amount: z.number(),
+  unit: z.enum(AMOUNT_UNITS),
   ...nutrients,
-  source: z.enum(ENTRY_SOURCES),
   createdAt: z.string(),
 });
 
@@ -59,26 +57,10 @@ export const daySummaryListSchema = z.object({
   items: z.array(daySummarySchema),
 });
 
-export const suggestionSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  amount: z.number().nullable(),
-  unit: z.enum(AMOUNT_UNITS).nullable(),
-  meal: z.enum(MEALS).nullable(),
-  ...nutrients,
-  useCount: z.number(),
-  lastUsedAt: z.string(),
-});
-
-export const suggestionListSchema = z.object({
-  items: z.array(suggestionSchema),
-});
-
 export type FoodEntry = z.infer<typeof foodEntrySchema>;
 export type Day = z.infer<typeof daySchema>;
 export type Totals = z.infer<typeof totalsSchema>;
 export type DaySummary = z.infer<typeof daySummarySchema>;
-export type Suggestion = z.infer<typeof suggestionSchema>;
 
 export interface Nutrients {
   caloriesKcal: number;
@@ -87,11 +69,9 @@ export interface Nutrients {
   carbsG: number | null;
 }
 
-export interface FoodEntryInput extends Nutrients {
+export interface FoodEntryInput {
   localDate: string;
   meal: Meal;
-  name: string;
-  amount: number | null;
-  unit: AmountUnit | null;
-  source: EntrySource;
+  foodId: string | null;
+  amount: number;
 }

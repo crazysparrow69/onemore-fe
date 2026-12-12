@@ -16,13 +16,15 @@ import {
   fetchDay,
   fetchDaySummaries,
   saveEntry,
-  searchSuggestions,
 } from '@/entities/nutrition/api/diary.service';
-import type {
-  Day,
-  FoodEntry,
-  Suggestion,
-} from '@/entities/nutrition/model/diary';
+import {
+  deleteFood,
+  fetchFood,
+  saveFood,
+  searchFoods,
+} from '@/entities/nutrition/api/foods.service';
+import type { Day, FoodEntry } from '@/entities/nutrition/model/diary';
+import type { Food } from '@/entities/nutrition/model/food';
 import {
   fetchCurrentUser,
   type CurrentUser,
@@ -51,8 +53,13 @@ vi.mock('@/entities/nutrition/api/diary.service', () => ({
   fetchDaySummaries: vi.fn(),
   saveEntry: vi.fn(),
   deleteEntry: vi.fn(),
-  searchSuggestions: vi.fn(),
-  deleteSuggestion: vi.fn(),
+}));
+
+vi.mock('@/entities/nutrition/api/foods.service', () => ({
+  searchFoods: vi.fn(),
+  fetchFood: vi.fn(),
+  saveFood: vi.fn(),
+  deleteFood: vi.fn(),
 }));
 
 const toastSpies = vi.hoisted(() => ({
@@ -91,28 +98,38 @@ const rice: FoodEntry = {
   localDate: today,
   meal: 'lunch',
   name: 'Rice',
+  foodId: null,
   amount: 150,
   unit: 'g',
   caloriesKcal: 400,
   proteinG: 8,
   fatG: 1,
   carbsG: 88,
-  source: 'manual',
   createdAt: '2026-11-28T10:00:00.000Z',
 };
 
-const suggestion: Suggestion = {
-  id: 'suggestion-1',
+const oatmeal: Food = {
+  id: 'food-1',
   name: 'Oatmeal',
-  amount: 60,
   unit: 'g',
-  meal: 'breakfast',
-  caloriesKcal: 230,
-  proteinG: 8,
-  fatG: 4,
-  carbsG: 40,
+  base: { caloriesKcal: 380, proteinG: 13, fatG: 7, carbsG: 67 },
+  note: 'Cook with milk',
+  usualAmount: 60,
+  recentAmounts: [60, 80, 60],
   useCount: 5,
   lastUsedAt: '2026-11-27T07:00:00.000Z',
+};
+
+const eggs: Food = {
+  ...oatmeal,
+  id: 'food-2',
+  name: 'Eggs',
+  unit: 'pcs',
+  base: { caloriesKcal: 70, proteinG: 6, fatG: 5, carbsG: 0.5 },
+  note: null,
+  usualAmount: 2,
+  recentAmounts: [2],
+  useCount: 3,
 };
 
 const target = { caloriesKcal: 2000, proteinG: 120, fatG: 60, carbsG: 240 };
@@ -144,11 +161,35 @@ describe('food diary', () => {
     localStorage.clear();
     vi.mocked(fetchCurrentUser).mockResolvedValue(user);
     vi.mocked(fetchDay).mockResolvedValue(day);
-    vi.mocked(searchSuggestions).mockResolvedValue([]);
+    vi.mocked(searchFoods).mockResolvedValue([]);
+    vi.mocked(fetchFood).mockResolvedValue(oatmeal);
+    vi.mocked(saveFood).mockImplementation((id, input) =>
+      Promise.resolve({
+        id,
+        name: input.name,
+        unit: input.unit,
+        base: {
+          caloriesKcal: input.caloriesKcal,
+          proteinG: input.proteinG,
+          fatG: input.fatG,
+          carbsG: input.carbsG,
+        },
+        note: input.note,
+        usualAmount: null,
+        recentAmounts: [],
+        useCount: 0,
+        lastUsedAt: '2026-11-28T12:00:00.000Z',
+      }),
+    );
+    vi.mocked(deleteFood).mockResolvedValue();
     vi.mocked(saveEntry).mockImplementation((id, input) =>
       Promise.resolve({
-        ...input,
+        ...rice,
         id,
+        localDate: input.localDate,
+        meal: input.meal,
+        foodId: input.foodId,
+        amount: input.amount,
         createdAt: '2026-11-28T12:00:00.000Z',
       }),
     );
@@ -226,7 +267,7 @@ describe('food diary', () => {
     ).toBe('/body/setup');
   });
 
-  it('logs a new food into the chosen meal', async () => {
+  it('creates a new food and logs the first portion of it into the chosen meal', async () => {
     const history = await renderAt('/nutrition/add?meal=dinner');
 
     fireEvent.change(await screen.findByLabelText('Food name'), {
@@ -235,6 +276,9 @@ describe('food diary', () => {
     fireEvent.click(
       await screen.findByRole('button', { name: 'Create “Soup”' }),
     );
+    fireEvent.change(await screen.findByLabelText('Values below are for, g'), {
+      target: { value: '250' },
+    });
     fireEvent.change(await screen.findByLabelText('Calories, kcal'), {
       target: { value: '180' },
     });
@@ -243,22 +287,27 @@ describe('food diary', () => {
     await waitFor(() => {
       expect(history.location.pathname).toBe('/nutrition');
     });
-    expect(saveEntry).toHaveBeenCalledWith(expect.stringMatching(uuid), {
+    expect(saveFood).toHaveBeenCalledWith(expect.stringMatching(uuid), {
       name: 'Soup',
-      meal: 'dinner',
-      amount: null,
-      unit: null,
+      unit: 'g',
+      perAmount: 250,
       caloriesKcal: 180,
       proteinG: null,
       fatG: null,
       carbsG: null,
+      note: null,
+    });
+    const [foodId] = vi.mocked(saveFood).mock.calls[0] ?? [];
+    expect(saveEntry).toHaveBeenCalledWith(expect.stringMatching(uuid), {
       localDate: today,
-      source: 'manual',
+      meal: 'dinner',
+      foodId,
+      amount: 250,
     });
   });
 
-  it('starts a new food even when there are suggestions', async () => {
-    vi.mocked(searchSuggestions).mockResolvedValue([suggestion]);
+  it('starts a new food even when there are foods', async () => {
+    vi.mocked(searchFoods).mockResolvedValue([oatmeal]);
     await renderAt('/nutrition/add?meal=breakfast');
 
     await screen.findByText('Oatmeal');
@@ -268,8 +317,8 @@ describe('food diary', () => {
     expect(name.value).toBe('');
   });
 
-  it('adds a suggestion in one tap and undoes it with the same id', async () => {
-    vi.mocked(searchSuggestions).mockResolvedValue([suggestion]);
+  it('adds the usual portion of a food in one tap and undoes it with the same id', async () => {
+    vi.mocked(searchFoods).mockResolvedValue([oatmeal]);
     await renderAt('/nutrition/add?meal=breakfast');
 
     fireEvent.click(
@@ -280,14 +329,11 @@ describe('food diary', () => {
       expect(toastSpies.undo).toHaveBeenCalledTimes(1);
     });
     const [id, input] = vi.mocked(saveEntry).mock.calls[0] ?? [];
-    expect(input).toMatchObject({
-      name: 'Oatmeal',
-      meal: 'breakfast',
-      amount: 60,
-      unit: 'g',
-      caloriesKcal: 230,
-      source: 'suggestion',
+    expect(input).toEqual({
       localDate: today,
+      meal: 'breakfast',
+      foodId: 'food-1',
+      amount: 60,
     });
 
     const undo = toastSpies.undo.mock.calls[0]?.[1] as
@@ -299,24 +345,121 @@ describe('food diary', () => {
     });
   });
 
-  it('edits an entry in place', async () => {
+  it('keeps the order of the list when a food is added from it', async () => {
+    vi.mocked(searchFoods).mockResolvedValue([oatmeal, eggs]);
+    await renderAt('/nutrition/add?meal=breakfast');
+    const names = () =>
+      screen.getAllByRole('listitem').map((item) => item.textContent);
+    await screen.findByText('Eggs');
+    expect(names()[0]).toContain('Oatmeal');
+
+    vi.mocked(searchFoods).mockResolvedValue([
+      { ...eggs, usualAmount: 3 },
+      oatmeal,
+    ]);
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Add Eggs now' }),
+    );
+
+    await waitFor(() => {
+      expect(searchFoods).toHaveBeenCalledTimes(2);
+    });
+    await waitFor(() => {
+      expect(names()[1]).toContain('3 pcs');
+    });
+    expect(names()[0]).toContain('Oatmeal');
+  });
+
+  it('logs another amount of a food and the totals follow the amount', async () => {
+    vi.mocked(searchFoods).mockResolvedValue([oatmeal]);
+    const history = await renderAt('/nutrition/add?meal=breakfast');
+
+    fireEvent.click(await screen.findByText('Oatmeal'));
+
+    const amount =
+      await screen.findByLabelText<HTMLInputElement>('Amount eaten, g');
+    expect(amount.value).toBe('60');
+    expect(screen.getByText('228 kcal')).toBeTruthy();
+    fireEvent.change(amount, { target: { value: '120' } });
+    expect(await screen.findByText('456 kcal')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+    await waitFor(() => {
+      expect(history.location.pathname).toBe('/nutrition');
+    });
+    expect(saveEntry).toHaveBeenCalledWith(expect.stringMatching(uuid), {
+      localDate: today,
+      meal: 'breakfast',
+      foodId: 'food-1',
+      amount: 120,
+    });
+  });
+
+  it('picks a recent amount with one tap', async () => {
+    vi.mocked(searchFoods).mockResolvedValue([oatmeal]);
+    await renderAt('/nutrition/add?meal=breakfast');
+
+    fireEvent.click(await screen.findByText('Oatmeal'));
+    fireEvent.click(await screen.findByRole('button', { name: '80 g' }));
+
+    const amount = screen.getByLabelText<HTMLInputElement>('Amount eaten, g');
+    expect(amount.value).toBe('80');
+  });
+
+  it('edits the amount of an entry in place', async () => {
     const history = await renderAt(`/nutrition/edit?id=${rice.id}`);
 
-    fireEvent.change(await screen.findByLabelText('Calories, kcal'), {
-      target: { value: '420' },
+    fireEvent.change(await screen.findByLabelText('Amount eaten, g'), {
+      target: { value: '200' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 
     await waitFor(() => {
       expect(history.location.pathname).toBe('/nutrition');
     });
-    expect(saveEntry).toHaveBeenCalledWith(
-      rice.id,
-      expect.objectContaining({
-        caloriesKcal: 420,
-        localDate: today,
-        source: 'manual',
-      }),
-    );
+    expect(saveEntry).toHaveBeenCalledWith(rice.id, {
+      localDate: today,
+      meal: 'lunch',
+      foodId: null,
+      amount: 200,
+    });
+  });
+
+  it('edits a food and saves its values per the base amount', async () => {
+    const history = await renderAt('/nutrition/food?id=food-1');
+
+    fireEvent.change(await screen.findByLabelText('Calories, kcal'), {
+      target: { value: '400' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+
+    await waitFor(() => {
+      expect(saveFood).toHaveBeenCalledTimes(1);
+    });
+    expect(saveFood).toHaveBeenCalledWith('food-1', {
+      name: 'Oatmeal',
+      unit: 'g',
+      perAmount: 100,
+      caloriesKcal: 400,
+      proteinG: 13,
+      fatG: 7,
+      carbsG: 67,
+      note: 'Cook with milk',
+    });
+    await waitFor(() => {
+      expect(history.location.pathname).not.toBe('/nutrition/food');
+    });
+  });
+
+  it('deletes a food after a confirmation', async () => {
+    await renderAt('/nutrition/food?id=food-1');
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete food' }));
+    const dialog = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Delete' }));
+
+    await waitFor(() => {
+      expect(deleteFood).toHaveBeenCalledWith('food-1');
+    });
   });
 });

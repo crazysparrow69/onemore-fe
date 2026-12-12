@@ -3,10 +3,14 @@ export {
   useDay,
   useDayHistory,
   useDeleteEntry,
-  useDeleteSuggestion,
   useSaveEntry,
-  useSuggestions,
 } from '@/entities/nutrition/api/use-diary';
+export {
+  useDeleteFood,
+  useFood,
+  useFoods,
+  useSaveFood,
+} from '@/entities/nutrition/api/use-foods';
 export {
   useSetManualTarget,
   useTarget,
@@ -17,24 +21,39 @@ export {
   type AmountUnit,
   type Day,
   type DaySummary,
-  type EntrySource,
   type FoodEntry,
   type FoodEntryInput,
   MAX_AMOUNT,
   MAX_CALORIES,
   MAX_MACRO_G,
   MAX_NAME_LENGTH,
+  MIN_AMOUNT,
   type Meal,
   MEALS,
   type Nutrients,
-  type Suggestion,
 } from '@/entities/nutrition/model/diary';
+export {
+  baseAmountOf,
+  type Food,
+  type FoodInput,
+  MAX_NOTE_LENGTH,
+  MAX_PER_AMOUNT,
+  portionOfFood,
+} from '@/entities/nutrition/model/food';
+export {
+  entrySource,
+  foodSource,
+  type PortionSource,
+  totalsOf,
+} from '@/entities/nutrition/model/portion-totals';
 export { mealAt } from '@/entities/nutrition/model/meal';
 export {
   caloriesFromMacros,
   scaleNutrients,
 } from '@/entities/nutrition/model/nutrients';
 export {
+  defaultPer,
+  displayUnit,
   fromPortion,
   type Portion,
   PORTION_UNITS,

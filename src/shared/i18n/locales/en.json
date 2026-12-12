@@ -183,12 +183,13 @@
     "protein": "Enter protein between 0.8 and 3 g per kg",
     "fatShare": "Enter a whole number between 15 and 45",
     "foodName": "Name must be 1 to 200 characters",
-    "foodCalories": "Enter a whole number from 0 to 10,000",
+    "foodCalories": "Enter a number from 0 to 10,000",
     "foodMacro": "Enter a number from 0 to 1000",
     "foodAmount": "Enter an amount above 0",
     "code": "Enter the 6-digit code",
     "bioMax": "No more than 150 characters",
-    "nicknamePermanent": "The nickname cannot be removed, only changed"
+    "nicknamePermanent": "The nickname cannot be removed, only changed",
+    "foodNote": "A note can have up to 2000 characters"
   },
   "common": {
     "loading": "Loading",
@@ -699,6 +700,25 @@
       "added": "{{name}} added",
       "undo": "Undo"
     },
+    "food": {
+      "per": "Values are for",
+      "perBase": "Per {{amount}}: {{details}}",
+      "note": "Note",
+      "notePlaceholder": "Recipe, ingredients, where to buy…",
+      "showNote": "Show note",
+      "hideNote": "Hide note",
+      "edit": "Edit food",
+      "editTitle": "Food",
+      "editHint": "Diary entries stay as they are.",
+      "delete": "Delete food",
+      "deleteTitle": "Delete “{{name}}”? Diary entries stay.",
+      "nameTaken": "A food with this name already exists",
+      "notFound": "Food not found"
+    },
+    "portion": {
+      "eaten": "Amount eaten, {{unit}}",
+      "usual": "usual"
+    },
     "form": {
       "name": "Name",
       "meal": "Meal",
@@ -714,10 +734,8 @@
       "delete": "Delete entry",
       "deleteTitle": "Delete this entry?",
       "deleteConfirm": "Delete",
-      "forget": "Remove from suggestions",
-      "forgetTitle": "Remove “{{name}}” from suggestions? Diary entries stay.",
-      "forgetConfirm": "Remove",
-      "limitReached": "At most 100 entries per day"
+      "limitReached": "At most 100 entries per day",
+      "tooLarge": "Portion too large: over 10,000 kcal or 1000 g of a nutrient"
     },
     "edit": {
       "title": "Entry",
