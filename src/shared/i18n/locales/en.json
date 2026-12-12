@@ -705,8 +705,6 @@
       "perBase": "Per {{amount}}: {{details}}",
       "note": "Note",
       "notePlaceholder": "Recipe, ingredients, where to buy…",
-      "showNote": "Show note",
-      "hideNote": "Hide note",
       "edit": "Edit food",
       "editTitle": "Food",
       "editHint": "Diary entries stay as they are.",

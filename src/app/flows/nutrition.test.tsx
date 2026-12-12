@@ -276,7 +276,7 @@ describe('food diary', () => {
     fireEvent.click(
       await screen.findByRole('button', { name: 'Create “Soup”' }),
     );
-    fireEvent.change(await screen.findByLabelText('Values below are for, g'), {
+    fireEvent.change(await screen.findByLabelText('Values are for'), {
       target: { value: '250' },
     });
     fireEvent.change(await screen.findByLabelText('Calories, kcal'), {
