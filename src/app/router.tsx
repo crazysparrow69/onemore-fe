@@ -3,11 +3,11 @@ import {
   createRootRouteWithContext,
   createRoute,
   createRouter,
-  lazyRouteComponent,
   type RouterHistory,
 } from '@tanstack/react-router';
 import { RootLayout } from '@/app/layout/RootLayout';
 import { HomePage } from '@/app/routes/HomePage';
+import { lazyPage } from '@/app/routes/lazy-page';
 import { NotFoundPage } from '@/app/routes/NotFoundPage';
 import { PendingScreen } from '@/app/routes/PendingScreen';
 import { RouteErrorPage } from '@/app/routes/RouteErrorPage';
@@ -96,218 +96,152 @@ const profileRoute = createRoute({
   ...authed,
   path: '/profile',
   validateSearch: validateProfileSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/profile'),
-    'OwnProfilePage',
-  ),
+  component: lazyPage(() => import('@/features/profile'), 'OwnProfilePage'),
 });
 
 const userProfileRoute = createRoute({
   ...social,
   path: '/u/$nickname',
   validateSearch: validateProfileSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/profile'),
-    'UserProfilePage',
-  ),
+  component: lazyPage(() => import('@/features/profile'), 'UserProfilePage'),
 });
 
 const followersRoute = createRoute({
   ...social,
   path: '/u/$nickname/followers',
-  component: lazyRouteComponent(
-    () => import('@/features/people'),
-    'FollowersPage',
-  ),
+  component: lazyPage(() => import('@/features/people'), 'FollowersPage'),
 });
 
 const followingRoute = createRoute({
   ...social,
   path: '/u/$nickname/following',
-  component: lazyRouteComponent(
-    () => import('@/features/people'),
-    'FollowingPage',
-  ),
+  component: lazyPage(() => import('@/features/people'), 'FollowingPage'),
 });
 
 const userWorkoutRoute = createRoute({
   ...social,
   path: '/u/$nickname/workouts/$workoutId',
-  component: lazyRouteComponent(
-    () => import('@/features/posts'),
-    'UserWorkoutPage',
-  ),
+  component: lazyPage(() => import('@/features/posts'), 'UserWorkoutPage'),
 });
 
 const peopleRoute = createRoute({
   ...social,
   path: '/people',
   validateSearch: validatePeopleSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/people'),
-    'PeoplePage',
-  ),
+  component: lazyPage(() => import('@/features/people'), 'PeoplePage'),
 });
 
 const followRequestsRoute = createRoute({
   ...social,
   path: '/people/requests',
-  component: lazyRouteComponent(
-    () => import('@/features/people'),
-    'RequestsPage',
-  ),
+  component: lazyPage(() => import('@/features/people'), 'RequestsPage'),
 });
 
 const blockedRoute = createRoute({
   ...social,
   path: '/people/blocked',
-  component: lazyRouteComponent(
-    () => import('@/features/people'),
-    'BlockedPage',
-  ),
+  component: lazyPage(() => import('@/features/people'), 'BlockedPage'),
 });
 
 const postNewRoute = createRoute({
   ...social,
   path: '/posts/new',
   validateSearch: validateNewPostSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/posts'),
-    'PostNewPage',
-  ),
+  component: lazyPage(() => import('@/features/posts'), 'PostNewPage'),
 });
 
 const postRoute = createRoute({
   ...social,
   path: '/posts/$postId',
-  component: lazyRouteComponent(() => import('@/features/posts'), 'PostPage'),
+  component: lazyPage(() => import('@/features/posts'), 'PostPage'),
 });
 
 const postCommentsRoute = createRoute({
   ...social,
   path: '/posts/$postId/comments',
   validateSearch: validateCommentsSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/posts'),
-    'CommentsPage',
-  ),
+  component: lazyPage(() => import('@/features/posts'), 'CommentsPage'),
 });
 
 const postEditRoute = createRoute({
   ...social,
   path: '/posts/$postId/edit',
-  component: lazyRouteComponent(
-    () => import('@/features/posts'),
-    'PostEditPage',
-  ),
+  component: lazyPage(() => import('@/features/posts'), 'PostEditPage'),
 });
 
 const postWorkoutRoute = createRoute({
   ...social,
   path: '/posts/$postId/workout',
-  component: lazyRouteComponent(
-    () => import('@/features/posts'),
-    'PostWorkoutPage',
-  ),
+  component: lazyPage(() => import('@/features/posts'), 'PostWorkoutPage'),
 });
 
 const profileEditRoute = createRoute({
   ...authed,
   path: '/profile/edit',
-  component: lazyRouteComponent(
-    () => import('@/features/account'),
-    'ProfileEditPage',
-  ),
+  component: lazyPage(() => import('@/features/account'), 'ProfileEditPage'),
 });
 
 const settingsRoute = createRoute({
   ...authed,
   path: '/settings',
-  component: lazyRouteComponent(
-    () => import('@/features/account'),
-    'SettingsPage',
-  ),
+  component: lazyPage(() => import('@/features/account'), 'SettingsPage'),
 });
 
 const deleteAccountRoute = createRoute({
   ...authed,
   path: '/settings/delete-account',
-  component: lazyRouteComponent(
-    () => import('@/features/account'),
-    'DeleteAccountPage',
-  ),
+  component: lazyPage(() => import('@/features/account'), 'DeleteAccountPage'),
 });
 
 const bodyRoute = createRoute({
   ...authed,
   path: '/body',
-  component: lazyRouteComponent(() => import('@/features/body'), 'BodyPage'),
+  component: lazyPage(() => import('@/features/body'), 'BodyPage'),
 });
 
 const bodySetupRoute = createRoute({
   ...authed,
   path: '/body/setup',
-  component: lazyRouteComponent(
-    () => import('@/features/body'),
-    'BodySetupPage',
-  ),
+  component: lazyPage(() => import('@/features/body'), 'BodySetupPage'),
 });
 
 const bodyEditRoute = createRoute({
   ...authed,
   path: '/body/edit',
-  component: lazyRouteComponent(
-    () => import('@/features/body'),
-    'BodyEditPage',
-  ),
+  component: lazyPage(() => import('@/features/body'), 'BodyEditPage'),
 });
 
 const goalEditRoute = createRoute({
   ...authed,
   path: '/body/goal',
-  component: lazyRouteComponent(
-    () => import('@/features/body'),
-    'GoalEditPage',
-  ),
+  component: lazyPage(() => import('@/features/body'), 'GoalEditPage'),
 });
 
 const weightRoute = createRoute({
   ...authed,
   path: '/weight',
-  component: lazyRouteComponent(
-    () => import('@/features/body'),
-    'WeightLogPage',
-  ),
+  component: lazyPage(() => import('@/features/body'), 'WeightLogPage'),
 });
 
 const nutritionRoute = createRoute({
   ...authed,
   path: '/nutrition',
   validateSearch: validateDiarySearch,
-  component: lazyRouteComponent(
-    () => import('@/features/nutrition'),
-    'DiaryPage',
-  ),
+  component: lazyPage(() => import('@/features/nutrition'), 'DiaryPage'),
 });
 
 const nutritionAddRoute = createRoute({
   ...authed,
   path: '/nutrition/add',
   validateSearch: validateAddFoodSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/nutrition'),
-    'AddFoodPage',
-  ),
+  component: lazyPage(() => import('@/features/nutrition'), 'AddFoodPage'),
 });
 
 const nutritionEditRoute = createRoute({
   ...authed,
   path: '/nutrition/edit',
   validateSearch: validateEditFoodSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/nutrition'),
-    'EditFoodPage',
-  ),
+  component: lazyPage(() => import('@/features/nutrition'), 'EditFoodPage'),
 });
 
 const onboardingRoute = createRoute({
@@ -318,27 +252,21 @@ const onboardingRoute = createRoute({
     await requireNotOnboarded(context.queryClient);
   },
   validateSearch: validateOnboardingSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/onboarding'),
-    'OnboardingPage',
-  ),
+  component: lazyPage(() => import('@/features/onboarding'), 'OnboardingPage'),
 });
 
 const exercisesRoute = createRoute({
   ...authed,
   path: '/exercises',
   validateSearch: validateCatalogSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/exercises'),
-    'ExerciseListPage',
-  ),
+  component: lazyPage(() => import('@/features/exercises'), 'ExerciseListPage'),
 });
 
 const exerciseNewRoute = createRoute({
   ...authed,
   path: '/exercises/new',
   validateSearch: validateNewExerciseSearch,
-  component: lazyRouteComponent(
+  component: lazyPage(
     () => import('@/features/exercises'),
     'ExerciseCreatePage',
   ),
@@ -347,35 +275,26 @@ const exerciseNewRoute = createRoute({
 const exerciseEditRoute = createRoute({
   ...authed,
   path: '/exercises/$exerciseId/edit',
-  component: lazyRouteComponent(
-    () => import('@/features/exercises'),
-    'ExerciseEditPage',
-  ),
+  component: lazyPage(() => import('@/features/exercises'), 'ExerciseEditPage'),
 });
 
 const exerciseRoute = createRoute({
   ...authed,
   path: '/exercises/$exerciseId',
-  component: lazyRouteComponent(
-    () => import('@/features/exercises'),
-    'ExercisePage',
-  ),
+  component: lazyPage(() => import('@/features/exercises'), 'ExercisePage'),
 });
 
 const workoutRoute = createRoute({
   ...authed,
   path: '/workout',
-  component: lazyRouteComponent(
-    () => import('@/features/workouts'),
-    'ActiveWorkoutPage',
-  ),
+  component: lazyPage(() => import('@/features/workouts'), 'ActiveWorkoutPage'),
 });
 
 const workoutAddRoute = createRoute({
   ...authed,
   path: '/workout/add',
   validateSearch: validateCatalogSearch,
-  component: lazyRouteComponent(
+  component: lazyPage(
     () => import('@/features/workouts'),
     'ExercisePickerPage',
   ),
@@ -384,35 +303,26 @@ const workoutAddRoute = createRoute({
 const workoutFinishRoute = createRoute({
   ...authed,
   path: '/workout/finish',
-  component: lazyRouteComponent(
-    () => import('@/features/workouts'),
-    'FinishWorkoutPage',
-  ),
+  component: lazyPage(() => import('@/features/workouts'), 'FinishWorkoutPage'),
 });
 
 const trainingRoute = createRoute({
   ...authed,
   path: '/training',
-  component: lazyRouteComponent(
-    () => import('@/features/workouts'),
-    'TrainingPage',
-  ),
+  component: lazyPage(() => import('@/features/workouts'), 'TrainingPage'),
 });
 
 const programsNewRoute = createRoute({
   ...authed,
   path: '/programs/new',
-  component: lazyRouteComponent(
-    () => import('@/features/templates'),
-    'TemplateNewPage',
-  ),
+  component: lazyPage(() => import('@/features/templates'), 'TemplateNewPage'),
 });
 
 const programsAddRoute = createRoute({
   ...authed,
   path: '/programs/add',
   validateSearch: validateCatalogSearch,
-  component: lazyRouteComponent(
+  component: lazyPage(
     () => import('@/features/templates'),
     'TemplateExercisePickerPage',
   ),
@@ -421,25 +331,19 @@ const programsAddRoute = createRoute({
 const programEditRoute = createRoute({
   ...authed,
   path: '/programs/$programId/edit',
-  component: lazyRouteComponent(
-    () => import('@/features/templates'),
-    'TemplateEditPage',
-  ),
+  component: lazyPage(() => import('@/features/templates'), 'TemplateEditPage'),
 });
 
 const programRoute = createRoute({
   ...authed,
   path: '/programs/$programId',
-  component: lazyRouteComponent(
-    () => import('@/features/templates'),
-    'TemplatePage',
-  ),
+  component: lazyPage(() => import('@/features/templates'), 'TemplatePage'),
 });
 
 const workoutDetailsRoute = createRoute({
   ...authed,
   path: '/workouts/$workoutId',
-  component: lazyRouteComponent(
+  component: lazyPage(
     () => import('@/features/workouts'),
     'WorkoutDetailsPage',
   ),
@@ -448,132 +352,96 @@ const workoutDetailsRoute = createRoute({
 const socialBlockedRoute = createRoute({
   ...authed,
   path: '/social-blocked',
-  component: lazyRouteComponent(
-    () => import('@/features/account'),
-    'SocialBlockedPage',
-  ),
+  component: lazyPage(() => import('@/features/account'), 'SocialBlockedPage'),
 });
 
 const adminRoute = createRoute({
   ...admin,
   path: '/admin',
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'AdminHomePage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'AdminHomePage'),
 });
 
 const adminReportsRoute = createRoute({
   ...admin,
   path: '/admin/reports',
   validateSearch: validateReportsSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'ReportsPage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'ReportsPage'),
 });
 
 const adminUsersRoute = createRoute({
   ...admin,
   path: '/admin/users',
   validateSearch: validateUsersSearch,
-  component: lazyRouteComponent(() => import('@/features/admin'), 'UsersPage'),
+  component: lazyPage(() => import('@/features/admin'), 'UsersPage'),
 });
 
 const adminUserRoute = createRoute({
   ...admin,
   path: '/admin/users/$userId',
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'UserDetailsPage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'UserDetailsPage'),
 });
 
 const adminPostRoute = createRoute({
   ...admin,
   path: '/admin/posts/$postId',
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'AdminPostPage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'AdminPostPage'),
 });
 
 const adminCatalogRoute = createRoute({
   ...admin,
   path: '/admin/exercises',
   validateSearch: validateAdminCatalogSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'CatalogPage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'CatalogPage'),
 });
 
 const adminExerciseNewRoute = createRoute({
   ...admin,
   path: '/admin/exercises/new',
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'CatalogNewPage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'CatalogNewPage'),
 });
 
 const adminExerciseRoute = createRoute({
   ...admin,
   path: '/admin/exercises/$exerciseId',
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'CatalogEditPage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'CatalogEditPage'),
 });
 
 const adminActionsRoute = createRoute({
   ...admin,
   path: '/admin/actions',
-  component: lazyRouteComponent(
-    () => import('@/features/admin'),
-    'ActionsPage',
-  ),
+  component: lazyPage(() => import('@/features/admin'), 'ActionsPage'),
 });
 
 const signInRoute = createRoute({
   ...guest,
   path: '/sign-in',
-  component: lazyRouteComponent(() => import('@/features/auth'), 'SignInPage'),
+  component: lazyPage(() => import('@/features/auth'), 'SignInPage'),
 });
 
 const signUpRoute = createRoute({
   ...guest,
   path: '/sign-up',
-  component: lazyRouteComponent(() => import('@/features/auth'), 'SignUpPage'),
+  component: lazyPage(() => import('@/features/auth'), 'SignUpPage'),
 });
 
 const verifyEmailRoute = createRoute({
   ...guest,
   path: '/verify-email',
   validateSearch: validateEmailSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/auth'),
-    'VerifyEmailPage',
-  ),
+  component: lazyPage(() => import('@/features/auth'), 'VerifyEmailPage'),
 });
 
 const forgotPasswordRoute = createRoute({
   ...guest,
   path: '/forgot-password',
-  component: lazyRouteComponent(
-    () => import('@/features/auth'),
-    'ForgotPasswordPage',
-  ),
+  component: lazyPage(() => import('@/features/auth'), 'ForgotPasswordPage'),
 });
 
 const resetPasswordRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/reset-password',
   validateSearch: validateEmailSearch,
-  component: lazyRouteComponent(
-    () => import('@/features/auth'),
-    'ResetPasswordPage',
-  ),
+  component: lazyPage(() => import('@/features/auth'), 'ResetPasswordPage'),
 });
 
 const callbackRoute = createRoute({

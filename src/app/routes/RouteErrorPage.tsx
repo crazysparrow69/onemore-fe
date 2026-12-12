@@ -1,12 +1,17 @@
 import { useRouter, type ErrorComponentProps } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { isChunkLoadError, reloadApp } from '@/app/pwa/chunk-reload';
 import { Button, Text } from '@/shared/ui';
 
-export function RouteErrorPage({ reset }: ErrorComponentProps) {
+export function RouteErrorPage({ error, reset }: ErrorComponentProps) {
   const { t } = useTranslation();
   const router = useRouter();
 
   const handleRetry = () => {
+    if (isChunkLoadError(error)) {
+      reloadApp();
+      return;
+    }
     reset();
     void router.invalidate();
   };
