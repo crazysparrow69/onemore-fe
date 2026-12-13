@@ -1,4 +1,3 @@
-import { Link } from '@tanstack/react-router';
 import type { ChangeEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useUpdateCurrentUser } from '@/features/account/api/use-update-current-user';
@@ -9,7 +8,7 @@ import {
   WORKOUTS_VISIBILITIES,
 } from '@/entities/user';
 import { toast } from '@/shared/lib';
-import { Button, SegmentedControl, SelectField, Text } from '@/shared/ui';
+import { SegmentedControl, SelectField, Text } from '@/shared/ui';
 
 function PrivacySettings({ user }: { user: CurrentUser }) {
   const { t } = useTranslation();
@@ -70,12 +69,6 @@ function PrivacySettings({ user }: { user: CurrentUser }) {
           </option>
         ))}
       </SelectField>
-      <Button asChild variant="secondary">
-        <Link to="/people/requests">{t('people.requests')}</Link>
-      </Button>
-      <Button asChild variant="secondary">
-        <Link to="/people/blocked">{t('people.blocked')}</Link>
-      </Button>
     </section>
   );
 }

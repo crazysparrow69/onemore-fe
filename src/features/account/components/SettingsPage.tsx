@@ -18,43 +18,51 @@ function SettingsPage() {
         <>
           <SettingsForm user={user} />
           <PrivacySettings user={user} />
-          {user.role === 'admin' ? (
+          <div className="flex flex-col gap-4">
             <Button asChild variant="secondary" fullWidth>
-              <Link to="/admin">{t('settings.adminPanel')}</Link>
+              <Link to="/people/requests">{t('people.requests')}</Link>
             </Button>
-          ) : null}
-          <Button
-            type="button"
-            variant="secondary"
-            fullWidth
-            loading={requestReset.isPending}
-            onClick={() => {
-              requestReset.mutate(user.email);
-            }}
-          >
-            {t('settings.changePassword')}
-          </Button>
-          <Button
-            type="button"
-            variant="destructive"
-            fullWidth
-            loading={signOut.isPending}
-            onClick={() => {
-              signOut.mutate();
-            }}
-          >
-            {t('settings.signOut')}
-          </Button>
-          <Button
-            type="button"
-            variant="danger"
-            fullWidth
-            onClick={() => {
-              void navigate({ to: '/settings/delete-account' });
-            }}
-          >
-            {t('settings.deleteAccount')}
-          </Button>
+            <Button asChild variant="secondary" fullWidth>
+              <Link to="/people/blocked">{t('people.blocked')}</Link>
+            </Button>
+            {user.role === 'admin' ? (
+              <Button asChild variant="secondary" fullWidth>
+                <Link to="/admin">{t('settings.adminPanel')}</Link>
+              </Button>
+            ) : null}
+            <Button
+              type="button"
+              variant="secondary"
+              fullWidth
+              loading={requestReset.isPending}
+              onClick={() => {
+                requestReset.mutate(user.email);
+              }}
+            >
+              {t('settings.changePassword')}
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              fullWidth
+              loading={signOut.isPending}
+              onClick={() => {
+                signOut.mutate();
+              }}
+            >
+              {t('settings.signOut')}
+            </Button>
+            <Button
+              type="button"
+              variant="danger"
+              fullWidth
+              onClick={() => {
+                void navigate({ to: '/settings/delete-account' });
+              }}
+            >
+              {t('settings.deleteAccount')}
+            </Button>
+          </div>
         </>
       )}
     </AccountScreen>
