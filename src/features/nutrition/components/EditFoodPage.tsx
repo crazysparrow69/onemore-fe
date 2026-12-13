@@ -51,6 +51,7 @@ function EntryEditor({
           localDate: entry.localDate,
           meal: result.meal,
           foodId: entry.foodId,
+          catalogFoodId: entry.catalogFoodId,
           amount: result.amount,
         },
         source: entrySource(entry),
@@ -86,6 +87,16 @@ function EntryEditor({
           <Button asChild variant="ghost" fullWidth>
             <Link to="/nutrition/food" search={{ id: entry.foodId }}>
               {t('nutrition.food.edit')}
+            </Link>
+          </Button>
+        ) : null}
+        {entry.catalogFoodId ? (
+          <Button asChild variant="ghost" fullWidth>
+            <Link
+              to="/nutrition/food"
+              search={{ id: entry.catalogFoodId, source: 'catalog' }}
+            >
+              {t('nutrition.food.view')}
             </Link>
           </Button>
         ) : null}

@@ -19,6 +19,7 @@ function entry(id: string, overrides: Partial<FoodEntry> = {}): FoodEntry {
     fatG: 0.4,
     carbsG: 44.2,
     foodId: null,
+    catalogFoodId: null,
     createdAt: '2026-11-28T12:00:00.000Z',
     ...overrides,
   };

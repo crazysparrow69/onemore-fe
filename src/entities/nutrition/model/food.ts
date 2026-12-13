@@ -16,8 +16,12 @@ const baseSchema = z.object({
   carbsG: z.number().nullable(),
 });
 
+export const FOOD_KINDS = ['user', 'catalog'] as const;
+
 export const foodSchema = z.object({
   id: z.string(),
+  kind: z.enum(FOOD_KINDS),
+  catalogFoodId: z.string().nullable(),
   name: z.string(),
   unit: z.enum(AMOUNT_UNITS),
   base: baseSchema,
@@ -25,11 +29,16 @@ export const foodSchema = z.object({
   usualAmount: z.number().nullable(),
   recentAmounts: z.array(z.number()),
   useCount: z.number(),
-  lastUsedAt: z.string(),
+  lastUsedAt: z.string().nullable(),
 });
 
 export const foodListSchema = z.object({
   items: z.array(foodSchema),
+});
+
+export const myFoodListSchema = z.object({
+  items: z.array(foodSchema),
+  total: z.number(),
 });
 
 export type Food = z.infer<typeof foodSchema>;
@@ -39,6 +48,22 @@ export interface FoodInput extends Nutrients {
   unit: AmountUnit;
   perAmount: number | null;
   note: string | null;
+  basedOnCatalogFoodId?: string | null;
+}
+
+export interface FoodRef {
+  foodId: string | null;
+  catalogFoodId: string | null;
+}
+
+export function isCatalogFood(food: Food): boolean {
+  return food.kind === 'catalog';
+}
+
+export function foodRef(food: Food): FoodRef {
+  return isCatalogFood(food)
+    ? { foodId: null, catalogFoodId: food.id }
+    : { foodId: food.id, catalogFoodId: null };
 }
 
 export function baseAmountOf(unit: AmountUnit): number {

@@ -6,9 +6,11 @@ export {
   useSaveEntry,
 } from '@/entities/nutrition/api/use-diary';
 export {
+  useCatalogFood,
   useDeleteFood,
   useFood,
   useFoods,
+  useMyFoods,
   useSaveFood,
 } from '@/entities/nutrition/api/use-foods';
 export {
@@ -36,6 +38,8 @@ export {
   baseAmountOf,
   type Food,
   type FoodInput,
+  foodRef,
+  isCatalogFood,
   MAX_NOTE_LENGTH,
   MAX_PER_AMOUNT,
   portionOfFood,

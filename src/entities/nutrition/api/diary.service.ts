@@ -7,6 +7,7 @@ import {
   type FoodEntry,
   type FoodEntryInput,
 } from '@/entities/nutrition/model/diary';
+import type { CatalogLocale } from '@/entities/nutrition/model/locale';
 import { api } from '@/entities/user';
 import { type ApiClient, parseResponse, resourcePath } from '@/shared/api';
 
@@ -35,6 +36,7 @@ export async function fetchDaySummaries(
 export async function saveEntry(
   id: string,
   input: FoodEntryInput,
+  locale: CatalogLocale,
   client: ApiClient = api,
 ): Promise<FoodEntry> {
   return parseResponse(
@@ -42,6 +44,8 @@ export async function saveEntry(
     await client.put(resourcePath('/nutrition/entries', id), {
       ...input,
       foodId: input.foodId ?? undefined,
+      catalogFoodId: input.catalogFoodId ?? undefined,
+      locale,
     }),
   );
 }

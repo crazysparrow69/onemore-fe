@@ -7,7 +7,11 @@ export const nutritionKeys = {
   histories: () => [...nutritionKeys.all, 'history'] as const,
   history: (today: string) => [...nutritionKeys.histories(), today] as const,
   foods: () => [...nutritionKeys.all, 'food'] as const,
-  foodSearch: (query: string) =>
-    [...nutritionKeys.foods(), 'search', query] as const,
+  foodSearch: (query: string, locale: string) =>
+    [...nutritionKeys.foods(), 'search', locale, query] as const,
+  myFoods: (query: string) =>
+    [...nutritionKeys.foods(), 'mine', query] as const,
+  catalogFood: (id: string, locale: string) =>
+    [...nutritionKeys.foods(), 'catalog', locale, id] as const,
   food: (id: string) => [...nutritionKeys.foods(), id] as const,
 };

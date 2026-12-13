@@ -2,7 +2,9 @@ import { getRouteApi, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  foodRef,
   foodSource,
+  isCatalogFood,
   mealAt,
   portionOfFood,
   useDeleteEntry,
@@ -59,7 +61,7 @@ function AddFoodPage() {
         input: {
           localDate: date,
           meal: result.meal,
-          foodId: food.id,
+          ...foodRef(food),
           amount: result.amount,
         },
         source: foodSource(food),
@@ -84,7 +86,7 @@ function AddFoodPage() {
         input: {
           localDate: date,
           meal: result.meal,
-          foodId: food.id,
+          ...foodRef(food),
           amount: result.amount,
         },
         source: foodSource(food),
@@ -103,7 +105,7 @@ function AddFoodPage() {
         input: {
           localDate: date,
           meal,
-          foodId: food.id,
+          ...foodRef(food),
           amount: portionOfFood(food),
         },
         source: foodSource(food),
@@ -193,8 +195,16 @@ function AddFoodPage() {
           }}
         >
           <Button asChild variant="ghost" fullWidth>
-            <Link to="/nutrition/food" search={{ id: picked.food.id }}>
-              {t('nutrition.food.edit')}
+            <Link
+              to="/nutrition/food"
+              search={{
+                id: picked.food.id,
+                source: isCatalogFood(picked.food) ? 'catalog' : undefined,
+              }}
+            >
+              {isCatalogFood(picked.food)
+                ? t('nutrition.food.changeValues')
+                : t('nutrition.food.edit')}
             </Link>
           </Button>
         </PortionForm>

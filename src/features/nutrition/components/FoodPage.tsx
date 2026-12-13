@@ -1,7 +1,8 @@
-import { getRouteApi, Link } from '@tanstack/react-router';
+import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  useCatalogFood,
   useDeleteFood,
   useFood,
   useSaveFood,
@@ -14,9 +15,11 @@ import {
   editFoodValues,
   type FoodFormResult,
 } from '@/features/nutrition/model/food-form';
+import { baseCaption } from '@/features/nutrition/model/food-labels';
 import { saveErrorMessage } from '@/features/nutrition/model/save-error';
-import { toast, useGoBack } from '@/shared/lib';
+import { toast, useGoBack, uuidV7 } from '@/shared/lib';
 import {
+  Badge,
   Button,
   ConfirmSheet,
   ErrorState,
@@ -101,12 +104,88 @@ function FoodEditor({
   );
 }
 
+function CatalogFoodView({ food, units }: { food: Food; units: Units }) {
+  const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
+  const save = useSaveFood();
+  const [copyId] = useState(uuidV7);
+  const [changing, setChanging] = useState(false);
+
+  function submit(result: FoodFormResult): void {
+    save.mutate(
+      {
+        id: copyId,
+        input: { ...result.food, basedOnCatalogFoodId: food.id },
+      },
+      {
+        onSuccess: () => {
+          toast.success(t('nutrition.food.copied'));
+          void navigate({
+            to: '/nutrition/food',
+            search: { id: copyId },
+            replace: true,
+          });
+        },
+        onError: (error) => {
+          toast.error(saveErrorMessage(t, error));
+        },
+      },
+    );
+  }
+
+  if (changing) {
+    return (
+      <FoodForm
+        mode="edit"
+        defaults={editFoodValues(food, 'breakfast', units)}
+        units={units}
+        requireChange
+        submitLabel={t('nutrition.food.createCopy')}
+        pending={save.isPending}
+        onSubmit={submit}
+      >
+        <Text size="sm" tone="muted" className="text-center">
+          {t('nutrition.food.copyHint')}
+        </Text>
+      </FoodForm>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-2">
+        <Text as="h2" size="lg" weight="semibold" className="min-w-0 truncate">
+          {food.name}
+        </Text>
+        <Badge>{t('nutrition.food.standard')}</Badge>
+      </div>
+      <Text tone="muted">{baseCaption(food, units, t, i18n.language)}</Text>
+      <Text size="sm" tone="muted">
+        {t('nutrition.food.standardHint')}
+      </Text>
+      <Button
+        type="button"
+        fullWidth
+        onClick={() => {
+          setChanging(true);
+        }}
+      >
+        {t('nutrition.food.changeValues')}
+      </Button>
+    </div>
+  );
+}
+
 function FoodPage() {
   const { t } = useTranslation();
   const search = route.useSearch();
   const user = useCurrentUser();
   const goBack = useGoBack();
-  const food = useFood(search.id);
+  const catalog = search.source === 'catalog';
+  const ownFood = useFood(catalog ? undefined : search.id);
+  const catalogFood = useCatalogFood(catalog ? search.id : undefined);
+  const food = catalog ? catalogFood : ownFood;
+  const units = user.data?.units ?? 'kg';
 
   return (
     <NutritionScreen title={t('nutrition.food.editTitle')} onBack={goBack}>
@@ -120,12 +199,11 @@ function FoodPage() {
           }}
         />
       ) : null}
-      {food.data ? (
-        <FoodEditor
-          food={food.data}
-          units={user.data?.units ?? 'kg'}
-          onDone={goBack}
-        />
+      {food.data && catalog ? (
+        <CatalogFoodView food={food.data} units={units} />
+      ) : null}
+      {food.data && !catalog ? (
+        <FoodEditor food={food.data} units={units} onDone={goBack} />
       ) : null}
       {search.id === undefined ? (
         <NotFoundState message={t('nutrition.food.notFound')}>

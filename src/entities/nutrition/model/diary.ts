@@ -25,6 +25,7 @@ export const foodEntrySchema = z.object({
   meal: z.enum(MEALS),
   name: z.string(),
   foodId: z.string().nullable(),
+  catalogFoodId: z.string().nullable(),
   amount: z.number(),
   unit: z.enum(AMOUNT_UNITS),
   ...nutrients,
@@ -73,5 +74,6 @@ export interface FoodEntryInput {
   localDate: string;
   meal: Meal;
   foodId: string | null;
+  catalogFoodId: string | null;
   amount: number;
 }

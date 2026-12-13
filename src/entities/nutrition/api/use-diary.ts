@@ -12,6 +12,7 @@ import {
   saveEntry,
 } from '@/entities/nutrition/api/diary.service';
 import { nutritionKeys } from '@/entities/nutrition/api/nutrition.keys';
+import { useCatalogLocale } from '@/entities/nutrition/api/use-catalog-locale';
 import { withEntry, withoutEntry } from '@/entities/nutrition/model/day-totals';
 import {
   historyWindow,
@@ -69,6 +70,7 @@ function pendingEntry({ id, input, source }: EntryWrite, day: Day): FoodEntry {
     meal: input.meal,
     name: source.name,
     foodId: source.foodId,
+    catalogFoodId: source.catalogFoodId,
     unit: source.unit,
     amount: input.amount,
     ...totalsOf(source, input.amount),
@@ -111,9 +113,10 @@ export function useDay(date: string) {
 
 export function useSaveEntry() {
   const queryClient = useQueryClient();
+  const locale = useCatalogLocale();
 
   return useMutation({
-    mutationFn: ({ id, input }: EntryWrite) => saveEntry(id, input),
+    mutationFn: ({ id, input }: EntryWrite) => saveEntry(id, input, locale),
     onMutate: (write) =>
       changeDay(queryClient, write.input.localDate, (day) =>
         withEntry(day, pendingEntry(write, day)),

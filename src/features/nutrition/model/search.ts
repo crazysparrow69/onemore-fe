@@ -29,12 +29,16 @@ function parseId(value: unknown): string | undefined {
 
 export interface FoodPageSearch {
   id?: string;
+  source?: 'catalog';
 }
 
 export function validateFoodSearch(
   search: Record<string, unknown>,
 ): FoodPageSearch {
-  return { id: parseId(search.id) };
+  return {
+    id: parseId(search.id),
+    source: search.source === 'catalog' ? 'catalog' : undefined,
+  };
 }
 
 export function validateDiarySearch(

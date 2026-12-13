@@ -9,6 +9,8 @@ import {
 
 const chicken: Food = {
   id: 'food-1',
+  kind: 'user',
+  catalogFoodId: null,
   name: 'Chicken',
   unit: 'g',
   base: { caloriesKcal: 166.67, proteinG: 16.67, fatG: null, carbsG: 6.94 },
@@ -33,6 +35,7 @@ const entry: FoodEntry = {
   meal: 'lunch',
   name: 'Chicken',
   foodId: 'food-1',
+  catalogFoodId: null,
   amount: 180,
   unit: 'g',
   caloriesKcal: 300,

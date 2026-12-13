@@ -252,6 +252,12 @@ const nutritionFoodRoute = createRoute({
   component: lazyPage(() => import('@/features/nutrition'), 'FoodPage'),
 });
 
+const nutritionFoodsRoute = createRoute({
+  ...authed,
+  path: '/nutrition/foods',
+  component: lazyPage(() => import('@/features/nutrition'), 'MyFoodsPage'),
+});
+
 const onboardingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/onboarding',
@@ -487,6 +493,7 @@ const routeTree = rootRoute.addChildren([
   nutritionAddRoute,
   nutritionEditRoute,
   nutritionFoodRoute,
+  nutritionFoodsRoute,
   onboardingRoute,
   exercisesRoute,
   exerciseNewRoute,

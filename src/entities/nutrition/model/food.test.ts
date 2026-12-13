@@ -7,6 +7,8 @@ import {
 
 const food: Food = {
   id: 'food-1',
+  kind: 'user',
+  catalogFoodId: null,
   name: 'Oatmeal',
   unit: 'g',
   base: { caloriesKcal: 350, proteinG: 12, fatG: 7, carbsG: 60 },

@@ -14,6 +14,8 @@ function values(overrides: Partial<FoodFormValues>): FoodFormValues {
 
 const chicken: Food = {
   id: 'food-1',
+  kind: 'user',
+  catalogFoodId: null,
   name: 'Chicken',
   unit: 'g',
   base: { caloriesKcal: 166.67, proteinG: 16.67, fatG: null, carbsG: 6.94 },

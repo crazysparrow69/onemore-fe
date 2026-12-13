@@ -711,7 +711,14 @@
       "delete": "Delete food",
       "deleteTitle": "Delete “{{name}}”? Diary entries stay.",
       "nameTaken": "A food with this name already exists",
-      "notFound": "Food not found"
+      "notFound": "Food not found",
+      "standard": "Standard",
+      "standardHint": "This is a standard food, its values cannot be changed. If you need other values, create your own copy.",
+      "changeValues": "Change values",
+      "createCopy": "Create my copy",
+      "copyHint": "The standard food stays as it is and you get your own. Diary entries stay as they are.",
+      "copied": "Your copy was created",
+      "view": "About this food"
     },
     "portion": {
       "eaten": "Amount eaten, {{unit}}",
@@ -742,6 +749,11 @@
     },
     "home": {
       "title": "Nutrition today"
+    },
+    "myFoods": {
+      "title": "My foods",
+      "open": "My foods",
+      "empty": "You have no foods yet. They appear when you create a food or change the values of a standard one."
     }
   },
   "onboarding": {

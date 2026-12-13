@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -63,24 +64,29 @@ function FoodSearch({
         maxLength={100}
       />
 
-      {canCreate ? (
-        <Button
-          type="button"
-          variant="row"
-          size="row"
-          className="gap-3 text-primary"
-          onClick={() => {
-            onCreate(name);
-          }}
-        >
-          <Plus className="size-5" aria-hidden />
-          <span className="min-w-0 truncate">
-            {name === ''
-              ? t('nutrition.add.newFood')
-              : t('nutrition.add.create', { name })}
-          </span>
+      <div className="flex items-center gap-2">
+        {canCreate ? (
+          <Button
+            type="button"
+            variant="row"
+            size="row"
+            className="mr-0 w-auto min-w-0 flex-1 gap-3 text-primary"
+            onClick={() => {
+              onCreate(name);
+            }}
+          >
+            <Plus className="size-5" aria-hidden />
+            <span className="min-w-0 truncate">
+              {name === ''
+                ? t('nutrition.add.newFood')
+                : t('nutrition.add.create', { name })}
+            </span>
+          </Button>
+        ) : null}
+        <Button asChild variant="secondary" size="sm" className="ml-auto">
+          <Link to="/nutrition/foods">{t('nutrition.myFoods.open')}</Link>
         </Button>
-      ) : null}
+      </div>
 
       {foods.isPending ? (
         <div className="flex flex-col gap-3 py-2" aria-hidden>

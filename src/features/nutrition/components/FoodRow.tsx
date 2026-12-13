@@ -2,13 +2,14 @@ import { Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
   foodSource,
+  isCatalogFood,
   portionOfFood,
   totalsOf,
   type Food,
 } from '@/entities/nutrition';
 import type { Units } from '@/entities/user';
 import { foodDetails, kcalLabel } from '@/features/nutrition/model/food-labels';
-import { Button, IconButton, Text } from '@/shared/ui';
+import { Badge, Button, IconButton, Text } from '@/shared/ui';
 
 function FoodRow({
   food,
@@ -47,9 +48,16 @@ function FoodRow({
           onPick(food);
         }}
       >
-        <Text as="span" className="max-w-full truncate">
-          {food.name}
-        </Text>
+        <span className="flex max-w-full items-center gap-2">
+          <Text as="span" className="truncate">
+            {food.name}
+          </Text>
+          {isCatalogFood(food) ? (
+            <Badge className="px-2 py-0.5 text-xs">
+              {t('nutrition.food.standard')}
+            </Badge>
+          ) : null}
+        </span>
         <Text as="span" size="sm" tone="muted" className="max-w-full truncate">
           {details}
         </Text>

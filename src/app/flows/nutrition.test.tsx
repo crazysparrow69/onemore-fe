@@ -19,7 +19,9 @@ import {
 } from '@/entities/nutrition/api/diary.service';
 import {
   deleteFood,
+  fetchCatalogFood,
   fetchFood,
+  fetchMyFoods,
   saveFood,
   searchFoods,
 } from '@/entities/nutrition/api/foods.service';
@@ -57,6 +59,8 @@ vi.mock('@/entities/nutrition/api/diary.service', () => ({
 
 vi.mock('@/entities/nutrition/api/foods.service', () => ({
   searchFoods: vi.fn(),
+  fetchMyFoods: vi.fn(),
+  fetchCatalogFood: vi.fn(),
   fetchFood: vi.fn(),
   saveFood: vi.fn(),
   deleteFood: vi.fn(),
@@ -99,6 +103,7 @@ const rice: FoodEntry = {
   meal: 'lunch',
   name: 'Rice',
   foodId: null,
+  catalogFoodId: null,
   amount: 150,
   unit: 'g',
   caloriesKcal: 400,
@@ -110,6 +115,8 @@ const rice: FoodEntry = {
 
 const oatmeal: Food = {
   id: 'food-1',
+  kind: 'user',
+  catalogFoodId: null,
   name: 'Oatmeal',
   unit: 'g',
   base: { caloriesKcal: 380, proteinG: 13, fatG: 7, carbsG: 67 },
@@ -118,6 +125,20 @@ const oatmeal: Food = {
   recentAmounts: [60, 80, 60],
   useCount: 5,
   lastUsedAt: '2026-11-27T07:00:00.000Z',
+};
+
+const banana: Food = {
+  ...oatmeal,
+  id: 'catalog-1',
+  kind: 'catalog',
+  name: 'Banana',
+  unit: 'pcs',
+  base: { caloriesKcal: 105, proteinG: 1.3, fatG: 0.4, carbsG: 27 },
+  note: null,
+  usualAmount: 1,
+  recentAmounts: [],
+  useCount: 0,
+  lastUsedAt: null,
 };
 
 const eggs: Food = {
@@ -166,6 +187,8 @@ describe('food diary', () => {
     vi.mocked(saveFood).mockImplementation((id, input) =>
       Promise.resolve({
         id,
+        kind: 'user',
+        catalogFoodId: input.basedOnCatalogFoodId ?? null,
         name: input.name,
         unit: input.unit,
         base: {
@@ -189,6 +212,7 @@ describe('food diary', () => {
         localDate: input.localDate,
         meal: input.meal,
         foodId: input.foodId,
+        catalogFoodId: input.catalogFoodId,
         amount: input.amount,
         createdAt: '2026-11-28T12:00:00.000Z',
       }),
@@ -298,12 +322,17 @@ describe('food diary', () => {
       note: null,
     });
     const [foodId] = vi.mocked(saveFood).mock.calls[0] ?? [];
-    expect(saveEntry).toHaveBeenCalledWith(expect.stringMatching(uuid), {
-      localDate: today,
-      meal: 'dinner',
-      foodId,
-      amount: 250,
-    });
+    expect(saveEntry).toHaveBeenCalledWith(
+      expect.stringMatching(uuid),
+      {
+        localDate: today,
+        meal: 'dinner',
+        foodId,
+        catalogFoodId: null,
+        amount: 250,
+      },
+      'en',
+    );
   });
 
   it('starts a new food even when there are foods', async () => {
@@ -333,6 +362,7 @@ describe('food diary', () => {
       localDate: today,
       meal: 'breakfast',
       foodId: 'food-1',
+      catalogFoodId: null,
       amount: 60,
     });
 
@@ -387,12 +417,17 @@ describe('food diary', () => {
     await waitFor(() => {
       expect(history.location.pathname).toBe('/nutrition');
     });
-    expect(saveEntry).toHaveBeenCalledWith(expect.stringMatching(uuid), {
-      localDate: today,
-      meal: 'breakfast',
-      foodId: 'food-1',
-      amount: 120,
-    });
+    expect(saveEntry).toHaveBeenCalledWith(
+      expect.stringMatching(uuid),
+      {
+        localDate: today,
+        meal: 'breakfast',
+        foodId: 'food-1',
+        catalogFoodId: null,
+        amount: 120,
+      },
+      'en',
+    );
   });
 
   it('picks a recent amount with one tap', async () => {
@@ -417,12 +452,17 @@ describe('food diary', () => {
     await waitFor(() => {
       expect(history.location.pathname).toBe('/nutrition');
     });
-    expect(saveEntry).toHaveBeenCalledWith(rice.id, {
-      localDate: today,
-      meal: 'lunch',
-      foodId: null,
-      amount: 200,
-    });
+    expect(saveEntry).toHaveBeenCalledWith(
+      rice.id,
+      {
+        localDate: today,
+        meal: 'lunch',
+        foodId: null,
+        catalogFoodId: null,
+        amount: 200,
+      },
+      'en',
+    );
   });
 
   it('edits a food and saves its values per the base amount', async () => {
@@ -461,5 +501,84 @@ describe('food diary', () => {
     await waitFor(() => {
       expect(deleteFood).toHaveBeenCalledWith('food-1');
     });
+  });
+
+  it('marks a standard food and logs it by its catalog id', async () => {
+    vi.mocked(searchFoods).mockResolvedValue([banana, oatmeal]);
+    await renderAt('/nutrition/add?meal=breakfast');
+
+    expect(await screen.findAllByText('Standard')).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Add Banana now' }));
+
+    await waitFor(() => {
+      expect(saveEntry).toHaveBeenCalledTimes(1);
+    });
+    expect(saveEntry).toHaveBeenCalledWith(
+      expect.stringMatching(uuid),
+      {
+        localDate: today,
+        meal: 'breakfast',
+        foodId: null,
+        catalogFoodId: 'catalog-1',
+        amount: 1,
+      },
+      'en',
+    );
+  });
+
+  it('shows a standard food read-only and saves a copy when the values change', async () => {
+    vi.mocked(fetchCatalogFood).mockResolvedValue(banana);
+    const history = await renderAt(
+      '/nutrition/food?id=catalog-1&source=catalog',
+    );
+
+    expect(await screen.findByText('Standard')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Delete food' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Change values' }));
+
+    fireEvent.change(await screen.findByLabelText('Calories, kcal'), {
+      target: { value: '90' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Create my copy' }));
+
+    await waitFor(() => {
+      expect(saveFood).toHaveBeenCalledTimes(1);
+    });
+    expect(saveFood).toHaveBeenCalledWith(
+      expect.stringMatching(uuid),
+      expect.objectContaining({
+        name: 'Banana',
+        unit: 'pcs',
+        caloriesKcal: 90,
+        basedOnCatalogFoodId: 'catalog-1',
+      }),
+    );
+    await waitFor(() => {
+      expect(history.location.search).not.toContain('source=catalog');
+    });
+  });
+
+  it('lists own foods and opens one of them', async () => {
+    vi.mocked(fetchMyFoods).mockResolvedValue({ items: [oatmeal], total: 1 });
+    const history = await renderAt('/nutrition/foods');
+
+    fireEvent.click(await screen.findByText('Oatmeal'));
+
+    await waitFor(() => {
+      expect(history.location.pathname).toBe('/nutrition/food');
+    });
+    expect(history.location.search).toContain('id=food-1');
+  });
+
+  it('opens the list of own foods from the add page', async () => {
+    vi.mocked(fetchMyFoods).mockResolvedValue({ items: [], total: 0 });
+    const history = await renderAt('/nutrition/add?meal=breakfast');
+
+    fireEvent.click(await screen.findByRole('link', { name: 'My foods' }));
+
+    await waitFor(() => {
+      expect(history.location.pathname).toBe('/nutrition/foods');
+    });
+    expect(await screen.findByText(/You have no foods yet/)).toBeTruthy();
   });
 });
